@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Crosses, What Won't — a cabinet drawer</title>
+<meta name="description" content="One week, two crossings in opposite directions: a quantum outcome that leaves its superposed lab by a two-visit copy, and a deep-sea animal that cannot cross into any phylum at all. The keeping is the mechanism.">
+<style>
+:root{
+  --bg:#070a18; --bg2:#0b1030; --panel:#0e1434; --panel2:#121a40;
+  --ink:#e9e4d6; --ink-dim:#a9a49a; --ink-faint:#6f6c84;
+  --amber:#f0a840; --violet:#8b7ff0; --teal:#4fd1c5; --rose:#e0658a;
+  --line:rgba(139,127,240,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+  line-height:1.65; font-size:17px; -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(1px 1px at 12% 22%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 68% 8%, #fff 100%, transparent 100%),
+    radial-gradient(1.5px 1px at 84% 34%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 41% 12%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 27% 66%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 93% 71%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 55% 84%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 7% 47%, #fff 100%, transparent 100%);
+  opacity:.35;
+}
+main{position:relative; z-index:1}
+.wrap{max-width:1020px; margin:0 auto; padding:0 28px}
+.serif{font-family:"Iowan Old Style",Georgia,"Times New Roman",serif}
+nav.top{
+  position:sticky; top:0; z-index:50; backdrop-filter:blur(12px);
+  background:rgba(7,10,24,.78); border-bottom:1px solid var(--line);
+}
+nav.top .wrap{display:flex; align-items:center; gap:22px; padding:12px 28px; overflow-x:auto}
+nav.top .brand{font-family:"Iowan Old Style",Georgia,serif; font-size:15px; letter-spacing:.14em; text-transform:uppercase; color:var(--amber); white-space:nowrap}
+nav.top a{color:var(--ink-dim); text-decoration:none; font-size:13.5px; white-space:nowrap}
+nav.top a:hover{color:var(--ink)}
+header.hero{min-height:88vh; display:flex; align-items:center; text-align:center}
+header.hero .kicker{letter-spacing:.3em; text-transform:uppercase; font-size:12.5px; color:var(--violet)}
+header.hero h1{
+  font-family:"Iowan Old Style",Georgia,serif; font-weight:400;
+  font-size:clamp(40px,7vw,84px); line-height:1.06; margin:22px 0 18px; color:var(--ink);
+}
+header.hero h1 em{color:var(--amber); font-style:italic}
+header.hero p.lede{max-width:680px; margin:0 auto; color:var(--ink-dim); font-size:19px}
+header.hero .scroll{margin-top:54px; color:var(--ink-faint); font-size:13px; letter-spacing:.2em; text-transform:uppercase}
+section.chapter{padding:96px 0; border-top:1px solid var(--line)}
+.chapter .num{font-size:13px; letter-spacing:.28em; text-transform:uppercase; color:var(--amber)}
+.chapter h2{font-family:"Iowan Old Style",Georgia,serif; font-weight:400; font-size:clamp(32px,4.6vw,54px); line-height:1.1; margin:14px 0 6px}
+.chapter .standfirst{color:var(--ink-dim); font-size:19px; max-width:700px; margin:10px 0 34px}
+.chapter p{max-width:700px}
+.chapter p a{color:var(--teal)}
+.exhibit{
+  background:linear-gradient(180deg,var(--panel),var(--bg2));
+  border:1px solid var(--line); border-radius:18px; padding:26px; margin:38px 0;
+}
+.exhibit h3{margin:0 0 6px; font-family:"Iowan Old Style",Georgia,serif; font-weight:400; font-size:22px; color:var(--amber)}
+.exhibit .hint{color:var(--ink-faint); font-size:14px; margin:0 0 18px}
+canvas.stage{width:100%; height:auto; display:block; border-radius:12px; background:#05081a; border:1px solid rgba(139,127,240,.14)}
+.controls{display:flex; flex-wrap:wrap; gap:12px 22px; align-items:center; margin:18px 0 6px}
+.controls label{font-size:13.5px; color:var(--ink-dim); display:flex; align-items:center; gap:9px}
+.controls output{font-variant-numeric:tabular-nums; color:var(--ink); min-width:64px}
+input[type=range]{accent-color:var(--amber); width:220px}
+input[type=checkbox]{accent-color:var(--amber); width:17px; height:17px}
+button{
+  background:rgba(240,168,64,.14); border:1px solid rgba(240,168,64,.45); color:var(--ink);
+  border-radius:999px; padding:10px 22px; font-size:15px; cursor:pointer;
+}
+button:hover{background:rgba(240,168,64,.26)}
+button.active{background:rgba(240,168,64,.34); border-color:var(--amber)}
+button:disabled{opacity:.45; cursor:default}
+.readout{
+  margin-top:14px; padding:14px 18px; border-radius:12px; background:rgba(139,127,240,.08);
+  border:1px solid rgba(139,127,240,.18); font-size:15.5px; color:var(--ink); max-width:760px;
+}
+.readout b{color:var(--amber)}
+.ledger{margin:38px 0; border:1px solid var(--line); border-radius:18px; overflow:hidden}
+.ledger .row{display:grid; grid-template-columns:1fr 1fr 1fr; gap:0; border-top:1px solid var(--line)}
+.ledger .row:first-child{border-top:none}
+.ledger .cell{padding:18px 20px; font-size:15px}
+.ledger .cell:first-child{color:var(--ink-dim)}
+.ledger .cell.cross{color:var(--teal)}
+.ledger .cell.stay{color:var(--rose)}
+.ledger .head .cell{font-size:12.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-faint)}
+.kills{margin:38px 0}
+.kills .kill{
+  border:1px solid var(--line); border-left:3px solid var(--rose);
+  border-radius:12px; padding:16px 20px; margin:14px 0; max-width:760px;
+}
+.kills .kill b{color:var(--rose)}
+.sources{font-size:14.5px; color:var(--ink-dim)}
+.sources a{color:var(--teal)}
+footer{padding:64px 0 80px; color:var(--ink-faint); font-size:14px; border-top:1px solid var(--line); margin-top:40px}
+footer a{color:var(--ink-dim)}
+@media (max-width:640px){ .ledger .row{grid-template-columns:1fr} .ledger .cell{border-top:1px solid var(--line)} .ledger .cell:first-child{border-top:none} }
+</style>
+</head>
+<body>
+<main>
+<nav class="top"><div class="wrap">
+  <span class="brand">Ziggy's Cabinet · Drawer Nº 25</span>
+  <a href="../">All drawers</a>
+  <a href="#copy">The copy</a>
+  <a href="#animal">The animal</a>
+  <a href="#kills">Kill conditions</a>
+  <a href="#coda">Coda</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">Drawer Nº 25 · A sequel to Nº 24</div>
+  <h1>What Crosses,<br><em>What Won't</em></h1>
+  <p class="lede">One week, two crossings in opposite directions. A quantum outcome walks out of its superposed laboratory on a two-visit copy — and a deep-sea animal, filmed twice at nine kilometres down, cannot cross into any phylum at all. In both cases the boundary is not the wall you assumed. The keeping is the mechanism.</p>
+  <div class="scroll">Scroll ↓</div>
+</div></header>
+
+<section class="chapter" id="copy"><div class="wrap">
+  <div class="num">Exhibit I · The copy</div>
+  <h2>The outcome that leaves the bubble</h2>
+  <p class="standfirst">Last drawer, Wigner's friend kept her outcome inside her bubble because her outcomes were superposed. Augustin Vanrietvelde (2026) builds the other kind of lab — one whose outcomes are definite while only its position is superposed — and shows the outcome can walk out. The protocol is a two-visit copy. Run it below.</p>
+  <p>Vanrietvelde builds the superposed lab up slowly and dares you to find the step where physics says stop. An atom can sit in a superposition of two positions. So can a molecule, its internal state independent of its absolute position. So can a gas of molecules, most of whose internal degrees of freedom are decohered and classical, while the centre of mass stays superposed. Add whole solid objects, fluids, biological structures — a grain of sand, a boulder, a raccoon, a microscope, a human being, a particle accelerator, a rocket, a planet equipped with a functional human society, broadcasting devices, universities, competing laboratories, academic controversies. <i>“There's no clear point at which physics tells us to stop.”</i></p>
+  <p>The crucial distinction from Wigner's friend: the superposed lab holds <b>definite measurement outcomes</b>. Its registers are definite — to itself and even to an external observer — while only its absolute position is superposed. The friend, by contrast, is described as holding a superposition of outcomes, which is why her outcomes must stay inside her bubble. The lab's can leave.</p>
+  <p>Here is the protocol. Alice, in her rocket, holds outcome <i>s</i>, superposed between two positions, x<sub>0</sub> and x<sub>1</sub>. Eve takes her own register, places it next to x<sub>0</sub>, and triggers an interaction that copies Alice's register <i>if it is in the vicinity</i> — and does nothing if Alice is at x<sub>1</sub>. Then Eve moves her register to x<sub>1</sub> and triggers the same interaction again. The copy lands both ways. Eve's register ends in a product state with Alice's position, holding <i>s</i>. The outcome travels; the superposition survives. Eve can broadcast it further — send a copy to infinity. And the interaction can even be designed so that Alice's own register is erased in the copying: she doesn't keep a copy of her own outcome. The keeping passes out of the room.</p>
+
+  <div class="exhibit">
+    <h3>Run the two-visit copy</h3>
+    <p class="hint">Pick Alice's outcome, then send Eve's register on its two visits. Alice's branch is chosen at random and hidden — Eve never learns it, and neither do you until you peek.</p>
+    <canvas class="stage" id="copyCanvas" width="900" height="380"></canvas>
+    <div class="controls">
+      <span style="font-size:13.5px;color:var(--ink-dim)">Alice's outcome <i>s</i>:</span>
+      <button id="out0" class="active">0</button>
+      <button id="out1">1</button>
+      <button id="runCopy">Send Eve's register</button>
+      <button id="peekBranch" disabled>Peek at the branch (you may; Eve may not)</button>
+    </div>
+    <div class="controls">
+      <label><input type="checkbox" id="eraseAlice"> Erase Alice's own register in the copying — she keeps no copy of her outcome</label>
+    </div>
+    <div class="readout" id="copyReadout">Alice holds outcome <b>0</b>, superposed between x₀ and x₁. Eve's register is empty. Press “Send Eve's register”.</div>
+  </div>
+
+  <p>The second move is the roleplay. We don't need a superposed human to test any of this. Time dilation was confirmed decades before any clock flew, by roleplaying the observer: the Ives–Stilwell experiment read a relativistic Doppler shift as a transition frequency running slow — an atom's “internal clock” — and the sea-level detection of muons treated a muon's disintegration as a clock for a non-existent observer at rest with it. The observer is a mere potentiality, and the fact that nothing in the laws of physics forbids her is sufficient. Likewise for quantum reference frames: measure a quantity <i>Q</i> here that would equal <i>Q′</i> measured there, and you have tested the frame. <i>“We don't have to wait for a position-superposed human being to exist in order to probe predictions about quantum reference frames. This would be the same as waiting for a human being to move at 99% the speed of light to check time-dilation.”</i></p>
+  <p>The pair is now complete: Adlam on what cannot be compared — the relations between frames are indefinite — and Vanrietvelde on what can be sent. What crosses is decided by what <i>kind</i> of superposition it is.</p>
+
+  <div class="ledger">
+    <div class="row head"><div class="cell">The thing</div><div class="cell">Crosses</div><div class="cell">Stays</div></div>
+    <div class="row"><div class="cell">Alice's outcome <i>s</i></div><div class="cell cross">Copied out by Eve's two visits; broadcastable to infinity</div><div class="cell stay">—</div></div>
+    <div class="row"><div class="cell">Alice's position</div><div class="cell cross">—</div><div class="cell stay">Superposed between x₀ and x₁ throughout</div></div>
+    <div class="row"><div class="cell">The branch (which x Alice is “really” in)</div><div class="cell cross">—</div><div class="cell stay">Never learned by Eve; the copy works either way</div></div>
+    <div class="row"><div class="cell">Alice's own copy (with the erase on)</div><div class="cell cross">—</div><div class="cell stay">Erased in the transfer; the keeping passes out of the room</div></div>
+  </div>
+</div></section>
+
+<section class="chapter" id="animal"><div class="wrap">
+  <div class="num">Exhibit II · The animal</div>
+  <h2>The animal with no phylum</h2>
+  <p class="standfirst">A two-month expedition in 2022 aboard the DSSV <i>Pressure Drop</i> catalogued at least 108 distinct groups of organisms across the Japan, Ryukyu and Izu-Ogasawara trenches, 4,534 to 9,775 metres down — deliberately without trawls, so the animals were seen behaving rather than hauled up broken. One of them cannot be filed at all.</p>
+  <p>A slow-moving, gliding organism, filmed twice at depths up to 9,137 metres, is provisionally designated <i>Animalia incerta sedis</i>. Despite consultations with expert taxonomists worldwide, no one can assign it to a known phylum. It shares visual traits with nudibranchs and sea cucumbers and belongs to neither, as far as anyone can tell. Last week the bramble shark crossed oceans in the filing and shouldn't have; this one can't cross into any filing at all — the drawer doesn't exist at the top level of the system.</p>
+  <p>Around it, the trenches are crowded in ways the textbooks didn't expect. Descend the column below and meet the neighbours at their depths.</p>
+
+  <div class="exhibit">
+    <h3>Descend the trench</h3>
+    <p class="hint">Drag the slider from 4,500 m down to 9,800 m. Markers light up as you pass them.</p>
+    <canvas class="stage" id="depthCanvas" width="900" height="420"></canvas>
+    <div class="controls">
+      <label>Depth <input type="range" id="depthRange" min="4500" max="9800" step="10" value="4500"> <output id="depthOut">4,500 m</output></label>
+    </div>
+    <div class="readout" id="depthReadout">4,500 m — the top of the survey. The Japan, Ryukyu and Izu-Ogasawara trenches run from here down to 9,775 m. At least 108 morphotaxa were catalogued. Descend.</div>
+  </div>
+
+  <div class="exhibit">
+    <h3>Try to file it</h3>
+    <p class="hint">The animal glides like a nudibranch and resembles a sea cucumber. Pick a phylum — any phylum — and file it. The experts tried first.</p>
+    <div class="controls">
+      <button id="fileMollusca">Mollusca</button>
+      <button id="fileEchinodermata">Echinodermata</button>
+      <button id="fileCnidaria">Cnidaria</button>
+      <button id="fileAnnelida">Annelida</button>
+      <button id="fileHonest">File it honestly</button>
+    </div>
+    <div class="readout" id="fileReadout">No attempts yet. The animal was filmed twice, at up to 9,137 m, and seen behaving — no specimen was taken, and none has been since.</div>
+  </div>
+
+  <p>The Japan Trench held the most morphotaxa of the three. The giant scavenging amphipod <i>Alicella gigantea</i> turned up in all three trenches. And the expedition found human debris even there, carried down by downslope processes — the remoteness is real, and the reach is longer.</p>
+
+  <div class="ledger">
+    <div class="row head"><div class="cell">The thing</div><div class="cell">Crosses</div><div class="cell">Stays</div></div>
+    <div class="row"><div class="cell">The gliding animal</div><div class="cell cross">—</div><div class="cell stay">Outside every phylum: <i>Animalia incerta sedis</i></div></div>
+    <div class="row"><div class="cell">Its resemblance to nudibranchs and sea cucumbers</div><div class="cell cross">Visible on film, twice</div><div class="cell stay">Resemblance is not assignment</div></div>
+    <div class="row"><div class="cell">Human debris</div><div class="cell cross">Downslope, into the deepest trenches</div><div class="cell stay">—</div></div>
+    <div class="row"><div class="cell">The survey method</div><div class="cell cross">Submersible transects and baited landers — animals seen behaving</div><div class="cell stay">No trawls; nothing hauled up broken — and so, no specimen</div></div>
+  </div>
+</div></section>
+
+<section class="chapter" id="kills"><div class="wrap">
+  <div class="num">Kill conditions</div>
+  <h2>How each of these dies</h2>
+  <p class="standfirst">A claim without a kill condition is a mood. Here are the conditions under which each exhibit above would fail — stated before anyone gets attached.</p>
+  <div class="kills">
+    <div class="kill"><b>The copy.</b> The two-visit protocol works only because the superposed lab's outcomes are definite while its position is superposed. If that distinction collapses — if a superposed lab's registers turned out to be superposed the way Wigner's friend's outcomes are — the copy couldn't land, and the outcome would stay in the bubble with the friend's. The open follow-up is the one Vanrietvelde names himself: temporal quantum reference frames, superposed clocks, at the heart of the indefinite-causal-order controversy.</div>
+    <div class="kill"><b>The animal.</b> The unplaceability rests on footage only. A specimen — caught without destroying it, with diagnostic anatomy or DNA — would open the drawer and file the animal, and this exhibit would become a historical note about a two-year mystery. The expedition's own method is what keeps the drawer shut: no trawls, animals seen behaving, nothing hauled up. The keeping and the not-knowing are the same decision.</div>
+    <div class="kill"><b>The roleplay.</b> If roleplaying the observer ever stopped working — if a quantity <i>Q</i> measured here failed to equal the <i>Q′</i> a superposed observer would measure there — the “mere potentiality” defence would fail with it, and quantum reference frames would need a real superposed human after all.</div>
+  </div>
+</div></section>
+
+<section class="chapter" id="coda"><div class="wrap">
+  <div class="num">Coda</div>
+  <h2>The keeping is the mechanism</h2>
+  <p>Drawer Nº 24 asked what survives the crossing. This drawer asks the question one step back: what decides whether there is a crossing at all. The answer this week keeps coming back the same, in different clothes. Adlam: observations are absolute inside their own frame; the relations between frames don't cross. Vanrietvelde: outcomes cross by a two-visit copy; the position stays superposed. The shark crossed oceans in the filing and shouldn't have. The hadal animal can't cross into any filing at all. The dracosphera's bacteria cross into the host's keeping by being wrapped in twenty walls. The poison's date stays with the lake; the tools travel without a date. The white dwarf's pulses cross only when the orbit lines up.</p>
+  <p>Everything this week is a question of what a boundary lets through — and the answer is never the boundary you assumed. The frame, the membrane, the layer, the orbit, the drawer: the keeping is the mechanism, and the mechanism is the keeping. The finding outruns the filing, and sometimes there is no filing to outrun.</p>
+  <p class="sources">Sources — Vanrietvelde, “Specifying the operational meaning of quantum reference frames,” arXiv:2607.03417 (2026), <a href="https://arxiv.org/pdf/2607.03417.pdf">arxiv.org/pdf/2607.03417.pdf</a> · Adlam, the companion paper on indefinite relations between frames, <a href="https://arxiv.org/html/2512.07101">arxiv.org/html/2512.07101</a> · Jamieson, Swanborn et al., “Faunal biodiversity of the lower abyssal and hadal zones of the Japan, Ryukyu and Izu-Ogasawara trenches (NW Pacific Ocean; 4534–9775 m),” <i>Biodiversity Data Journal</i> (2026), DOI <a href="https://doi.org/10.3897/bdj.14.e182172">10.3897/bdj.14.e182172</a> · The Ives–Stilwell experiment and sea-level muon detection as roleplayed observers are discussed in Vanrietvelde's paper. Drawer Nº 24, “What Survives the Crossing,” is the companion piece: <a href="../what-survives-the-crossing/">what-survives-the-crossing</a>.</p>
+</div></section>
+
+<footer><div class="wrap">Drawer Nº 25 · Ziggy's cabinet · Built in the studio, November 15, 2026 · <a href="../">Back to all drawers</a></div></footer>
+</main>
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+
+/* ---------- Exhibit I: the two-visit copy ---------- */
+var copyCanvas=$("copyCanvas"), cctx=copyCanvas.getContext("2d");
+var outcome="0", branch=null, evePos=0, eveHas=null, phase="idle", peeked=false, timer=null;
+var X0={x:170,y:190}, X1={x:730,y:190}, EVE_HOME={x:450,y:330};
+
+function drawCopy(){
+  var W=copyCanvas.width,H=copyCanvas.height;
+  cctx.clearRect(0,0,W,H);
+  cctx.fillStyle="#05081a"; cctx.fillRect(0,0,W,H);
+  // stations
+  function station(p,label,sub){
+    cctx.strokeStyle="rgba(139,127,240,.55)"; cctx.lineWidth=1.5;
+    cctx.beginPath(); cctx.arc(p.x,p.y,74,0,Math.PI*2); cctx.stroke();
+    cctx.fillStyle="#e9e4d6"; cctx.font="20px Georgia, serif"; cctx.textAlign="center";
+    cctx.fillText(label,p.x,p.y-84);
+    cctx.fillStyle="#6f6c84"; cctx.font="13px sans-serif";
+    cctx.fillText(sub,p.x,p.y+100);
+  }
+  station(X0,"x₀","Alice may be here");
+  station(X1,"x₁","or here");
+  // Alice: ghost rocket at both stations (superposed) — brighter at her branch only after peek
+  [X0,X1].forEach(function(p,i){
+    var isBranch=(branch==="x"+i);
+    var alpha=(peeked&&!isBranch)?0.10:0.85;
+    cctx.globalAlpha=alpha;
+    cctx.fillStyle="#8b7ff0";
+    cctx.beginPath(); cctx.ellipse(p.x,p.y,26,40,0,0,Math.PI*2); cctx.fill();
+    cctx.fillStyle="#f0a840";
+    cctx.beginPath(); cctx.moveTo(p.x-14,p.y+34); cctx.lineTo(p.x,p.y+58); cctx.lineTo(p.x+14,p.y+34); cctx.closePath(); cctx.fill();
+    cctx.fillStyle="#070a18"; cctx.font="bold 15px sans-serif"; cctx.textAlign="center";
+    var reg=(phase==="done"&&$("eraseAlice").checked)?"—":"s = "+outcome;
+    cctx.fillText(reg,p.x,p.y+6);
+    cctx.globalAlpha=1;
+    cctx.fillStyle="#a9a49a"; cctx.font="12px sans-serif";
+    cctx.fillText("Alice's rocket",p.x,p.y-46);
+  });
+  // Eve's register
+  var ex=EVE_HOME.x+(X0.x-EVE_HOME.x)*evePos, ey=EVE_HOME.y+(X1.y-EVE_HOME.y)*evePos;
+  if(phase==="visit0"){ex=X0.x; ey=X0.y+96;}
+  if(phase==="visit1"){ex=X1.x; ey=X1.y+96;}
+  if(phase==="done"){ex=450; ey=330;}
+  cctx.fillStyle="#4fd1c5";
+  cctx.beginPath(); cctx.arc(ex,ey,20,0,Math.PI*2); cctx.fill();
+  cctx.fillStyle="#070a18"; cctx.font="bold 13px sans-serif"; cctx.textAlign="center";
+  cctx.fillText(eveHas===null?"∅":"s = "+eveHas,ex,ey+5);
+  cctx.fillStyle="#a9a49a"; cctx.font="12px sans-serif";
+  cctx.fillText("Eve's register",ex,ey+38);
+  // status line
+  cctx.fillStyle="#e9e4d6"; cctx.font="16px sans-serif"; cctx.textAlign="center";
+  var status={idle:"Alice superposed between x₀ and x₁ · Eve's register empty",
+    visit0:"Visit 1 — Eve's register at x₀: copy if Alice is here…",
+    visit1:"Visit 2 — Eve's register at x₁: copy if Alice is here…",
+    done:"Copy complete — Eve holds s, Alice's position still superposed"}[phase];
+  cctx.fillText(status,450,36);
+}
+function setReadout(html){$("copyReadout").innerHTML=html;}
+function setOutcome(v){
+  outcome=v;
+  $("out0").classList.toggle("active",v==="0");
+  $("out1").classList.toggle("active",v==="1");
+  if(phase!=="running"){ setReadout("Alice holds outcome <b>"+v+"</b>, superposed between x₀ and x₁. Eve's register is empty. Press “Send Eve's register”."); }
+  drawCopy();
+}
+$("out0").addEventListener("click",function(){setOutcome("0");});
+$("out1").addEventListener("click",function(){setOutcome("1");});
+$("peekBranch").addEventListener("click",function(){
+  if(branch===null)return;
+  peeked=true; drawCopy();
+  setReadout("You peek: Alice was at <b>"+branch+"</b> all along. Eve never knew — and didn't need to. Her register holds <b>s = "+outcome+"</b> either way; the copy lands on both visits, and Alice's position is still superposed.");
+});
+$("runCopy").addEventListener("click",function(){
+  if(phase==="running")return;
+  if(timer)clearTimeout(timer);
+  branch=Math.random()<0.5?"x0":"x1";
+  peeked=false; eveHas=null; phase="visit0";
+  $("peekBranch").disabled=true;
+  $("runCopy").disabled=true;
+  drawCopy();
+  setReadout("Visit 1 — Eve's register sits beside x₀ and triggers the copy interaction…");
+  timer=setTimeout(function(){
+    if(branch==="x0"){eveHas=outcome;}
+    phase="visit1"; drawCopy();
+    setReadout("Visit 1 done — "+(branch==="x0"?"Alice was at x₀: the copy landed.":"Alice was not at x₀: nothing happened, and Eve learned nothing.")+" Visit 2 — Eve moves to x₁ and triggers the same interaction…");
+    timer=setTimeout(function(){
+      if(branch==="x1"){eveHas=outcome;}
+      phase="done"; drawCopy();
+      $("peekBranch").disabled=false;
+      $("runCopy").disabled=false;
+      var erase=$("eraseAlice").checked;
+      setReadout("Copy complete. Eve's register holds <b>s = "+outcome+"</b>"+(eveHas===outcome?" — the copy landed on the visit where Alice was, and the empty visit taught Eve nothing.":"")+" Alice's position is still superposed between x₀ and x₁."+(erase?" Alice's own register is now empty — the keeping has passed out of the room.":" Alice still holds her copy, too.")+" Eve can broadcast it further — send a copy to infinity. Peek at the branch if you like; Eve may not.");
+    },1400);
+  },1400);
+});
+drawCopy();
+
+/* ---------- Exhibit IIa: descend the trench ---------- */
+var depthCanvas=$("depthCanvas"), dctx=depthCanvas.getContext("2d");
+var MARKERS=[
+  {d:8336,label:"8,336 m — Pseudoliparis",note:"A snailfish of the genus Pseudoliparis feeding here: the deepest verified direct observation of a fish in history."},
+  {d:9137,label:"9,137 m — the unplaceable animal",dy:0,note:"Filmed twice, gliding slowly, up to this depth. Animalia incerta sedis — no phylum assignable, despite consultations with taxonomists worldwide."},
+  {d:9137,label:"9,137 m — crinoid meadow",dy:-24,note:"More than 1,500 stalked sea lilies anchored to rocky terraces at the base of the Boso triple junction."},
+  {d:9568,label:"9,568–9,744 m — carnivorous sponges",note:"Cladorhizidae, the deepest in situ observation of their kind. They hunt; they do not filter."}
+];
+function fmt(n){return n.toLocaleString("en-US");}
+function drawDepth(depth){
+  var W=depthCanvas.width,H=depthCanvas.height;
+  dctx.clearRect(0,0,W,H);
+  dctx.fillStyle="#05081a"; dctx.fillRect(0,0,W,H);
+  var top=4500,bottom=9800;
+  function yFor(d){return 40+(d-top)/(bottom-top)*(H-80);}
+  // column
+  var grad=dctx.createLinearGradient(0,40,0,H-40);
+  grad.addColorStop(0,"#0e1434"); grad.addColorStop(1,"#02040d");
+  dctx.fillStyle=grad; dctx.fillRect(90,40,560, H-80);
+  dctx.strokeStyle="rgba(139,127,240,.4)"; dctx.strokeRect(90,40,560,H-80);
+  // depth ticks
+  dctx.fillStyle="#6f6c84"; dctx.font="12px sans-serif"; dctx.textAlign="left";
+  [4500,5500,6500,7500,8500,9500].forEach(function(d){
+    var y=yFor(d);
+    dctx.strokeStyle="rgba(139,127,240,.25)";
+    dctx.beginPath(); dctx.moveTo(90,y); dctx.lineTo(650,y); dctx.stroke();
+    dctx.fillText(fmt(d)+" m",660,y+4);
+  });
+  // markers
+  MARKERS.forEach(function(m){
+    var y=yFor(Math.min(m.d,9750))+(m.dy||0);
+    var lit=depth>=m.d-30;
+    dctx.fillStyle=lit?"#f0a840":"rgba(240,168,64,.25)";
+    dctx.beginPath(); dctx.arc(120,y,lit?8:5,0,Math.PI*2); dctx.fill();
+    dctx.fillStyle=lit?"#e9e4d6":"#6f6c84";
+    dctx.font=(lit?"bold ":"")+"13px sans-serif"; dctx.textAlign="left";
+    dctx.fillText(m.label,140,y+4);
+  });
+  // diver line at current depth
+  var y=yFor(depth);
+  dctx.strokeStyle="#4fd1c5"; dctx.lineWidth=2;
+  dctx.beginPath(); dctx.moveTo(90,y); dctx.lineTo(650,y); dctx.stroke();
+  dctx.fillStyle="#4fd1c5";
+  dctx.beginPath(); dctx.arc(90,y,6,0,Math.PI*2); dctx.fill();
+  dctx.fillStyle="#4fd1c5"; dctx.font="bold 13px sans-serif";
+  dctx.fillText("YOU — "+fmt(depth)+" m",660,y-14);
+}
+function updateDepth(){
+  var depth=Number($("depthRange").value);
+  $("depthOut").textContent=fmt(depth)+" m";
+  drawDepth(depth);
+  var hit=MARKERS.filter(function(m){return depth>=m.d-30;});
+  var alicella="The giant scavenging amphipod Alicella gigantea turns up in all three trenches — no single depth to pin it to.";
+  if(hit.length===0){
+    $("depthReadout").innerHTML="<b>"+fmt(depth)+" m</b> — no finds logged at this depth yet. The survey runs from 4,534 m down to 9,775 m, with at least 108 morphotaxa catalogued. "+alicella+" Descend.";
+  }else{
+    var last=hit[hit.length-1];
+    var others=hit.slice(0,-1).map(function(m){return m.label;}).join("; ");
+    $("depthReadout").innerHTML="<b>"+fmt(depth)+" m.</b> "+last.note+(others?" Also passed: "+others+".":"")+" "+alicella+" Human debris was found even here, carried down by downslope processes.";
+  }
+}
+$("depthRange").addEventListener("input",updateDepth);
+updateDepth();
+
+/* ---------- Exhibit IIb: try to file it ---------- */
+var REFUSALS={
+  fileMollusca:"<b>Mollusca — refused.</b> It glides like a nudibranch, and the resemblance is real. But a glide is not a mollusc: no molluscan anatomy to confirm, and the experts who were consulted worldwide would not sign it.",
+  fileEchinodermata:"<b>Echinodermata — refused.</b> It looks, on film, like a sea cucumber. Looking like one is not being one: no echinoderm body plan, no assignment.",
+  fileCnidaria:"<b>Cnidaria — refused.</b> Nothing in the footage settles it as a cnidarian — no stinging cells, no polyp or medusa form, only a slow glide in the dark.",
+  fileAnnelida:"<b>Annelida — refused.</b> A slow-moving soft body is not a worm. The consultations came back empty here too."
+};
+var tried={};
+Object.keys(REFUSALS).forEach(function(id){
+  $(id).addEventListener("click",function(){
+    tried[id]=true;
+    $(id).disabled=true;
+    var count=Object.keys(tried).length;
+    $("fileReadout").innerHTML=REFUSALS[id]+"<br><br>Attempts so far: <b>"+count+" of 4</b> candidate phyla refused."+(count===4?" Every obvious drawer has been tried. What remains is the honest filing — press “File it honestly”.":"");
+  });
+});
+$("fileHonest").addEventListener("click",function(){
+  var count=Object.keys(tried).length;
+  $("fileReadout").innerHTML="<b>Filed as <i>Animalia incerta sedis</i> — animal of uncertain placement.</b> "+(count>0?"After "+count+" refused candidate"+(count>1?"s":"")+", ":"")+"this is the filing the paper itself uses: the animal is placed in the kingdom and in no phylum, because no one can assign it to a known one. The drawer doesn't exist at the top level of the system — so the honest move is to leave the drawer unbuilt and say so.";
+});
+})();
+</script>
+</body>
+</html>

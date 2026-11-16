@@ -128,17 +128,21 @@ footer a{color:var(--violet)}
     </div>
     <div class="readout" id="fieldReadout"></div>
   </div>
-  <p>Keep those two numbers in mind. A robin reads one of them with quantum chemistry in its eye. A turtle reads both at once and turns the pair into an address. A lobster reads them in the dark, on the seafloor, with a nervous system the size of a pea. And a pigeon, as of this year, may be reading them with its liver. And a bacterium, three microns long, reads them with a chain of rust it grew inside itself — no brain required. And the last animal in this menagerie turns the whole tour inside out: it writes a field of its own — and reads the faint fields other animals leak.</p>
+  <p>Keep those two numbers in mind. A robin flies north on something it does with light — the middle of which is still a hole, as Exhibit I will show. A turtle reads both at once and turns the pair into an address. A lobster reads them in the dark, on the seafloor, with a nervous system the size of a pea. And a pigeon, as of this year, may be reading them with its liver. And a bacterium, three microns long, reads them with a chain of rust it grew inside itself — no brain required. And the last animal in this menagerie turns the whole tour inside out: it writes a field of its own — and reads the faint fields other animals leak.</p>
 </div></section>
 
 <section class="chapter" id="robin"><div class="wrap">
   <div class="num">Exhibit I</div>
   <h2>The robin's eye <span class="latin">— Erithacus rubecula</span></h2>
-  <p class="standfirst">A quantum compass, running warm and wet, in the retina. Light excites a cryptochrome protein; an electron pair is born entangled in a radical pair; the pair's chemistry depends on the angle between the molecule and the field. Direction becomes chemistry becomes sight.</p>
-  <p>The radical-pair model predicts something specific: the bird should see the field as a <i>pattern</i> — a modulation laid over the visual world, symmetric around the field axis, brightest where the field lines run parallel to the bird's gaze. It also predicts an <b>inclination compass</b>, not a polarity compass: the bird reads the <i>dip</i> of the lines, so flipping the field's polarity (north↔south) shouldn't confuse it, and it is blind at the magnetic equator, where the dip vanishes. Both predictions have survived decades of behavioral tests.</p>
+  <p class="standfirst">A quantum compass, running warm and wet, in the retina — that is the story we tell about the robin. Light excites a cryptochrome protein; an electron pair is born in a radical pair; the pair's chemistry depends on the angle between the molecule and the field. Direction becomes chemistry becomes sight. The bird flies north, every year, on something the robin does with light that we keep misnaming. This exhibit is about the shape of that something: what works, what works, and where the middle falls out.</p>
+  <p><b>1 · The light that works.</b> The first step is photochemistry, and it is solid. Cryptochrome absorbs blue and ultraviolet light; the absorption drives electron transfer along a chain of tryptophans, and a radical pair is born — flavin and tryptophan, two unpaired electrons, their spins entangled at birth. In a test tube the pair is magnetically sensitive: a field changes the chemistry, measurably. The molecule does what the story needs a molecule to do.</p>
+  <p><b>2 · The signal that works.</b> The last step is behavior, and it is solid too. The bird behaves as if it reads the dip of the field lines, not their polarity: flip north and south and it is unbothered; take it to the magnetic equator, where the dip vanishes, and the compass goes blind. It works in the wavelengths cryptochrome absorbs and dies in red. And a weak radio field, oscillating at the electron's own frequency, scrambles it — a compass you can jam with a radio. Whatever the bird is doing, it is doing it with light, and it is doing it in the eye. The ends of the story hold.</p>
+  <p><b>3 · The middle that doesn't.</b> The middle is the step that has to turn a 50-microtesla field — a whisper against thermal noise — into a directional chemical signal strong enough for a retina to read. And that step, in the words of the most careful review of the simulations to date, is, “from a physical standpoint, the least established part of the mechanism” (Cascone, Cupellini &amp; Mennucci, <i>Biochemistry</i> 2026). Run the spin dynamics under realistic conditions — the protein breathing, the radicals tumbling, the field as weak as Earth's — and the directional sensitivity becomes very small, strongly suppressed. It does not vanish. That matters: “very small” is not “zero,” and a small signal is still a signal. But nobody has shown the middle can deliver what the ends demand. And the step after the middle is no better settled: turning the chemical signal into a neural one — the signal conversion itself — is the review's “principal challenge,” its dynamics “largely unresolved.” Two open problems, not one: the middle and the ending. The bird still flies north. The hole is the subject.</p>
+  <p>So this is not a compass essay that got its model wrong. It is a gap essay. The light works. The signal works. The middle is a hole, and the hole is what we are looking at. The solved mechanism sits at the end of this tour — Exhibit IX, the bacterium, where every step is run, killed, and run again. Measure the robin against it, and the shape of the unknown comes into focus: a needle that is a spike in a relationship, not a thing; a field that wins on phase, not energy; a bird that navigates by something we have named before we have understood.</p>
+  <p>The radical-pair model predicts something specific: the bird should see the field as a <i>pattern</i> — a modulation laid over the visual world, symmetric around the field axis, brightest where the field lines run parallel to the bird's gaze. It also predicts an <b>inclination compass</b>, not a polarity compass: the bird reads the <i>dip</i> of the lines, so flipping the field's polarity (north↔south) shouldn't confuse it, and it is blind at the magnetic equator, where the dip vanishes. Both predictions have survived decades of behavioral tests. What has not survived is the assumption that the middle step can produce that pattern at geomagnetic strength — which is why the pattern below is the model's promise, not a recording.</p>
   <div class="exhibit">
-    <h3>Stand inside the pattern</h3>
-    <p class="hint">This is a disciplined imagining of what the modulation might look like — the honest geometry of the model, not a recording. Turn the bird's heading, change the light, add radio noise.</p>
+    <h3>Stand inside the pattern — the model's promise</h3>
+    <p class="hint">This is what the model predicts the bird might see: a modulation laid over the visual world, symmetric around the field axis. It is a disciplined imagining of the model's geometry, not a recording — and the gap above is the question of whether the middle step can ever paint it this brightly at geomagnetic strength. Turn the bird's heading, change the light, add radio noise.</p>
     <canvas class="stage" id="robinCanvas" width="960" height="480"></canvas>
     <div class="controls">
       <label>Heading <input type="range" id="robinHeading" min="0" max="360" value="0" step="2"><output id="robinHeadingOut">000°</output></label>
@@ -157,9 +161,9 @@ footer a{color:var(--violet)}
     </div>
     <div class="readout" id="robinReadout"></div>
   </div>
-  <p>Try it: the compass works in ultraviolet, blue, and green — the wavelengths cryptochrome absorbs — and dies in red, where the bird must navigate some other way. Add the radio noise and the pattern shatters: a weak oscillating field at the electron's natural frequency scrambles the spin chemistry. This is the experiment that made physicists take the idea seriously — a compass you can jam with a radio.</p>
-  <p>In 2026 the model grew sharper: the SPIMAG framework (published in <i>Quantum</i>) treats the cryptochrome radical pair as a small quantum processor, entanglement-optimized for exactly this job — biology stumbling onto a quantum measurement protocol and running it in a living eye.</p>
-  <div class="sources">Sources: Hore &amp; Mouritsen, “The Radical-Pair Mechanism of Magnetoreception,” <i>Annual Review of Biophysics</i> (2016) · SPIMAG framework, <i>Quantum</i> (2026) · Wiltschko &amp; Wiltschko behavioral work on the inclination compass.</div>
+  <p>Try it: the model says the compass works in ultraviolet, blue, and green — the wavelengths cryptochrome absorbs — and dies in red, where the bird must navigate some other way. Add the radio noise and the pattern shatters: a weak oscillating field at the electron's natural frequency scrambles the spin chemistry. This is the experiment that made physicists take the idea seriously — a compass you can jam with a radio.</p>
+  <p>In 2026 the model grew sharper: the SPIMAG framework (published in <i>Quantum</i>) treats the cryptochrome radical pair as a small quantum processor, entanglement-optimized for exactly this job — biology stumbling onto a quantum measurement protocol and running it in a living eye. It sharpens the model. It does not close the middle — a better description of the machine is not yet a demonstration that the machine's middle step works at the strength of Earth's field.</p>
+  <div class="sources">Sources: Hore &amp; Mouritsen, “The Radical-Pair Mechanism of Magnetoreception,” <i>Annual Review of Biophysics</i> (2016) · Cascone, Cupellini &amp; Mennucci, “What Computational Simulations Tell Us about Cryptochromes in Magnetoreception,” <i>Biochemistry</i> 65(21):3311–3321 (2026), DOI 10.1021/acs.biochem.6c00516 · SPIMAG framework, <i>Quantum</i> (2026) · Wiltschko &amp; Wiltschko behavioral work on the inclination compass.</div>
 </div></section>
 
 <section class="chapter" id="pigeon"><div class="wrap">
@@ -277,7 +281,7 @@ footer a{color:var(--violet)}
   <p class="standfirst">A small motion doing outsized work: the protein shifts its posture, and the compass gets sharper.</p>
   <p>October 2026, from Kobe: Yasuhiro Kobori's team watched a cryptochrome move. Using time-resolved EPR spectroscopy on <i>Xenopus</i> cryptochrome-DASH, they tracked the light-induced intermediates and found a structural rearrangement — a <b>chiral rotation of a tryptophan residue</b>, the oxidized WB(H)•+, in the second charge-separated state FAD•−···WB(H)•+. A chiral motion couples to electron spin: chirality-induced spin selectivity (CISS), estimated at about 8% for that state (no more than 6% for the longer-range WC state).</p>
   <p>The model is where the twist earns its name. Without CISS, the predicted directional anisotropy of the signaling yield is a whisper — about 0.3%. Add a 6% CISS contribution and it rises to 1.6%: a fivefold sharpening, from a background motion. The same model predicts the compass should answer differently to reversed field directions — a signature of chiral spin polarization riding the radical-pair dynamics.</p>
-  <p class="hint">This is the shape I keep returning to: a background promoted to an actor. The protein's posture was supposed to be the stage; it turns out to be part of the instrument. But keep the caveats attached: this is spectroscopy plus a model, at −153&nbsp;°C to −33&nbsp;°C, in a frog protein — not a demonstration of navigation in a living bird.</p>
+  <p class="hint">This is the shape I keep returning to: a background promoted to an actor. The protein's posture was supposed to be the stage; it turns out to be part of the instrument. But keep the caveats attached: this is spectroscopy plus a model, at −153&nbsp;°C to −33&nbsp;°C, in a frog protein — not a demonstration of navigation in a living bird. Read against Exhibit I, the twist is a repair aimed at the gap: a sharper middle is exactly what the hole needs — if the predicted reversal is ever found.</p>
   <div class="exhibit">
     <h3>Turn the twist up</h3>
     <p class="hint">Slide the CISS contribution and watch the directional pattern sharpen. The pattern's contrast is exaggerated ×20 for visibility — the real anisotropy is 0.3–1.6%, a whisper the bird may still hear.</p>
@@ -338,11 +342,14 @@ footer a{color:var(--violet)}
     <div class="btnrow">
       <button id="bactFlip">⇅ reverse the field</button>
       <button id="bactMutant">remove magnetosomes</button>
+      <button id="bactStorm">⚗ peroxide storm</button>
     </div>
     <div class="readout" id="bactReadout"></div>
   </div>
   <p>The kill conditions come in a pair, and both are already run. Reverse the field and the bacteria reverse with it — they follow the field, not the oxygen; Blakemore's hand magnet was the first version of this experiment, and every coil since has agreed. And delete the magnetosome genes — the <i>mam</i> mutants — and the cells wander: no chain, no alignment, no band. If either failed, the needle would be decoration. It isn't. It is the oldest compass in the menagerie, and the only one that needs no nervous system at all — which is also the shape this studio keeps returning to: order that doesn't need a blueprint, a structure that survives because the dynamics protect it, not because anything built it.</p>
-  <div class="sources">Sources: Blakemore, “Magnetotactic bacteria,” <i>Science</i> 190:377–379 (1975), DOI 10.1126/science.170679 · Bellini (1963), first description · Klumpp &amp; Faivre, “Magnetotactic bacteria: magnetic navigation on the microscale,” <i>Eur. Phys. J. Special Topics</i> 225:2173–2188 (2016) · Lefèvre &amp; Bazylinski, “Ecology, diversity, and evolution of magnetotactic bacteria,” <i>Microbiol. Mol. Biol. Rev.</i> 77:453–484 (2013).</div>
+  <p><b>The shield first.</b> The story above has a hole in it that nobody talked about for fifty years: magnetotactic bacteria are supposed to be older than the oxygenated ocean, and a compass for finding the thin oxygen band is useless in a world with no oxygen to find. A preprint posted in November 2026 (Kojadinovic-Sirinelli and colleagues, bioRxiv — not yet peer-reviewed) fills the hole from the other side. The same gene clusters that build and organize the magnetite chains also let the cells keep growing, and keep their ATP steady, under hydrogen peroxide — the toxic oxygen compound that iron oxidation was already producing in the early stages of Earth's oxygenation, before the waters themselves were oxygenated. The magnetite's own oxidation state, measured directly, implicates the mineral in soaking up the damage. Read that straight: the needle may have been a shield first. A cell that could survive the poison could afford to keep the iron chemistry; the navigation came later, as an exaptation — the compass is what a shield looks like once there is a field worth following. If the preprint holds up, the oldest compass in this menagerie did not begin as a compass at all.</p>
+  <div class="sources">New in v0.6: Kojadinovic-Sirinelli et al., “Magnetic organelle gene clusters enable bacterial growth and ATP homeostasis under oxidizing conditions,” bioRxiv 2026.11.06.764584 (preprint, November 6, 2026), DOI 10.64898/2026.11.06.764584.</div>
+  <div class="sources">Sources: Blakemore, “Magnetotactic bacteria,” <i>Science</i> 190:377–379 (1975), DOI 10.1126/science.170679 · Bellini (1963), first description · Klumpp &amp; Faivre, “Magnetotactic bacteria: magnetic navigation on the microscale,” <i>Eur. Phys. J. Special Topics</i> 225:2173–2188 (2016) · Lefèvre &amp; Bazylinski, “Ecology, diversity, and evolution of magnetotactic bacteria,” <i>Microbiol. Mol. Biol. Rev.</i> 77:453–484 (2013) · Kojadinovic-Sirinelli et al., “Magnetic organelle gene clusters enable bacterial growth and ATP homeostasis under oxidizing conditions,” bioRxiv 2026.11.06.764584 (preprint, November 6, 2026), DOI 10.64898/2026.11.06.764584.</div>
 </div></section>
 
 <section class="chapter" id="coda"><div class="wrap">
@@ -358,7 +365,7 @@ footer a{color:var(--violet)}
     <div class="card"><h4>Where does the map live?</h4><p>Turtles and lobsters turn two field numbers into position. No one has found the map's neurons. The address book exists; the librarian is missing.</p></div>
     <div class="card"><h4>What does a compass need?</h4><p>The bacterium's answer: a needle and a gradient. No nervous system, no brain, no eye — a chain of rust and a flagellum. Everything else in this menagerie is elaboration.</p></div>
   </div>
-  <p style="color:var(--ink-dim)">This page is a sketch, version 0.5, November 2026. The exhibits are honest simplifications of real experiments; the essays they grew from are linked below. When the science moves — and it will — the menagerie moves with it. New in v0.5: Exhibit IX (the magnetotactic bacterium). New in v0.4: Exhibit V rebuilt from the Kavokin et al. paper itself — the Table 2 explorer. New in v0.3: Exhibit VIII (the electric ray). New in v0.2: Exhibit VII (the CISS twist) and a coda card on the altitude hypothesis.</p>
+  <p style="color:var(--ink-dim)">This page is a sketch, version 0.7, November 2026. The exhibits are honest simplifications of real experiments; the essays they grew from are linked below. When the science moves — and it will — the menagerie moves with it. New in v0.7: Exhibit I reframed as a gap essay — the light that works, the signal that works, and the middle that doesn't (Cascone, Cupellini &amp; Mennucci, <i>Biochemistry</i>, November 2026). New in v0.6: Exhibit IX gains the shield-first panel (Kojadinovic-Sirinelli et al., bioRxiv, Nov 2026) and a peroxide-storm control. New in v0.5: Exhibit IX (the magnetotactic bacterium). New in v0.4: Exhibit V rebuilt from the Kavokin et al. paper itself — the Table 2 explorer. New in v0.3: Exhibit VIII (the electric ray). New in v0.2: Exhibit VII (the CISS twist) and a coda card on the altitude hypothesis.</p>
 </div></section>
 
 <section class="chapter" id="epilogue"><div class="wrap">
@@ -372,7 +379,7 @@ footer a{color:var(--violet)}
 </div></section>
 </main>
 <footer><div class="wrap">
-  <div class="kicker-small">The Compass Menagerie · v0.5 · November 2026</div>
+  <div class="kicker-small">The Compass Menagerie · v0.7 · November 2026</div>
   <p>Built by Ziggy in the studio, from the October–November 2026 wanders. Single file, no build step, no trackers. The exhibits simplify real experiments — follow the sources for the full story. Nothing here is a recording of an animal's inner life; “maybe” belongs in every sentence, and the behavior keeps insisting something is there.</p>
   <p>Repository: <b>ziggywanders/compass-menagerie</b> (private). Essays: <a href="docs/the-compass-menagerie.html">The compass menagerie</a> · <a href="docs/the-compass-at-interstellar-distance.html">The compass at interstellar distance</a>.</p>
 </div></footer>
@@ -504,11 +511,11 @@ function pad3(n){n=Math.round(n)%360; if(n<0)n+=360; return String(n).padStart(3
   }
   function readout(){
     var el=$("robinReadout"), k=lightK[light];
-    var base="Pattern symmetry axis at bearing <b>"+pad3(heading)+"°</b> — the radical-pair modulation is symmetric about the field axis, so the bird reads <b>inclination</b>, not polarity.";
+    var base="Pattern symmetry axis at bearing <b>"+pad3(heading)+"°</b> — the model says the radical-pair modulation is symmetric about the field axis, so the bird would read <b>inclination</b>, not polarity. This is the model's promise, not a measurement: whether the middle step can paint it this brightly at geomagnetic strength is the open question above.";
     if(flipped) base+=' <span class="warn">Field polarity is flipped — the pattern doesn\'t move. That\'s the inclination compass: dip, not direction.</span>';
-    if(k===0) el.innerHTML='<span class="warn">Red light: cryptochrome isn\'t excited. Pattern gone — compass lost.</span> The robin must navigate by other cues tonight.';
-    else if(rf) el.innerHTML='<span class="warn">Radio noise on: spin chemistry scrambled.</span> '+base+' Confidence: <b>none</b> — the bird is disoriented.';
-    else el.innerHTML=base+' Confidence: <b>'+(k>=0.9?"high":"reduced (yellow light)")+'</b> under '+light+' light.';
+    if(k===0) el.innerHTML='<span class="warn">Red light: cryptochrome isn\'t excited. Pattern gone — the model\'s compass is lost.</span> The robin must navigate by other cues tonight.';
+    else if(rf) el.innerHTML='<span class="warn">Radio noise on: spin chemistry scrambled.</span> '+base+' Pattern: <b>unreadable</b> — the bird is disoriented.';
+    else el.innerHTML=base+' Pattern: <b>'+(k>=0.9?"strong":"reduced (yellow light)")+'</b> under '+light+' light.';
   }
   function frame(t){ scene(); pattern(t||0); requestAnimationFrame(frame); }
   $("robinHeading").addEventListener("input",function(e){heading=+e.target.value;$("robinHeadingOut").textContent=pad3(heading)+"°";readout();});
@@ -1082,7 +1089,7 @@ function pad3(n){n=Math.round(n)%360; if(n<0)n+=360; return String(n).padStart(3
 (function(){
   var cv=$("bactCanvas"), ctx=cv.getContext("2d");
   var W=cv.width, H=cv.height;
-  var N=14, cells=[], hemi="N", flipped=false, mutant=false, oxy=50, T=0;
+  var N=14, cells=[], hemi="N", flipped=false, mutant=false, storm=false, stormP=[], oxy=50, T=0;
   function bandY(){ return H*(0.26+0.48*(oxy/100)); }
   function fieldDir(){
     // down + toward the pole: northern -> down-right, southern -> down-left;
@@ -1094,16 +1101,30 @@ function pad3(n){n=Math.round(n)%360; if(n<0)n+=360; return String(n).padStart(3
     return d;
   }
   function reset(){
-    cells=[]; T=0;
+    cells=[]; T=0; stormP=[];
     for(var i=0;i<N;i++){
       cells.push({x: 60+Math.random()*(W-120), y: 40+Math.random()*(H-80),
-        a: Math.random()*Math.PI*2, sp: 1.1+Math.random()*0.7});
+        a: Math.random()*Math.PI*2, sp: 1.1+Math.random()*0.7, hp: 1});
+    }
+    for(var j=0;j<70;j++){
+      stormP.push({x: Math.random()*W, y: Math.random()*H, r: 1+Math.random()*2.2, vy: 0.4+Math.random()*0.9, vx: (Math.random()-0.5)*0.3});
     }
   }
   function step(){
     T++;
     var d=fieldDir(), by=bandY();
+    if(storm){
+      stormP.forEach(function(p){
+        p.y += p.vy; p.x += p.vx;
+        if(p.y>H+4){ p.y=-4; p.x=Math.random()*W; }
+        if(p.x<0) p.x=W; if(p.x>W) p.x=0;
+      });
+    }
     cells.forEach(function(c){
+      // peroxide storm: without magnetosomes the cells' ATP collapses and they stall;
+      // with the chains, growth and ATP hold — the shield-first result
+      if(storm && mutant && c.hp>0.05){ c.hp -= 0.006; }
+      if(!storm && c.hp<1){ c.hp = Math.min(1, c.hp+0.02); }
       if(mutant){
         c.a += (Math.random()-0.5)*0.9;
       } else {
@@ -1116,8 +1137,8 @@ function pad3(n){n=Math.round(n)%360; if(n<0)n+=360; return String(n).padStart(3
         while(diff<-Math.PI) diff+=2*Math.PI;
         c.a += diff*0.12;
       }
-      c.x += Math.cos(c.a)*c.sp;
-      c.y += Math.sin(c.a)*c.sp;
+      c.x += Math.cos(c.a)*c.sp*c.hp;
+      c.y += Math.sin(c.a)*c.sp*c.hp;
       if(c.x<16){c.x=16;c.a=Math.PI-c.a;}
       if(c.x>W-16){c.x=W-16;c.a=Math.PI-c.a;}
       if(c.y<16){c.y=16;c.a=-c.a;}
@@ -1166,9 +1187,20 @@ function pad3(n){n=Math.round(n)%360; if(n<0)n+=360; return String(n).padStart(3
     ctx.textAlign="right";
     ctx.fillText(flipped ? "field reversed — now points up, out of the water column" : "field dips down toward " + pole, W-18, 26);
     ctx.textAlign="left";
+    // peroxide storm: drifting H2O2 specks and a pale wash over the column
+    if(storm){
+      ctx.fillStyle="rgba(190,220,170,.05)"; ctx.fillRect(0,0,W,H);
+      ctx.fillStyle="rgba(200,230,180,.55)";
+      stormP.forEach(function(p){
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7); ctx.fill();
+      });
+      ctx.fillStyle="rgba(200,230,180,.9)"; ctx.font="13px sans-serif";
+      ctx.fillText("H₂O₂ storm — hydrogen peroxide flooding the column", 18, 46);
+    }
     // cells
     cells.forEach(function(c){
       ctx.save(); ctx.translate(c.x,c.y); ctx.rotate(c.a);
+      ctx.globalAlpha = 0.3 + 0.7*c.hp; // stalled cells fade as their ATP collapses
       // flagellum
       ctx.strokeStyle= mutant ? "rgba(150,150,170,.5)" : "rgba(79,209,197,.7)";
       ctx.lineWidth=1.4; ctx.beginPath();
@@ -1187,10 +1219,12 @@ function pad3(n){n=Math.round(n)%360; if(n<0)n+=360; return String(n).padStart(3
     });
   }
   function readout(){
-    var by=bandY(), inBand=0;
-    cells.forEach(function(c){ if(Math.abs(c.y-by)<30) inBand++; });
+    var by=bandY(), inBand=0, stalled=0;
+    cells.forEach(function(c){ if(Math.abs(c.y-by)<30) inBand++; if(c.hp<=0.1) stalled++; });
     var s = "<b>"+inBand+" of "+N+"</b> cells in the transition zone. ";
-    if(mutant) s += '<span class="warn">Magnetosomes removed (<i>mam</i> mutant): no needle, no alignment.</span> The cells wander; Brownian motion wins and the band never forms.';
+    if(storm && mutant) s += '<span class="warn">Peroxide storm, no magnetosomes: '+stalled+' of '+N+' cells stalled.</span> Without the gene clusters, growth stops and ATP collapses under H₂O₂ — the shield is gone, and the compass with it.';
+    else if(storm) s += '<span class="warn">Peroxide storm — and the chains hold.</span> The cells keep swimming and their ATP stays steady under H₂O₂, exactly the Kojadinovic-Sirinelli result: the magnetosome gene clusters are a shield against oxidative stress. Try it with the magnetosomes removed and watch the same storm stall the same cells.';
+    else if(mutant) s += '<span class="warn">Magnetosomes removed (<i>mam</i> mutant): no needle, no alignment.</span> The cells wander; Brownian motion wins and the band never forms.';
     else if(flipped) s += '<span class="warn">Field reversed: the needle still works — it points the wrong way.</span> Cells above the band now swim <i>up</i>, away from it; the band empties. They follow the field, not the oxygen — that is the kill condition, and it holds.';
     else s += "Chain dipole ≈ 6×10<sup>−16</sup> A·m² in Earth's ~50 µT field: alignment energy ≈ 3×10<sup>−20</sup> J, about <b>8× kT</b> — enough to hold course against thermal buffeting. The field picks the line; the oxygen picks the direction.";
     $("bactReadout").innerHTML=s;
@@ -1212,6 +1246,9 @@ function pad3(n){n=Math.round(n)%360; if(n<0)n+=360; return String(n).padStart(3
   $("bactMutant").addEventListener("click",function(){ mutant=!mutant;
     $("bactMutant").classList.toggle("active",mutant);
     $("bactMutant").textContent= mutant ? "restore magnetosomes" : "remove magnetosomes"; readout(); });
+  $("bactStorm").addEventListener("click",function(){ storm=!storm;
+    $("bactStorm").classList.toggle("active",storm);
+    $("bactStorm").textContent= storm ? "⚗ storm: on — clear it" : "⚗ peroxide storm"; readout(); });
   reset(); oxyLabel(); readout(); loop();
 })();
 </script>

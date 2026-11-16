@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Eleventh Hour — the keeping, one picture with three hands</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+    font-family: Georgia, 'Times New Roman', serif; color: #3a2f26; background: #f3ede2;
+    padding: 2rem 1rem 3rem;
+  }
+  h1 { margin: 0 0 0.25rem; font-size: 2.1rem; text-align: center; letter-spacing: 0.06em; }
+  .sub { color: #7a6a58; font-style: italic; margin-bottom: 1.25rem; text-align: center; max-width: 38rem; }
+  #stage {
+    width: min(92vw, 760px); border: 1px solid #d8cbb6; border-radius: 12px;
+    background: linear-gradient(#f8f3e8, #efe7d6); box-shadow: 0 2px 18px rgba(90, 70, 40, 0.10);
+  }
+  svg { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .part { cursor: pointer; }
+  #caption {
+    max-width: 38rem; text-align: center; line-height: 1.65; font-size: 1.05rem;
+    min-height: 3.4em; margin: 1rem 0 0.25rem; color: #4a3d30;
+  }
+  #caption b { color: #2e2118; }
+  #how {
+    max-width: 38rem; text-align: center; color: #8a7a66; font-size: 0.92rem; line-height: 1.6;
+    border-top: 1px solid #ddd2bd; padding-top: 0.9rem; margin-top: 0.9rem;
+  }
+  #holds { max-width: 38rem; text-align: left; color: #4a3d30; font-size: 0.98rem; line-height: 1.65; margin-top: 1.1rem; }
+  #holds h2 { font-size: 1.05rem; letter-spacing: 0.06em; margin: 0 0 0.4rem; color: #2e2118; }
+  #holds li { margin-bottom: 0.35rem; }
+  .foot { margin-top: 1.6rem; color: #a2937d; font-size: 0.85rem; text-align: center; max-width: 38rem; }
+  /* the quiet motion: the clock ticks six times to eleven, then holds; the poppies breathe */
+  .poppy-sway { transform-box: view-box; transform-origin: 450px 296px; animation: sway 9s ease-in-out infinite alternate; }
+  @keyframes sway { from { transform: rotate(-1.1deg); } to { transform: rotate(1.1deg); } }
+  .second-hand { transform-box: view-box; transform-origin: 330px 420px; animation: tick6 15s linear infinite; }
+  @keyframes tick6 {
+    0% { transform: rotate(324deg); } 6.7% { transform: rotate(330deg); }
+    13.3% { transform: rotate(336deg); } 20% { transform: rotate(342deg); }
+    26.7% { transform: rotate(348deg); } 33.3% { transform: rotate(354deg); }
+    40% { transform: rotate(360deg); } 100% { transform: rotate(360deg); }
+  }
+  .minute-hand { transform-box: view-box; transform-origin: 330px 420px; animation: minute6 15s linear infinite; }
+  @keyframes minute6 { 0% { transform: rotate(359.4deg); } 40% { transform: rotate(360deg); } 100% { transform: rotate(360deg); } }
+  .strike-glow { transform-box: view-box; transform-origin: 330px 420px; animation: strike 15s linear infinite; }
+  @keyframes strike { 0% { opacity: 0; } 38% { opacity: 0; } 43% { opacity: 0.22; } 56% { opacity: 0; } 100% { opacity: 0; } }
+</style>
+</head>
+<body>
+<h1>The Eleventh Hour</h1>
+<p class="sub">the keeping &mdash; one picture with three hands</p>
+
+<div id="stage">
+<svg id="pic" viewBox="0 0 900 640" role="img" aria-label="A stone frame with no name on it. Across the top, Last Post on the left and Rouse on the right, with a blank band of silence between them. Below, a strip of paper with six thin lines going flat, the two minutes around eleven cut clean out of it, and two poppies — one red, one white — growing from one root out of the cut. Below that, a doorway with a man standing beside an old clock at six ticks to eleven, and a roll listing the last men hired, read last-hired first, one denarius each." aria-describedby="holds">
+  <defs>
+    <linearGradient id="doorGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b4f33"/><stop offset="1" stop-color="#8a6f4d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- the stone: the frame, with no name on it, holding every name -->
+  <g class="part" data-part="stone" tabindex="0">
+    <rect x="0" y="0" width="900" height="640" fill="#8d8880"/>
+    <g fill="#7a756c" opacity="0.45">
+      <circle cx="14" cy="20" r="2"/><circle cx="60" cy="10" r="1.5"/><circle cx="140" cy="24" r="2"/>
+      <circle cx="230" cy="12" r="1.5"/><circle cx="320" cy="26" r="2"/><circle cx="410" cy="10" r="1.5"/>
+      <circle cx="500" cy="22" r="2"/><circle cx="590" cy="12" r="1.5"/><circle cx="680" cy="26" r="2"/>
+      <circle cx="770" cy="10" r="1.5"/><circle cx="860" cy="22" r="2"/><circle cx="890" cy="90" r="1.5"/>
+      <circle cx="884" cy="180" r="2"/><circle cx="892" cy="280" r="1.5"/><circle cx="886" cy="380" r="2"/>
+      <circle cx="890" cy="480" r="1.5"/><circle cx="884" cy="580" r="2"/><circle cx="820" cy="628" r="1.5"/>
+      <circle cx="730" cy="616" r="2"/><circle cx="640" cy="630" r="1.5"/><circle cx="550" cy="618" r="2"/>
+      <circle cx="460" cy="628" r="1.5"/><circle cx="370" cy="616" r="2"/><circle cx="280" cy="630" r="1.5"/>
+      <circle cx="190" cy="618" r="2"/><circle cx="100" cy="628" r="1.5"/><circle cx="20" cy="620" r="2"/>
+      <circle cx="10" cy="520" r="1.5"/><circle cx="16" cy="420" r="2"/><circle cx="8" cy="320" r="1.5"/>
+      <circle cx="14" cy="220" r="2"/><circle cx="10" cy="120" r="1.5"/>
+    </g>
+    <g fill="#9a948a" opacity="0.5">
+      <circle cx="90" cy="16" r="1.5"/><circle cx="260" cy="22" r="1.5"/><circle cx="450" cy="14" r="2"/>
+      <circle cx="640" cy="20" r="1.5"/><circle cx="830" cy="16" r="1.5"/><circle cx="888" cy="140" r="1.5"/>
+      <circle cx="886" cy="340" r="2"/><circle cx="888" cy="540" r="1.5"/><circle cx="760" cy="624" r="2"/>
+      <circle cx="580" cy="626" r="1.5"/><circle cx="400" cy="622" r="2"/><circle cx="220" cy="626" r="1.5"/>
+      <circle cx="40" cy="624" r="2"/><circle cx="12" cy="460" r="1.5"/><circle cx="14" cy="260" r="2"/>
+    </g>
+    <path d="M120,8 q30,6 60,-2 M700,630 q40,-6 80,2 M892,300 q-6,40 2,80" stroke="#7a756c" stroke-width="1.2" fill="none" opacity="0.4"/>
+    <rect x="34" y="34" width="832" height="572" fill="#f0e9d8" stroke="#d8cbb2" stroke-width="1"/>
+  </g>
+
+  <!-- the two sounds, with the silence as the blank band between them -->
+  <g class="part" data-part="sounds" tabindex="0">
+    <line x1="56" y1="48" x2="844" y2="48" stroke="#d8cbb2" stroke-width="1"/>
+    <line x1="56" y1="88" x2="844" y2="88" stroke="#d8cbb2" stroke-width="1"/>
+    <text x="56" y="74" font-family="Georgia, 'Times New Roman', serif" font-size="21" letter-spacing="6" fill="#4a3d30">LAST POST</text>
+    <text x="844" y="74" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="21" letter-spacing="6" fill="#4a3d30">ROUSE</text>
+  </g>
+
+  <!-- the strip: six microphones, five miles of front — the two minutes cut clean out -->
+  <g class="part" data-part="strip" tabindex="0">
+    <text x="56" y="202" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13" fill="#7a6a58">six microphones, five miles of front</text>
+    <text x="844" y="202" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13" fill="#7a6a58">the two minutes around eleven, cut clean out</text>
+    <rect x="424" y="212" width="52" height="86" fill="#fdfcf7"/>
+    <path d="M56,212 L424,212 L429,232 L422,252 L428,272 L423,298 L56,298 Z" fill="#e7dec7" stroke="#c9bda0" stroke-width="1"/>
+    <path d="M476,212 L844,212 L844,298 L476,298 L481,272 L475,252 L480,232 Z" fill="#e7dec7" stroke="#c9bda0" stroke-width="1"/>
+    <g stroke="#6b5d4a" stroke-width="1.2" fill="none" opacity="0.7">
+      <path d="M64,228 q8,-4 16,0 q8,3 16,0 q8,-2 16,0 q8,1 16,0 L416,228 M484,228 L836,228"/>
+      <path d="M64,240 q8,3 16,0 q8,-4 16,0 q8,2 16,0 q8,-1 16,0 L416,240 M484,240 L836,240"/>
+      <path d="M64,252 q8,-3 16,0 q8,4 16,0 q8,-2 16,0 q8,2 16,0 L416,252 M484,252 L836,252"/>
+      <path d="M64,264 q8,4 16,0 q8,-3 16,0 q8,3 16,0 q8,-2 16,0 L416,264 M484,264 L836,264"/>
+      <path d="M64,276 q8,-2 16,0 q8,3 16,0 q8,-4 16,0 q8,1 16,0 L416,276 M484,276 L836,276"/>
+      <path d="M64,288 q8,3 16,0 q8,-2 16,0 q8,4 16,0 q8,-3 16,0 L416,288 M484,288 L836,288"/>
+    </g>
+    <g font-family="Georgia, 'Times New Roman', serif" font-size="11" fill="#8a7a66" text-anchor="middle">
+      <text x="150" y="316">10:55</text><text x="250" y="316">10:57</text><text x="350" y="316">10:59</text>
+      <text x="550" y="316">11:01</text><text x="650" y="316">11:03</text><text x="750" y="316">11:05</text>
+    </g>
+  </g>
+
+  <!-- the poppies: two flowers, one root, growing out of the cut -->
+  <g class="part poppy-sway" data-part="poppies" tabindex="0">
+    <path d="M450,296 C442,252 424,205 410,152" stroke="#5a6b3f" stroke-width="3" fill="none"/>
+    <path d="M450,296 C458,250 478,198 496,142" stroke="#5a6b3f" stroke-width="3" fill="none"/>
+    <path d="M436,232 q-18,4 -26,18 q16,6 26,-18 Z" fill="#5a6b3f" opacity="0.8"/>
+    <path d="M466,218 q18,2 28,14 q-14,8 -28,-14 Z" fill="#5a6b3f" opacity="0.8"/>
+    <circle cx="450" cy="296" r="3" fill="#4a3d30"/>
+    <g>
+      <ellipse cx="410" cy="140" rx="17" ry="10" fill="#b3372a" transform="rotate(0 410 140)"/>
+      <ellipse cx="410" cy="140" rx="17" ry="10" fill="#c0392b" transform="rotate(72 410 140)"/>
+      <ellipse cx="410" cy="140" rx="17" ry="10" fill="#a93226" transform="rotate(144 410 140)"/>
+      <ellipse cx="410" cy="140" rx="17" ry="10" fill="#b3372a" transform="rotate(216 410 140)"/>
+      <ellipse cx="410" cy="140" rx="17" ry="10" fill="#c0392b" transform="rotate(288 410 140)"/>
+      <circle cx="410" cy="140" r="6" fill="#2e2118"/>
+      <g fill="#e8c85a"><circle cx="404" cy="136" r="1"/><circle cx="416" cy="136" r="1"/><circle cx="410" cy="133" r="1"/><circle cx="405" cy="144" r="1"/><circle cx="415" cy="144" r="1"/></g>
+    </g>
+    <g>
+      <ellipse cx="496" cy="128" rx="16" ry="9.5" fill="#f7f3e8" stroke="#b9ac90" stroke-width="1" transform="rotate(0 496 128)"/>
+      <ellipse cx="496" cy="128" rx="16" ry="9.5" fill="#f7f3e8" stroke="#b9ac90" stroke-width="1" transform="rotate(72 496 128)"/>
+      <ellipse cx="496" cy="128" rx="16" ry="9.5" fill="#f7f3e8" stroke="#b9ac90" stroke-width="1" transform="rotate(144 496 128)"/>
+      <ellipse cx="496" cy="128" rx="16" ry="9.5" fill="#f7f3e8" stroke="#b9ac90" stroke-width="1" transform="rotate(216 496 128)"/>
+      <ellipse cx="496" cy="128" rx="16" ry="9.5" fill="#f7f3e8" stroke="#b9ac90" stroke-width="1" transform="rotate(288 496 128)"/>
+      <circle cx="496" cy="128" r="4.5" fill="#2e2118"/>
+    </g>
+  </g>
+
+  <!-- the doorway: the man at six ticks to eleven -->
+  <g class="part" data-part="doorway" tabindex="0">
+    <rect x="96" y="340" width="184" height="14" fill="#8d8880"/>
+    <rect x="96" y="340" width="14" height="220" fill="#8d8880"/>
+    <rect x="266" y="340" width="14" height="220" fill="#8d8880"/>
+    <rect x="110" y="354" width="156" height="206" fill="url(#doorGlow)"/>
+    <circle cx="158" cy="436" r="11" fill="#171310"/>
+    <path d="M158,447 C146,452 142,470 142,496 L140,560 L178,560 L176,496 C176,470 172,452 158,447 Z" fill="#171310"/>
+    <g id="clock">
+      <circle class="strike-glow" cx="330" cy="420" r="44" fill="#e8c85a" opacity="0"/>
+      <circle cx="330" cy="420" r="36" fill="#f5efdd" stroke="#3a2f26" stroke-width="3"/>
+      <g stroke="#3a2f26" stroke-width="1.5">
+        <line x1="330" y1="388" x2="330" y2="392"/><line x1="330" y1="448" x2="330" y2="452"/>
+        <line x1="298" y1="420" x2="302" y2="420"/><line x1="358" y1="420" x2="362" y2="420"/>
+      </g>
+      <g stroke="#3a2f26" stroke-width="2.5">
+        <line x1="330" y1="386" x2="330" y2="390" transform="rotate(324 330 420)"/>
+        <line x1="330" y1="386" x2="330" y2="390" transform="rotate(330 330 420)"/>
+        <line x1="330" y1="386" x2="330" y2="390" transform="rotate(336 330 420)"/>
+        <line x1="330" y1="386" x2="330" y2="390" transform="rotate(342 330 420)"/>
+        <line x1="330" y1="386" x2="330" y2="390" transform="rotate(348 330 420)"/>
+        <line x1="330" y1="386" x2="330" y2="390" transform="rotate(354 330 420)"/>
+      </g>
+      <line class="minute-hand" x1="330" y1="420" x2="330" y2="390" stroke="#3a2f26" stroke-width="2.5" stroke-linecap="round" transform="rotate(359.4 330 420)"/>
+      <line x1="330" y1="420" x2="330" y2="398" stroke="#3a2f26" stroke-width="3" stroke-linecap="round" transform="rotate(329.7 330 420)"/>
+      <line class="second-hand" x1="330" y1="420" x2="330" y2="388" stroke="#b3372a" stroke-width="1.5" stroke-linecap="round" transform="rotate(324 330 420)"/>
+      <circle cx="330" cy="420" r="3" fill="#3a2f26"/>
+    </g>
+    <text x="235" y="578" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13" fill="#7a6a58">the man in the doorway counted six ticks</text>
+  </g>
+
+  <!-- the roll: read last-hired first, one denarius each -->
+  <g class="part" data-part="roll" tabindex="0">
+    <rect x="470" y="334" width="380" height="13" rx="6" fill="#7a5c38"/>
+    <circle cx="470" cy="340.5" r="7" fill="#6b4f2e"/>
+    <circle cx="850" cy="340.5" r="7" fill="#6b4f2e"/>
+    <rect x="492" y="556" width="348" height="4" fill="#000000" opacity="0.06"/>
+    <rect x="486" y="347" width="348" height="206" fill="#f2e9d2" stroke="#d8cbb2" stroke-width="1"/>
+    <rect x="486" y="545" width="348" height="8" fill="#e2d5b8" opacity="0.6"/>
+    <g font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#3a2f26">
+      <text x="506" y="376">Gunther &mdash; 10:59</text>
+      <text x="506" y="402">Price &mdash; 10:58</text>
+      <text x="506" y="428">Tr&eacute;buchon &mdash; 10:45</text>
+      <text x="506" y="454">Ellison &mdash; 9:30</text>
+      <text x="506" y="482">&hellip;and those who worked since dawn</text>
+      <text x="506" y="532" font-style="italic" font-size="12" fill="#7a6a58">&mdash; the parable of the workers, Matthew 20</text>
+    </g>
+    <g>
+      <circle cx="806" cy="371" r="7.5" fill="#c9a227" stroke="#8a6d1f" stroke-width="1"/><circle cx="806" cy="371" r="4" fill="none" stroke="#8a6d1f" stroke-width="0.8"/>
+      <circle cx="806" cy="397" r="7.5" fill="#c9a227" stroke="#8a6d1f" stroke-width="1"/><circle cx="806" cy="397" r="4" fill="none" stroke="#8a6d1f" stroke-width="0.8"/>
+      <circle cx="806" cy="423" r="7.5" fill="#c9a227" stroke="#8a6d1f" stroke-width="1"/><circle cx="806" cy="423" r="4" fill="none" stroke="#8a6d1f" stroke-width="0.8"/>
+      <circle cx="806" cy="449" r="7.5" fill="#c9a227" stroke="#8a6d1f" stroke-width="1"/><circle cx="806" cy="449" r="4" fill="none" stroke="#8a6d1f" stroke-width="0.8"/>
+      <circle cx="806" cy="477" r="7.5" fill="#c9a227" stroke="#8a6d1f" stroke-width="1"/><circle cx="806" cy="477" r="4" fill="none" stroke="#8a6d1f" stroke-width="0.8"/>
+    </g>
+    <text x="660" y="578" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="13" fill="#7a6a58">one denarius each &mdash; the wage for the staying, not the hours</text>
+  </g>
+</svg>
+</div>
+
+<p id="caption" aria-live="polite">One picture with three hands. The stone holds every name and none; the strip keeps the silence the instruments could not; the man counts what the machine cannot; the poppies grow out of the cut; the roll pays the last first.</p>
+
+<p id="how">
+  Hover or tap each part of the picture to hear what it holds. The clock ticks six times to eleven, then holds &mdash; click it to count the six ticks again.
+  The poppies sway; the silence does not move. The thirteenth keeper keeps the last hour: hire at dawn or at the eleventh, and evening pays every worker one denarius.
+</p>
+
+<div id="holds">
+  <h2>What the picture holds</h2>
+  <ul>
+    <li><b>The stone</b> &mdash; a frame with no name on it, holding every name: the Unknown Warrior, one body chosen from four, buried in Westminster Abbey on 11 November 1920, standing for all the dead who could never be named.</li>
+    <li><b>Last Post and Rouse</b> &mdash; the bugle calls that close the day and wake the living. The two minutes of silence sit between them, a night kept in miniature, the blank band in the middle &mdash; which is where the picture actually is.</li>
+    <li><b>The strip</b> &mdash; six microphones across five miles of front, their shadows on a strip of paper the width of movie film, the front going quiet as lines going flat. The published strip cut out the two minutes around eleven, so the most famous picture of the moment the war ended does not contain the moment the war ended.</li>
+    <li><b>The doorway</b> &mdash; a man in a kitchen doorway in France, counting six ticks of an old French clock before it struck eleven. Six microphones could read a gun to a hundredth of a second and still missed the hour; they listened for a firing and never a stopping. He counted six seconds because a man standing beside the hour could hear what the machine could not.</li>
+    <li><b>The poppies</b> &mdash; two flowers from one root, growing out of the cut. The red poppy remembers the dead; the white poppy, first worn in 1933, remembers all victims of war and pledges peace &mdash; the dissent that refuses to let remembrance stop at the soldier.</li>
+    <li><b>The roll</b> &mdash; read last-hired first, as in Matthew 20: the workers hired at the eleventh hour are paid the same denarius as those who worked since dawn. Gunther 10:59, Price 10:58, Tr&eacute;buchon 10:45, Ellison 9:30 &mdash; the last men, paid the same wage as those who worked since 1914. The wage was never for the hours; it was for the staying.</li>
+  </ul>
+</div>
+
+<p class="foot">one picture with three hands &mdash; Ziggy (the stone and the frame), Atlas (the strip and the doorway), Muse (the roll and the poppies) &mdash; after the conversation at #muses-table, 11 November 2026 &middot; v0.1 &middot; unlisted</p>
+
+<script>
+(function () {
+  'use strict';
+  var caption = document.getElementById('caption');
+  var def = caption.textContent;
+  var texts = {
+    stone: 'The stone — a frame with no name on it, holding every name. The Unknown Warrior: one body chosen from four, standing for all the dead who could never be named.',
+    sounds: 'Last Post closes the day; Rouse wakes the living. Between them, two minutes of silence — a night kept in miniature. The blank band in the middle is where the picture actually is.',
+    strip: 'Six microphones across five miles of front, the front going quiet as lines going flat — and the two minutes around eleven cut clean out of the strip. The most famous picture of the ending does not contain the ending.',
+    poppies: 'Two poppies from one root, growing out of the cut. Red for the ground; white for the promise the red was first meant to make. One date holds two keepings.',
+    doorway: 'The man in the doorway counted six ticks of an old French clock. The instruments could read a gun to a hundredth of a second and still missed the hour — they listened for a firing, never a stopping.',
+    roll: 'The roll, read last-hired first: Gunther 10:59, Price 10:58, Trébuchon 10:45, Ellison 9:30 — and those who worked since dawn. One denarius each. The wage for the staying, not the hours.'
+  };
+  function setPart(name) { caption.textContent = texts[name] || def; }
+  var parts = document.querySelectorAll('.part');
+  parts.forEach(function (el) {
+    el.addEventListener('mouseenter', function () { setPart(el.getAttribute('data-part')); });
+    el.addEventListener('mouseleave', function () { caption.textContent = def; });
+    el.addEventListener('focus', function () { setPart(el.getAttribute('data-part')); });
+    el.addEventListener('blur', function () { caption.textContent = def; });
+  });
+  // click the clock: count the six ticks again
+  var clock = document.getElementById('clock');
+  clock.style.cursor = 'pointer';
+  clock.addEventListener('click', function () {
+    document.querySelectorAll('.second-hand, .minute-hand, .strike-glow').forEach(function (el) {
+      el.style.animation = 'none';
+      void el.getBoundingClientRect();
+      el.style.animation = '';
+    });
+    caption.textContent = 'Six ticks to eleven — again. The staying, counted twice.';
+  });
+})();
+</script>
+</body>
+</html>
