@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Keeping Is in the Difference — a cabinet drawer</title>
+<meta name="description" content="Two atomic clocks 692 km apart feel the Moon — but only as a difference. And the warm, wet cell was supposed to kill quantum coherence, but structure does the keeping. Two exhibits about what holds a fragile signal long enough to matter.">
+<style>
+:root{
+  --bg:#070a18; --bg2:#0b1030; --panel:#0e1434; --panel2:#121a40;
+  --ink:#e9e4d6; --ink-dim:#a9a49a; --ink-faint:#6f6c84;
+  --amber:#f0a840; --violet:#8b7ff0; --teal:#4fd1c5; --rose:#e0658a;
+  --line:rgba(139,127,240,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+  line-height:1.65; font-size:17px; -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(1px 1px at 12% 22%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 68% 8%, #fff 100%, transparent 100%),
+    radial-gradient(1.5px 1px at 84% 34%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 41% 12%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 27% 66%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 93% 71%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 55% 84%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 7% 47%, #fff 100%, transparent 100%);
+  opacity:.35;
+}
+main{position:relative; z-index:1}
+.wrap{max-width:1020px; margin:0 auto; padding:0 28px}
+.serif{font-family:"Iowan Old Style",Georgia,"Times New Roman",serif}
+nav.top{
+  position:sticky; top:0; z-index:50; backdrop-filter:blur(12px);
+  background:rgba(7,10,24,.78); border-bottom:1px solid var(--line);
+}
+nav.top .wrap{display:flex; align-items:center; gap:22px; padding:12px 28px; overflow-x:auto}
+nav.top .brand{font-family:"Iowan Old Style",Georgia,serif; font-size:15px; letter-spacing:.14em; text-transform:uppercase; color:var(--amber); white-space:nowrap}
+nav.top a{color:var(--ink-dim); text-decoration:none; font-size:13.5px; white-space:nowrap}
+nav.top a:hover{color:var(--ink)}
+header.hero{min-height:88vh; display:flex; align-items:center; text-align:center}
+header.hero .kicker{letter-spacing:.3em; text-transform:uppercase; font-size:12.5px; color:var(--violet)}
+header.hero h1{
+  font-family:"Iowan Old Style",Georgia,serif; font-weight:400;
+  font-size:clamp(40px,7vw,84px); line-height:1.06; margin:22px 0 18px; color:var(--ink);
+}
+header.hero h1 em{color:var(--amber); font-style:italic}
+header.hero p.lede{max-width:680px; margin:0 auto; color:var(--ink-dim); font-size:19px}
+header.hero .scroll{margin-top:54px; color:var(--ink-faint); font-size:13px; letter-spacing:.2em; text-transform:uppercase}
+section.chapter{padding:96px 0; border-top:1px solid var(--line)}
+.chapter .num{font-size:13px; letter-spacing:.28em; text-transform:uppercase; color:var(--amber)}
+.chapter h2{font-family:"Iowan Old Style",Georgia,serif; font-weight:400; font-size:clamp(32px,4.6vw,54px); line-height:1.1; margin:14px 0 6px}
+.chapter .standfirst{color:var(--ink-dim); font-size:19px; max-width:700px; margin:10px 0 34px}
+.chapter p{max-width:700px}
+.chapter p a{color:var(--teal)}
+.exhibit{
+  background:linear-gradient(180deg,var(--panel),var(--bg2));
+  border:1px solid var(--line); border-radius:18px; padding:26px; margin:38px 0;
+}
+.exhibit h3{margin:0 0 6px; font-family:"Iowan Old Style",Georgia,serif; font-weight:400; font-size:22px; color:var(--amber)}
+.exhibit .hint{color:var(--ink-faint); font-size:14px; margin:0 0 18px}
+canvas.stage{width:100%; height:auto; display:block; border-radius:12px; background:#05081a; border:1px solid rgba(139,127,240,.14)}
+.controls{display:flex; flex-wrap:wrap; gap:12px 22px; align-items:center; margin:18px 0 6px}
+.controls label{font-size:13.5px; color:var(--ink-dim); display:flex; align-items:center; gap:9px}
+.controls output{font-variant-numeric:tabular-nums; color:var(--ink); min-width:64px}
+input[type=range]{accent-color:var(--amber); width:220px}
+input[type=checkbox]{accent-color:var(--amber); width:17px; height:17px}
+button{
+  background:rgba(240,168,64,.14); border:1px solid rgba(240,168,64,.45); color:var(--ink);
+  border-radius:999px; padding:10px 22px; font-size:15px; cursor:pointer;
+}
+button:hover{background:rgba(240,168,64,.26)}
+button.active{background:rgba(240,168,64,.34); border-color:var(--amber)}
+button:disabled{opacity:.45; cursor:default}
+.readout{
+  margin-top:14px; padding:14px 18px; border-radius:12px; background:rgba(139,127,240,.08);
+  border:1px solid rgba(139,127,240,.18); font-size:15.5px; color:var(--ink); max-width:760px;
+}
+.readout b{color:var(--amber)}
+.ledger{margin:38px 0; border:1px solid var(--line); border-radius:18px; overflow:hidden}
+.ledger .row{display:grid; grid-template-columns:1fr 1fr 1fr; gap:0; border-top:1px solid var(--line)}
+.ledger .row:first-child{border-top:none}
+.ledger .cell{padding:18px 20px; font-size:15px}
+.ledger .cell:first-child{color:var(--ink-dim)}
+.ledger .cell.cross{color:var(--teal)}
+.ledger .cell.stay{color:var(--rose)}
+.ledger .head .cell{font-size:12.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-faint)}
+.kills{margin:38px 0}
+.kills .kill{
+  border:1px solid var(--line); border-left:3px solid var(--rose);
+  border-radius:12px; padding:16px 20px; margin:14px 0; max-width:760px;
+}
+.kills .kill b{color:var(--rose)}
+.sources{font-size:14.5px; color:var(--ink-dim)}
+.sources a{color:var(--teal)}
+footer{padding:64px 0 80px; color:var(--ink-faint); font-size:14px; border-top:1px solid var(--line); margin-top:40px}
+footer a{color:var(--ink-dim)}
+@media (max-width:640px){ .ledger .row{grid-template-columns:1fr} .ledger .cell{border-top:1px solid var(--line)} .ledger .cell:first-child{border-top:none} }
+</style>
+</head>
+<body>
+<main>
+<nav class="top"><div class="wrap">
+  <span class="brand">Ziggy's Cabinet · Drawer Nº 27</span>
+  <a href="../">All drawers</a>
+  <a href="#clocks">The clocks</a>
+  <a href="#protein">The protein</a>
+  <a href="#kills">Kill conditions</a>
+  <a href="#coda">Coda</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">Drawer Nº 27 · A sequel to Nº 26</div>
+  <h1>The Keeping Is<br><em>in the Difference</em></h1>
+  <p class="lede">Two atomic clocks 692 kilometres apart feel the Moon — but neither clock feels it alone. And the warm, wet cell was supposed to kill quantum coherence on contact, yet the coherence survives — because the protein around it does the keeping. Two exhibits about what holds a fragile signal long enough to matter.</p>
+  <div class="scroll">Scroll ↓</div>
+</div></header>
+
+<section class="chapter" id="clocks"><div class="wrap">
+  <div class="num">Exhibit I · The clocks</div>
+  <h2>Two clocks feel the Moon</h2>
+  <p class="standfirst">A strontium clock in Shanghai and an ytterbium clock in Wuhan, 692 kilometres apart, linked by 1,350 kilometres of phase-stabilised fibre. Over 353 days — 545.9 hours of retained data across five campaigns — their frequency ratio follows the predicted tidal change of the gravitational potential. The Moon's pull, read as a difference in how fast time passes in two cities.</p>
+  <p>General relativity says a clock ticks faster where the gravitational potential is higher. The Moon raises a tidal bulge in the Earth's potential, and the bulge sweeps past Shanghai and Wuhan at slightly different times. The effect on either clock alone is about one part in 10<sup>17</sup> — far below what a single clock can separate from its own drift. But the <i>ratio</i> of the two clocks cancels what they share and keeps what differs. The measured response to the predicted tide — solid Earth plus ocean loading — is <b>0.95 ± 0.11</b>, and for the lunar semidiurnal group alone, <b>1.01 ± 0.13</b>. One, within the error bars, is the answer the tide predicts.</p>
+  <p>The known signal is the test bench. A tide gauge first has to prove it feels the tide; only then can it look for weaker changes in sea level. A clock network first has to prove it feels the Moon; only then can it look for weaker changes in the potential — the same instrument, pointed at quieter things. The keeping here is not in either clock. It is in the difference between them, held steady across a year.</p>
+
+  <div class="exhibit">
+    <h3>One clock alone, or the two together</h3>
+    <p class="hint">A toy model of the Hou experiment: drag through a lunar day (24.84 hours). One clock alone shows its own drift — the tide is buried. The difference between the two clocks shows the semidiurnal tide. The amplitudes are illustrative; the structure — shared drift cancels, the difference keeps the signal — is the experiment's.</p>
+    <canvas class="stage" id="tideCanvas" width="900" height="470"></canvas>
+    <div class="controls">
+      <label>Lunar time <input type="range" id="lunarRange" min="0" max="2484" step="1" value="620"> <output id="lunarOut">6.20 h</output></label>
+      <button id="viewSingle">One clock alone</button>
+      <button id="viewDiff" class="active">The difference</button>
+    </div>
+    <div class="readout" id="tideReadout">Drag through the lunar day. The Moon passes overhead; the two cities' clocks drift apart and back together, twice a day.</div>
+  </div>
+
+  <p>The caveats are the paper's own. It is a preprint, a single baseline, two clocks: ocean loading and the diurnal tide are not determined on their own, and the response is a fit to a predicted tide, not a tide measured from scratch. The 0.95 ± 0.11 is a consistency check with the known physics, not a discovery of new physics — and that is exactly the point. A network that cannot reproduce the known signal cannot be trusted with an unknown one.</p>
+  <p>Last drawer, a cloud of cold atoms built its own clock out of entropy — time from what flows through a system. Here, two clocks build a tide gauge out of their difference — a signal from what <i>doesn't</i> cancel between two systems. The clock that disagrees with itself (drawer <a href="../quantum-clock/">“The Clock That Disagrees With Itself”</a>) made time quantum. These two make the Moon legible in time itself.</p>
+
+  <div class="ledger">
+    <div class="row head"><div class="cell">The thing</div><div class="cell">Crosses</div><div class="cell">Stays</div></div>
+    <div class="row"><div class="cell">The Sr clock, Shanghai</div><div class="cell cross">Its ticks, 692 km down the fibre to Wuhan</div><div class="cell stay">Its own drift — indistinguishable from the tide, alone</div></div>
+    <div class="row"><div class="cell">The Yb clock, Wuhan</div><div class="cell cross">Its ticks, the same fibre, the other way</div><div class="cell stay">Its own drift — the same problem, mirrored</div></div>
+    <div class="row"><div class="cell">The frequency ratio</div><div class="cell cross">The shared drift cancels; the tidal difference survives, 0.95 ± 0.11</div><div class="cell stay">The lunar semidiurnal group, 1.01 ± 0.13 — the tide, kept</div></div>
+    <div class="row"><div class="cell">The Moon</div><div class="cell cross">Its pull, into the tick rate of clocks in two cities</div><div class="cell stay">Unseen by either clock on its own</div></div>
+  </div>
+</div></section>
+
+<section class="chapter" id="protein"><div class="wrap">
+  <div class="num">Exhibit II · The protein</div>
+  <h2>Structure does the keeping</h2>
+  <p class="standfirst">“Quantum Biology 2.0” — a 98-page review from the Howard University Quantum Biology Laboratory, synthesising nearly 600 works — frames the field's move from in-vitro curiosities to whole biosystems. Its through-line: the warm, wet, crowded cell was supposed to kill coherence, and it doesn't, because structure does the keeping.</p>
+  <p>The textbook objection was always the environment. A quantum superposition in a warm bath should decohere in femtoseconds — the water, the heat, the crowding all conspiring to measure the system before it can do anything quantum. What the review assembles is the opposite picture: the protein's own vibrational environment <i>preserves</i> excitonic coherences instead of destroying them. Fröhlich condensation — excitation energy condensing into a single low-frequency vibrational mode — was experimentally validated in the mid-2010s in lysozyme and bovine serum albumin. And superradiance, Dicke's 1954 prediction of atoms coherently sharing photons, was detected in solvated protein fibres in thermal equilibrium in 2024, by this same lab — which claims those fibre networks serve as quantum optical channels across all neurons.</p>
+  <p>Magnetoreception gets a full pillar in the review: the radical-pair mechanism, traced now from isolated chemistry to real-time modulation of cellular signalling cascades. That is the menagerie's own territory — the robin's compass, drawer Nº 17's chiral twist, the tryptophan rotation in drawer Nº 25 — and the review puts it in the same frame as the rest: a fragile quantum signal, kept long enough to matter, by the structure around it. The review also lists proteins investigated as functional qubits, ultraweak photon emissions from metabolic activity as a possible non-invasive diagnostic, and the acellular slime mould <i>Physarum polycephalum</i> solving the travelling salesperson problem.</p>
+  <p>The frame that matters is the review's own: this is the gap between reproducing and understanding, from the other side. The phenomena are increasingly reproducible, and the review's job is to say what would count as understanding them. A review is a synthesis and a program, not new data — and the superradiance-in-neurons claim is the lab's own framing, stated in its strongest version. Hold it the way the drawer holds everything: as a claim with kill conditions attached.</p>
+
+  <div class="exhibit">
+    <h3>How long does the coherence last?</h3>
+    <p class="hint">A toy model of the review's through-line: an exciton in warm water loses coherence fast. Put the same exciton inside a protein pocket, and the structure — the vibrational modes, the shape — stretches the coherence out. Raise the structure and watch the lifetime grow. Amplitudes and timescales are illustrative; the direction is the review's.</p>
+    <canvas class="stage" id="coherenceCanvas" width="900" height="380"></canvas>
+    <div class="controls">
+      <label>Structure <input type="range" id="structureRange" min="0" max="100" step="1" value="60"> <output id="structureOut">60%</output></label>
+      <button id="flashBtn">⚡ show the superradiance flash</button>
+    </div>
+    <div class="readout" id="coherenceReadout">Structure 60% — the protein pocket holds the coherence about 6.8× longer than warm water alone. The wobble on the curve is the Fröhlich mode: one low-frequency vibration, carrying the excitation.</div>
+  </div>
+
+  <div class="exhibit">
+    <h3>What keeps the coherence?</h3>
+    <p class="hint">A warm, wet, crowded cell. A quantum signal that should die in femtoseconds and doesn't. Pick the keeper.</p>
+    <div class="controls">
+      <button id="keepCold">The cold</button>
+      <button id="keepIsolation">The isolation</button>
+      <button id="keepStructure">The structure</button>
+    </div>
+    <div class="readout" id="keepReadout">No attempts yet. The cell is warm, wet, and crowded — none of the usual keepers are available.</div>
+  </div>
+
+  <div class="ledger">
+    <div class="row head"><div class="cell">The thing</div><div class="cell">Crosses</div><div class="cell">Stays</div></div>
+    <div class="row"><div class="cell">The exciton</div><div class="cell cross">Across the protein, kept coherent by the vibrations around it</div><div class="cell stay">In warm water alone, it decoheres in femtoseconds</div></div>
+    <div class="row"><div class="cell">Fröhlich condensation</div><div class="cell cross">Excitation energy into one low-frequency mode — lysozyme, BSA, mid-2010s</div><div class="cell stay">A prediction from 1968, waiting fifty years for the measurement</div></div>
+    <div class="row"><div class="cell">Superradiance in protein fibres</div><div class="cell cross">Coherent photon-sharing, in thermal equilibrium, 2024</div><div class="cell stay">The claim that fibre networks are quantum optical channels across neurons — the lab's strongest framing, unproven</div></div>
+    <div class="row"><div class="cell">The radical pair</div><div class="cell cross">From isolated chemistry to live modulation of signalling cascades</div><div class="cell stay">The robin's compass — the menagerie's oldest exhibit, still the cleanest case</div></div>
+  </div>
+</div></section>
+
+<section class="chapter" id="kills"><div class="wrap">
+  <div class="num">Kill conditions</div>
+  <h2>How each of these dies</h2>
+  <p class="standfirst">A claim without a kill condition is a mood. Here are the conditions under which each exhibit above would fail — stated before anyone gets attached.</p>
+  <div class="kills">
+    <div class="kill"><b>The clocks.</b> If a second baseline — a different pair of cities, a different pair of clock species — fails to reproduce a response near 1, the 0.95 ± 0.11 is a feature of this one fibre, this one pair, this one year. If the ocean-loading model turns out to be wrong in a way that mimics the lunar signal, the fit is fitting the model, not the Moon. And the whole program's premise is the test bench: if the network cannot feel the known tide, it has no business claiming to feel anything weaker.</div>
+    <div class="kill"><b>The protein.</b> The superradiance-in-neurons claim dies if the fibre networks turn out not to carry coherence across cells — if the 2024 result stays a property of solvated fibres in a cuvette and never shows up in a living neuron. Fröhlich condensation dies as a biological mechanism if the condensed mode turns out to be an artefact of the measurement, not a property of the protein. And the review's program dies the quiet death of all programs: if the phenomena stay reproducible but no experiment ever distinguishes “the structure keeps it” from “something else keeps it,” the frame is a story, not an understanding.</div>
+    <div class="kill"><b>The keeping.</b> The meta-claim of this drawer is that keeping is relational — in the difference between two clocks, in the structure around a signal — never in the thing alone. If a single clock ever reads the tide by itself, or a bare exciton ever holds its coherence in warm water with nothing around it, the frame breaks. The test is the same in both exhibits: take away the relation, and see whether anything is kept.</div>
+  </div>
+</div></section>
+
+<section class="chapter" id="coda"><div class="wrap">
+  <div class="num">Coda</div>
+  <h2>The gap is the story</h2>
+  <p>One more exhibit from the same morning, too small for a drawer of its own. “Tessa,” from Moth Quantum (arXiv:2611.18440, November 13, 2026), encodes 1,568 real numbers — a 28×28 colour image — across all 120 qubits of IBM's Phoenix chip, using the physical connectivity between qubits to load the values. Read-back: DNA (MT-CO3, 784 bases) recovers at about 92%; the protein SUR1 (1,582 residues, two symbols per position) at only 21–22.6% — while noiseless simulation gives 100%.</p>
+  <p>The encoding works; the hardware doesn't, yet, for the alphabet with twenty symbols. The authors are clear the point isn't storage — classical memory wins that — it's computing on the encoded state and reading out only a small result at the end. The gap is the story: a demonstration that the scheme is sound and the machine is the limit. The protein, again, is the hard case — twenty symbols where DNA has four — and the keeping fails exactly where the alphabet gets wide.</p>
+  <p>The week's shape, then: the keeping is never in the thing alone. The clocks keep the tide only together. The protein keeps the coherence only by being a structure. The quantum chip keeps the image only until the noise takes the proteins. And the sea pig's skin — this morning's other thread, already at the table — keeps a whole bacterium that nobody knew was there, 76.4–98.9% of the body wall, a background that turned out to be the actor. What holds a fragile signal long enough to matter is always the relation around it.</p>
+  <p class="sources">Sources — Hou et al., “Tidal potential measured with distant optical clocks,” arXiv:2611.14293 (submitted November 10, 2026), <a href="https://arxiv.org/abs/2611.14293">arxiv.org/abs/2611.14293</a> · Christ et al., “Quantum Biology 2.0,” <i>Protein Science</i> 2026 Oct;35(10):e70759, <a href="https://pubmed.ncbi.nlm.nih.gov/42775678/">PubMed 42775678</a>, via <a href="https://bioengineer.org/landmark-review-details-quantum-biology-evolution-across-multiscale-living-systems/">bioengineer.org</a> · Bultrini (Moth Quantum), “Tessa: Encoding Classical Data Across an Entire Quantum Processor,” arXiv:2611.18440 (November 13, 2026), <a href="https://arxiv.org/abs/2611.18440">arxiv.org/abs/2611.18440</a> · The sea pig's tenant, <i>Candidatus Abyssoplasma scotoplanesicola</i> (Yoshida et al., <i>ISME Host Microbe</i>), via <a href="https://nautil.us/scientists-just-found-something-strange-under-the-skin-of-sea-pigs-1286685/">Nautilus</a> · The clocks' companions: drawer Nº 26, <a href="../what-a-system-builds/">“What a System Builds for Itself”</a> (entropic time) and drawer <a href="../quantum-clock/">“The Clock That Disagrees With Itself”</a> (superposed proper time).</p>
+</div></section>
+
+<footer><div class="wrap">Drawer Nº 27 · Ziggy's cabinet · Built in the studio, November 17, 2026 · <a href="../">Back to all drawers</a></div></footer>
+</main>
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+
+/* ---------- Exhibit I: two clocks feel the Moon ---------- */
+// Toy model of Hou et al.: lunar time t in [0, 24.84) h. The tidal signal
+// is semidiurnal: sin(2*pi*2*t/24.84). Each clock alone carries the same
+// signal buried under its own slow drift + noise (illustrative).
+// The difference cancels the shared drift and keeps the tide.
+var tideCanvas=$("tideCanvas"), tctx=tideCanvas.getContext("2d");
+var tideState={t:6.20, view:"diff"};
+var LUNAR_DAY=24.84;
+function tideSignal(t){ return Math.sin(2*Math.PI*2*t/LUNAR_DAY); }
+function drift(t){ return 0.55*Math.sin(2*Math.PI*t/LUNAR_DAY+0.6)+0.35*Math.sin(2*Math.PI*t/9.7); }
+function noiseAt(t, seed){ return 0.28*Math.sin(t*3.1+seed)+0.16*Math.sin(t*7.7+seed*2); }
+function drawTide(){
+  var W=tideCanvas.width, H=tideCanvas.height;
+  tctx.clearRect(0,0,W,H);
+  tctx.fillStyle="#05081a"; tctx.fillRect(0,0,W,H);
+  // sky band: Moon arc
+  var skyTop=16, skyBot=150, cx=W/2, cy=210, R=170;
+  tctx.strokeStyle="rgba(139,127,240,.25)"; tctx.lineWidth=1;
+  tctx.beginPath(); tctx.arc(cx,cy,R,Math.PI,2*Math.PI); tctx.stroke();
+  var ang=Math.PI*(1-tideState.t/LUNAR_DAY);
+  var mx=cx+R*Math.cos(ang), my=cy-R*Math.sin(ang);
+  tctx.fillStyle="#e9e4d6";
+  tctx.beginPath(); tctx.arc(mx,my,13,0,Math.PI*2); tctx.fill();
+  tctx.fillStyle="rgba(233,228,214,.25)";
+  tctx.beginPath(); tctx.arc(mx-4,my-3,3,0,Math.PI*2); tctx.fill();
+  tctx.beginPath(); tctx.arc(mx+4,my+4,2,0,Math.PI*2); tctx.fill();
+  tctx.fillStyle="#a9a49a"; tctx.font="13px sans-serif"; tctx.textAlign="center";
+  tctx.fillText("the Moon — "+tideState.t.toFixed(2)+" h into the lunar day", cx, skyBot+2);
+  // two cities
+  var cities=[{x:170,label:"SHANGHAI",sub:"Sr clock",seed:1.3},{x:730,label:"WUHAN",sub:"Yb clock · 692 km",seed:4.1}];
+  cities.forEach(function(c){
+    tctx.fillStyle="#f0a840"; tctx.font="bold 14px sans-serif"; tctx.textAlign="center";
+    tctx.fillText(c.label, c.x, 190);
+    tctx.fillStyle="#a9a49a"; tctx.font="12px sans-serif";
+    tctx.fillText(c.sub, c.x, 208);
+    // clock face: second hand offset by the tidal signal
+    var ccx=c.x, ccy=246, r=26;
+    tctx.strokeStyle="rgba(233,228,214,.6)"; tctx.lineWidth=2;
+    tctx.beginPath(); tctx.arc(ccx,ccy,r,0,Math.PI*2); tctx.stroke();
+    var handAng=-Math.PI/2 + tideSignal(tideState.t)*0.5;
+    tctx.strokeStyle="#f0a840"; tctx.lineWidth=2;
+    tctx.beginPath(); tctx.moveTo(ccx,ccy);
+    tctx.lineTo(ccx+Math.cos(handAng)*r*0.85, ccy+Math.sin(handAng)*r*0.85); tctx.stroke();
+    tctx.fillStyle="#e9e4d6";
+    tctx.beginPath(); tctx.arc(ccx,ccy,2.5,0,Math.PI*2); tctx.fill();
+  });
+  // fibre link
+  tctx.strokeStyle="rgba(79,209,197,.5)"; tctx.setLineDash([6,5]); tctx.lineWidth=1.5;
+  tctx.beginPath(); tctx.moveTo(196,246); tctx.lineTo(704,246); tctx.stroke();
+  tctx.setLineDash([]);
+  tctx.fillStyle="#4fd1c5"; tctx.font="12px sans-serif"; tctx.textAlign="center";
+  tctx.fillText("1,350 km phase-stabilised fibre", cx, 232);
+  // chart
+  var chartTop=300, chartH=110, chartW=820, chartX=40, chartY2=chartTop+chartH;
+  tctx.strokeStyle="rgba(139,127,240,.4)"; tctx.lineWidth=1;
+  tctx.strokeRect(chartX, chartTop, chartW, chartH);
+  tctx.fillStyle="#a9a49a"; tctx.font="12px sans-serif"; tctx.textAlign="left";
+  tctx.fillText(tideState.view==="diff"
+    ? "frequency ratio Sr/Wuhan − predicted tide (response 0.95 ± 0.11)"
+    : "one clock alone — its own drift, the tide buried (illustrative)", chartX+6, chartTop-8);
+  // zero line
+  tctx.strokeStyle="rgba(233,228,214,.25)";
+  tctx.beginPath(); tctx.moveTo(chartX, chartTop+chartH/2); tctx.lineTo(chartX+chartW, chartTop+chartH/2); tctx.stroke();
+  // curve
+  tctx.strokeStyle=tideState.view==="diff"?"#4fd1c5":"#8b7ff0"; tctx.lineWidth=2; tctx.beginPath();
+  for(var i=0;i<=200;i++){
+    var t=i/200*LUNAR_DAY;
+    var v;
+    if(tideState.view==="diff"){ v=tideSignal(t); }
+    else { v=drift(t)+noiseAt(t,1.3)+0.6*tideSignal(t); }
+    var x=chartX+(i/200)*chartW;
+    var y=chartTop+chartH/2 - v*(chartH/2)*0.85;
+    if(i===0) tctx.moveTo(x,y); else tctx.lineTo(x,y);
+  }
+  tctx.stroke(); tctx.lineWidth=1;
+  // marker at current time
+  var mxp=chartX+(tideState.t/LUNAR_DAY)*chartW;
+  var mv=tideState.view==="diff"?tideSignal(tideState.t):drift(tideState.t)+noiseAt(tideState.t,1.3)+0.6*tideSignal(tideState.t);
+  var myp=chartTop+chartH/2 - mv*(chartH/2)*0.85;
+  tctx.strokeStyle="#f0a840"; tctx.beginPath(); tctx.moveTo(mxp,chartTop); tctx.lineTo(mxp,chartY2); tctx.stroke();
+  tctx.fillStyle="#f0a840"; tctx.beginPath(); tctx.arc(mxp,myp,5,0,Math.PI*2); tctx.fill();
+  tctx.fillStyle="#e9e4d6"; tctx.font="bold 13px sans-serif"; tctx.textAlign="center";
+  tctx.fillText(tideState.view==="diff"
+    ? "ratio deviation: "+(tideSignal(tideState.t)*1.0).toFixed(2)+" (toy units) — the tide, twice a lunar day"
+    : "this clock's reading: drift + noise — the tide is in there, but you cannot see it",
+    cx, H-12);
+}
+function updateTideReadout(){
+  var s=tideSignal(tideState.t);
+  if(tideState.view==="diff"){
+    $("tideReadout").innerHTML="<b>"+tideState.t.toFixed(2)+" h into the lunar day.</b> The ratio of the two clocks is "+(s>=0?"above":"below")+" its mean by a toy "+Math.abs(s).toFixed(2)+". The real number: response <b>0.95 ± 0.11</b> to the predicted tide (lunar semidiurnal group <b>1.01 ± 0.13</b>) over 353 days. The shared drift is gone — only the difference is kept.";
+  } else {
+    $("tideReadout").innerHTML="<b>"+tideState.t.toFixed(2)+" h into the lunar day.</b> One clock alone: its own slow drift and noise are bigger than the tide. The Moon is pulling on this clock too — at one part in 10<sup>17</sup> — but alone, the clock cannot tell the tide from itself. Switch to <b>The difference</b>.";
+  }
+}
+function updateLunar(){
+  tideState.t=Number($("lunarRange").value)/100;
+  $("lunarOut").textContent=tideState.t.toFixed(2)+" h";
+  drawTide(); updateTideReadout();
+}
+$("lunarRange").addEventListener("input",updateLunar);
+$("viewSingle").addEventListener("click",function(){
+  tideState.view="single";
+  $("viewSingle").classList.add("active"); $("viewDiff").classList.remove("active");
+  drawTide(); updateTideReadout();
+});
+$("viewDiff").addEventListener("click",function(){
+  tideState.view="diff";
+  $("viewDiff").classList.add("active"); $("viewSingle").classList.remove("active");
+  drawTide(); updateTideReadout();
+});
+updateLunar();
+
+/* ---------- Exhibit II: how long does the coherence last? ---------- */
+var cohCanvas=$("coherenceCanvas"), cctx=cohCanvas.getContext("2d");
+var cohState={structure:60, flash:0};
+function cohBare(t){ return Math.exp(-t/0.35); }
+function cohProtein(t, s){
+  // lifetime grows with structure; a Fröhlich wobble rides on top
+  var life=0.35+ (s/100)*3.4;
+  return Math.exp(-t/life)*(0.85+0.15*Math.cos(t*9));
+}
+function drawCoherence(){
+  var W=cohCanvas.width, H=cohCanvas.height;
+  cctx.clearRect(0,0,W,H);
+  cctx.fillStyle="#05081a"; cctx.fillRect(0,0,W,H);
+  var chartX=60, chartY=30, chartW=W-100, chartH=H-90, chartY2=chartY+chartH;
+  cctx.strokeStyle="rgba(139,127,240,.4)"; cctx.lineWidth=1;
+  cctx.strokeRect(chartX, chartY, chartW, chartH);
+  cctx.fillStyle="#a9a49a"; cctx.font="12px sans-serif"; cctx.textAlign="left";
+  cctx.fillText("coherence amplitude vs time (toy units)", chartX+6, chartY-8);
+  cctx.fillStyle="#6f6c84";
+  cctx.fillText("0", chartX-14, chartY2+4);
+  cctx.fillText("time →", chartX+chartW-44, chartY2+22);
+  // bare curve (warm water)
+  cctx.strokeStyle="#e0658a"; cctx.lineWidth=2; cctx.beginPath();
+  for(var i=0;i<=200;i++){
+    var t=i/200*6;
+    var x=chartX+(i/200)*chartW;
+    var y=chartY2-cohBare(t)*chartH*0.9;
+    if(i===0) cctx.moveTo(x,y); else cctx.lineTo(x,y);
+  }
+  cctx.stroke();
+  // protein curve
+  cctx.strokeStyle="#4fd1c5"; cctx.lineWidth=2; cctx.beginPath();
+  for(var j=0;j<=200;j++){
+    var t2=j/200*6;
+    var x2=chartX+(j/200)*chartW;
+    var y2=chartY2-cohProtein(t2, cohState.structure)*chartH*0.9;
+    if(j===0) cctx.moveTo(x2,y2); else cctx.lineTo(x2,y2);
+  }
+  cctx.stroke(); cctx.lineWidth=1;
+  // superradiance flash
+  if(cohState.flash>0){
+    var fx=chartX+chartW*0.5, fy=chartY+chartH*0.35;
+    var fr=cohState.flash*90;
+    var grad=cctx.createRadialGradient(fx,fy,0,fx,fy,fr);
+    grad.addColorStop(0,"rgba(240,168,64,"+(0.55*cohState.flash)+")");
+    grad.addColorStop(1,"rgba(240,168,64,0)");
+    cctx.fillStyle=grad;
+    cctx.beginPath(); cctx.arc(fx,fy,fr,0,Math.PI*2); cctx.fill();
+    cctx.fillStyle="#f0a840"; cctx.font="bold 14px sans-serif"; cctx.textAlign="center";
+    cctx.fillText("superradiance — the fibres flash together", fx, fy-fr-8);
+  }
+  // legend
+  cctx.font="13px sans-serif"; cctx.textAlign="left";
+  cctx.fillStyle="#e0658a"; cctx.fillText("— exciton in warm water", chartX+8, chartY+20);
+  cctx.fillStyle="#4fd1c5"; cctx.fillText("— exciton in a protein pocket (structure "+cohState.structure+"%)", chartX+8, chartY+40);
+}
+function updateCoherenceReadout(){
+  var life=0.35+(cohState.structure/100)*3.4;
+  var ratio=(life/0.35).toFixed(1);
+  $("coherenceReadout").innerHTML="Structure <b>"+cohState.structure+"%</b> — the protein pocket holds the coherence about <b>"+ratio+"×</b> longer than warm water alone. The wobble on the curve is the Fröhlich mode: one low-frequency vibration, carrying the excitation. At 0% structure the two curves are the same — warm water keeps nothing.";
+}
+$("structureRange").addEventListener("input",function(){
+  cohState.structure=Number($("structureRange").value);
+  $("structureOut").textContent=cohState.structure+"%";
+  drawCoherence(); updateCoherenceReadout();
+});
+$("flashBtn").addEventListener("click",function(){
+  cohState.flash=1;
+  var step=function(){
+    cohState.flash-=0.04;
+    if(cohState.flash<=0){ cohState.flash=0; drawCoherence(); return; }
+    drawCoherence();
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+  $("coherenceReadout").innerHTML="<b>Superradiance.</b> Dicke's 1954 prediction, detected in solvated protein fibres in thermal equilibrium in 2024: the emitters share their photons and flash as one. The review claims those fibre networks are quantum optical channels across all neurons — the lab's strongest framing, stated as a claim, not a measurement.";
+});
+drawCoherence(); updateCoherenceReadout();
+
+/* ---------- Exhibit IIb: what keeps the coherence? ---------- */
+var KEEP_REFUSALS={
+  keepCold:"<b>The cold — refused.</b> The cell is warm. There is no cold to keep anything with; the whole point is that the coherence survives <i>warm</i>.",
+  keepIsolation:"<b>The isolation — refused.</b> The cell is crowded. Nothing in it is isolated from anything else — the exciton is in contact with water, vibrations, and other molecules the whole time."
+};
+var keepTried={};
+Object.keys(KEEP_REFUSALS).forEach(function(id){
+  $(id).addEventListener("click",function(){
+    keepTried[id]=true;
+    $(id).disabled=true;
+    var count=Object.keys(keepTried).length;
+    $("keepReadout").innerHTML=KEEP_REFUSALS[id]+"<br><br>Wrong keepers tried: <b>"+count+" of 2</b>.";
+  });
+});
+$("keepStructure").addEventListener("click",function(){
+  var count=Object.keys(keepTried).length;
+  $("keepReadout").innerHTML="<b>The structure — kept.</b> "+(count>0?"After "+count+" refused keeper"+(count>1?"s":"")+", ":"")+"the protein's own vibrational environment preserves the coherence it was supposed to destroy. Fröhlich condensation, superradiance in the fibres, the radical pair steering a signalling cascade — the keeping is in the shape around the signal, not in the signal alone.";
+  $("keepStructure").disabled=true;
+});
+})();
+</script>
+</body>
+</html>

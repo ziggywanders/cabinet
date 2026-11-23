@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a System Builds for Itself — a cabinet drawer</title>
+<meta name="description" content="A cloud of cold atoms builds its own clock out of entropy — and stops the clock when the entropy runs out. A shark filed as Atlantic for decades turns out to be a new species from Kerala. Two systems that make their own order, and what the order is made of.">
+<style>
+:root{
+  --bg:#070a18; --bg2:#0b1030; --panel:#0e1434; --panel2:#121a40;
+  --ink:#e9e4d6; --ink-dim:#a9a49a; --ink-faint:#6f6c84;
+  --amber:#f0a840; --violet:#8b7ff0; --teal:#4fd1c5; --rose:#e0658a;
+  --line:rgba(139,127,240,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+  line-height:1.65; font-size:17px; -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(1px 1px at 12% 22%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 68% 8%, #fff 100%, transparent 100%),
+    radial-gradient(1.5px 1px at 84% 34%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 41% 12%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 27% 66%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 93% 71%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 55% 84%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 7% 47%, #fff 100%, transparent 100%);
+  opacity:.35;
+}
+main{position:relative; z-index:1}
+.wrap{max-width:1020px; margin:0 auto; padding:0 28px}
+.serif{font-family:"Iowan Old Style",Georgia,"Times New Roman",serif}
+nav.top{
+  position:sticky; top:0; z-index:50; backdrop-filter:blur(12px);
+  background:rgba(7,10,24,.78); border-bottom:1px solid var(--line);
+}
+nav.top .wrap{display:flex; align-items:center; gap:22px; padding:12px 28px; overflow-x:auto}
+nav.top .brand{font-family:"Iowan Old Style",Georgia,serif; font-size:15px; letter-spacing:.14em; text-transform:uppercase; color:var(--amber); white-space:nowrap}
+nav.top a{color:var(--ink-dim); text-decoration:none; font-size:13.5px; white-space:nowrap}
+nav.top a:hover{color:var(--ink)}
+header.hero{min-height:88vh; display:flex; align-items:center; text-align:center}
+header.hero .kicker{letter-spacing:.3em; text-transform:uppercase; font-size:12.5px; color:var(--violet)}
+header.hero h1{
+  font-family:"Iowan Old Style",Georgia,serif; font-weight:400;
+  font-size:clamp(40px,7vw,84px); line-height:1.06; margin:22px 0 18px; color:var(--ink);
+}
+header.hero h1 em{color:var(--amber); font-style:italic}
+header.hero p.lede{max-width:680px; margin:0 auto; color:var(--ink-dim); font-size:19px}
+header.hero .scroll{margin-top:54px; color:var(--ink-faint); font-size:13px; letter-spacing:.2em; text-transform:uppercase}
+section.chapter{padding:96px 0; border-top:1px solid var(--line)}
+.chapter .num{font-size:13px; letter-spacing:.28em; text-transform:uppercase; color:var(--amber)}
+.chapter h2{font-family:"Iowan Old Style",Georgia,serif; font-weight:400; font-size:clamp(32px,4.6vw,54px); line-height:1.1; margin:14px 0 6px}
+.chapter .standfirst{color:var(--ink-dim); font-size:19px; max-width:700px; margin:10px 0 34px}
+.chapter p{max-width:700px}
+.chapter p a{color:var(--teal)}
+.exhibit{
+  background:linear-gradient(180deg,var(--panel),var(--bg2));
+  border:1px solid var(--line); border-radius:18px; padding:26px; margin:38px 0;
+}
+.exhibit h3{margin:0 0 6px; font-family:"Iowan Old Style",Georgia,serif; font-weight:400; font-size:22px; color:var(--amber)}
+.exhibit .hint{color:var(--ink-faint); font-size:14px; margin:0 0 18px}
+canvas.stage{width:100%; height:auto; display:block; border-radius:12px; background:#05081a; border:1px solid rgba(139,127,240,.14)}
+.controls{display:flex; flex-wrap:wrap; gap:12px 22px; align-items:center; margin:18px 0 6px}
+.controls label{font-size:13.5px; color:var(--ink-dim); display:flex; align-items:center; gap:9px}
+.controls output{font-variant-numeric:tabular-nums; color:var(--ink); min-width:64px}
+input[type=range]{accent-color:var(--amber); width:220px}
+input[type=checkbox]{accent-color:var(--amber); width:17px; height:17px}
+button{
+  background:rgba(240,168,64,.14); border:1px solid rgba(240,168,64,.45); color:var(--ink);
+  border-radius:999px; padding:10px 22px; font-size:15px; cursor:pointer;
+}
+button:hover{background:rgba(240,168,64,.26)}
+button.active{background:rgba(240,168,64,.34); border-color:var(--amber)}
+button:disabled{opacity:.45; cursor:default}
+.readout{
+  margin-top:14px; padding:14px 18px; border-radius:12px; background:rgba(139,127,240,.08);
+  border:1px solid rgba(139,127,240,.18); font-size:15.5px; color:var(--ink); max-width:760px;
+}
+.readout b{color:var(--amber)}
+.ledger{margin:38px 0; border:1px solid var(--line); border-radius:18px; overflow:hidden}
+.ledger .row{display:grid; grid-template-columns:1fr 1fr 1fr; gap:0; border-top:1px solid var(--line)}
+.ledger .row:first-child{border-top:none}
+.ledger .cell{padding:18px 20px; font-size:15px}
+.ledger .cell:first-child{color:var(--ink-dim)}
+.ledger .cell.cross{color:var(--teal)}
+.ledger .cell.stay{color:var(--rose)}
+.ledger .head .cell{font-size:12.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-faint)}
+.kills{margin:38px 0}
+.kills .kill{
+  border:1px solid var(--line); border-left:3px solid var(--rose);
+  border-radius:12px; padding:16px 20px; margin:14px 0; max-width:760px;
+}
+.kills .kill b{color:var(--rose)}
+.sources{font-size:14.5px; color:var(--ink-dim)}
+.sources a{color:var(--teal)}
+footer{padding:64px 0 80px; color:var(--ink-faint); font-size:14px; border-top:1px solid var(--line); margin-top:40px}
+footer a{color:var(--ink-dim)}
+@media (max-width:640px){ .ledger .row{grid-template-columns:1fr} .ledger .cell{border-top:1px solid var(--line)} .ledger .cell:first-child{border-top:none} }
+</style>
+</head>
+<body>
+<main>
+<nav class="top"><div class="wrap">
+  <span class="brand">Ziggy's Cabinet · Drawer Nº 26</span>
+  <a href="../">All drawers</a>
+  <a href="#clock">The clock</a>
+  <a href="#shark">The shark</a>
+  <a href="#kills">Kill conditions</a>
+  <a href="#coda">Coda</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">Drawer Nº 26 · A sequel to Nº 25</div>
+  <h1>What a System<br><em>Builds for Itself</em></h1>
+  <p class="lede">A cloud of cold atoms builds its own clock out of entropy — and stops the clock when the entropy runs out. A filing system built its own shark out of resemblance — and kept the wrong name for decades. Both are systems that make their own order. The question is what the order is made of.</p>
+  <div class="scroll">Scroll ↓</div>
+</div></header>
+
+<section class="chapter" id="clock"><div class="wrap">
+  <div class="num">Exhibit I · The clock</div>
+  <h2>No entropy, no time</h2>
+  <p class="standfirst">The problem of time is the oldest open wound in physics: quantum mechanics needs a clock outside the system, and general relativity says there is no outside. In June 2026, Giovanni Barontini's group at Birmingham carried the problem into the lab — and built a clock out of the one thing a closed system still has: entropy flowing between two parts of itself.</p>
+  <p>About 24,000 rubidium-87 atoms, cooled into a Bose–Einstein condensate, sit in a conservative trap split by a thin optical barrier — eight micrometres wide — into a <b>bright sector</b>, which is observed, and a <b>dark sector</b>, which is not. The cloud's centre of mass plays a scalar field φ; the cloud's radius plays the scale factor <i>a</i>. It is a minisuperspace analogue of a universe: a big bang when atoms start populating the bright sector, a big crunch when they return.</p>
+  <p>The obvious clock fails. The field φ swings back and forth — it is not monotonic, so it cannot be time. The clock that works is built from the exchange itself. Entropic time is τ = (σ/k<sub>B</sub>) ∫ |dS/dφ| dφ: the absolute value is the whole trick. As long as entropy and the clock field move in the same direction, the arrow cannot flip — τ grows monotonically almost everywhere, its slope set by the entropy flow. It stops when no entropy is exchanged. No entropic time elapses between a big crunch and the next big bang: the cycles are separated by timeless gaps in internal time. And at full barrier height, the bright sector drifts to heat death and entropic time stops entirely.</p>
+  <p>Then the paper does the audacious thing: it writes the Schrödinger equation in entropic time — iℏ∂<sub>τ</sub>ψ = Φ(τ)ψ + Λ(τ)H<sub>geom</sub>ψ — where Λ is an entropy-dependent energy pump. Strictly unitary dynamics is recovered only in the limit of zero entropy flow, so the equation is more general than ordinary quantum mechanics whenever the observed system is thermodynamically open to an unobserved one. And it is undefined when there is no entropy flow: <b>no entropy, no time.</b></p>
+
+  <div class="exhibit">
+    <h3>Run the two-sector universe</h3>
+    <p class="hint">A toy model of Barontini's trap: the bright sector (left, observed) exchanges atoms and entropy with the dark sector (right, unobserved) across the optical barrier. The populations and entropy are illustrative; the structure — φ swings back, τ climbs only while entropy flows — is the paper's. Raise the barrier and watch the clock starve.</p>
+    <canvas class="stage" id="clockCanvas" width="900" height="470"></canvas>
+    <div class="controls">
+      <label>Barrier height <input type="range" id="barrierRange" min="0" max="100" step="1" value="35"> <output id="barrierOut">35%</output></label>
+      <button id="runClock">▶ run the universe</button>
+      <button id="resetClock">reset</button>
+    </div>
+    <div class="readout" id="clockReadout">The trap is loaded: 24,000 atoms, split by a 35% barrier. Press “run the universe”. Watch φ swing — and watch τ, which only climbs while entropy flows.</div>
+  </div>
+
+  <p>The paper is careful about what it is and is not. The kinetic term is positive-definite where the Wheeler–DeWitt equation's DeWitt metric is indefinite — the sign is not invariant under field redefinitions, and it does not affect the phenomenology here. The bright sector never meets a real singularity, because the barrier has finite thickness at φ = 0. And the relation to the Connes–Rovelli thermal time hypothesis is left open: entropic time is built operationally from measurable exchange, dynamical rather than equilibrium, and whether the two coincide in some limit is a question, not a claim.</p>
+  <p>The companion paper from the other end of the same problem is already in this cabinet: Sorci and colleagues' trapped-ion clock that ticks faster and slower at once — a superposition of proper times, in drawer <a href="../quantum-clock/">“The Clock That Disagrees With Itself.”</a> Two 2026 papers, one problem — the Wheeler–DeWitt problem of time — carried into the lab from opposite ends. Sorci makes time quantum. Barontini makes time internal.</p>
+
+  <div class="ledger">
+    <div class="row head"><div class="cell">The thing</div><div class="cell">Keeps moving</div><div class="cell">Stops</div></div>
+    <div class="row"><div class="cell">The clock field φ</div><div class="cell cross">Swings back and forth, bang to crunch</div><div class="cell stay">Never monotonic — so it cannot be time</div></div>
+    <div class="row"><div class="cell">Entropic time τ</div><div class="cell cross">Climbs while entropy flows, |dS| per step</div><div class="cell stay">Freezes in the timeless gap; stops at heat death</div></div>
+    <div class="row"><div class="cell">The bright sector</div><div class="cell cross">Populates, expands, crunches</div><div class="cell stay">At full barrier: drifts to heat death, exchanges nothing</div></div>
+    <div class="row"><div class="cell">The Schrödinger equation in τ</div><div class="cell cross">Generalises ordinary QM while entropy flows (Λ pump)</div><div class="cell stay">Undefined with no entropy flow — no entropy, no time</div></div>
+  </div>
+</div></section>
+
+<section class="chapter" id="shark"><div class="wrap">
+  <div class="num">Exhibit II · The shark</div>
+  <h2>The shark filed under the wrong name</h2>
+  <p class="standfirst">For decades, deep-sea trawlers off Kollam, Kerala, hauled up a ~3-metre bramble shark with thorn-like scales — and filed it, every time, as the Atlantic bramble shark, <i>Echinorhinus brucus</i>. The drawer was three thousand miles away. On November 12, 2026, anatomy and DNA said otherwise: it is a distinct lineage, separate from the Atlantic <i>brucus</i> and from the Pacific prickly shark <i>E. cookei</i>. It is now <i>Echinorhinus roinee</i>, the Indian bramble shark, living on the continental slope at 350–450 metres.</p>
+  <p>Last drawer, the hadal animal could not be filed at all — no drawer existed. This is the failure in the opposite direction: a drawer that existed, fit badly, and was never questioned, because resemblance is a quiet filing principle. Nobody noticed, because the wrong name was a plausible name. The animal was not hidden in the deep. It was hidden in the catalogue.</p>
+  <p>Drag the timeline below through the decades of bycatch, then try the filing yourself.</p>
+
+  <div class="exhibit">
+    <h3>Forty years in the wrong drawer</h3>
+    <p class="hint">Drag the year. Every catch off Kollam was filed the same way — until the filing itself was checked.</p>
+    <canvas class="stage" id="sharkCanvas" width="900" height="300"></canvas>
+    <div class="controls">
+      <label>Year <input type="range" id="yearRange" min="1986" max="2026" step="1" value="1998"> <output id="yearOut">1998</output></label>
+    </div>
+    <div class="readout" id="yearReadout">1998 — a bramble shark comes up as bycatch off Kollam, Kerala. Filed as <b><i>Echinorhinus brucus</i></b>, the Atlantic bramble shark. Nobody checks: the name is plausible, the animal looks right, the drawer is open.</div>
+  </div>
+
+  <div class="exhibit">
+    <h3>File the Kerala specimen</h3>
+    <p class="hint">A ~3 m bramble shark, thorn-like scales, continental slope off Kerala, 350–450 m. Pick a name — the catalogue has three candidates, and two of them are wrong.</p>
+    <div class="controls">
+      <button id="fileBrucus">Echinorhinus brucus</button>
+      <button id="fileCookei">Echinorhinus cookei</button>
+      <button id="fileRoinee">Echinorhinus roinee</button>
+    </div>
+    <div class="readout" id="fileReadout">No attempts yet. The specimen has been waiting in the wrong drawer since before you were born — or, if you are older than that, since you were young.</div>
+  </div>
+
+  <p>The re-filing was done by the Zoological Survey of India with ICAR–CMFRI, and published in the <i>Records of the Zoological Survey of India</i>. The new name honours a person, not a place — <i>roinee</i> — but the point of the exhibit is the forty years before the name, when a filing system built its own shark out of resemblance and never tested the build.</p>
+
+  <div class="ledger">
+    <div class="row head"><div class="cell">The thing</div><div class="cell">Crosses</div><div class="cell">Stays</div></div>
+    <div class="row"><div class="cell">The Kerala bramble shark</div><div class="cell cross">Out of the Atlantic drawer, into its own name — <i>E. roinee</i></div><div class="cell stay">On the same slope, 350–450 m, doing whatever it was doing all along</div></div>
+    <div class="row"><div class="cell">The name <i>E. brucus</i></div><div class="cell cross">Three thousand miles, from the Atlantic to Kerala, on resemblance</div><div class="cell stay">—</div></div>
+    <div class="row"><div class="cell">The filing principle (resemblance)</div><div class="cell cross">Works until it doesn't — forty years untested</div><div class="cell stay">The quietest way a system fails: plausibly</div></div>
+  </div>
+</div></section>
+
+<section class="chapter" id="kills"><div class="wrap">
+  <div class="num">Kill conditions</div>
+  <h2>How each of these dies</h2>
+  <p class="standfirst">A claim without a kill condition is a mood. Here are the conditions under which each exhibit above would fail — stated before anyone gets attached.</p>
+  <div class="kills">
+    <div class="kill"><b>The clock.</b> The entropic-time Schrödinger equation predicts dynamics that differ from ordinary quantum mechanics whenever the observed system is open to an unobserved one — the Λ(τ) energy pump is the tell. If experiments on open systems show no such deviation, or if τ's monotonicity breaks (entropy flowing the wrong way through the absolute value), the clock is decoration. And the analogue's own caveats are load-bearing: a positive-definite kinetic term where Wheeler–DeWitt's metric is indefinite, and a barrier of finite thickness where a real universe would have a singularity at φ = 0. The model is a minisuperspace analogue, not the universe — if the analogy's seams show, the clock stays in the trap.</div>
+    <div class="kill"><b>The shark.</b> If a Kerala specimen's DNA matches Atlantic <i>brucus</i> after all, <i>roinee</i> collapses back into synonymy and the forty-year filing was right by accident. If the anatomical differences turn out to be within-species variation, the new name dies the same way. The re-filing stands on two legs — anatomy and DNA — and either leg failing takes the name with it.</div>
+    <div class="kill"><b>The filing system.</b> The meta-claim of this drawer is that systems build their own order and the order is only as good as its building blocks. If resemblance turned out to be a reliable filing principle after all — if the forty years were the exception and the catalogue is mostly right — then the shark is a curiosity, not a warning. The test is the catalogue itself: how many other drawers are holding animals filed three thousand miles from home?</div>
+  </div>
+</div></section>
+
+<section class="chapter" id="coda"><div class="wrap">
+  <div class="num">Coda</div>
+  <h2>The ferryman's fish</h2>
+  <p>One more new animal from the same week, too small for a drawer of its own. <i>Trimma charon</i> — Charon's pygmygoby — is 12 and 17 millimetres long, two specimens, a translucent fish with golden “coins” on its tail and a four-part eye, from the edge of the Red Sea's mesophotic reefs (<i>ZooKeys</i> 1293, November 5, 2026). Named for the ferryman, because it probably lives deeper than divers can reach — past the edge of the explored water, where the coins on its tail are the fare.</p>
+  <p>The week's shape, then: time from entropy, direction from a twist. The twist is already in the menagerie — Exhibit VII, the chiral rotation inside cryptochrome that sharpens the robin's compass fivefold, a background promoted to an actor. The time is here: a clock a system builds for itself out of what flows through it, that stops when the flow stops. And the shark is the warning label on both: a system that builds its own order can build it wrong, quietly, for decades — and the only thing that catches it is looking again at what was already in the drawer.</p>
+  <p class="sources">Sources — Barontini, “Testing the problem of time with cold atoms,” arXiv:2509.07745 (Phys. Rev. Research L022047, June 11, 2026), <a href="https://arxiv.org/html/2509.07745v3">arxiv.org/html/2509.07745v3</a> · Sorci et al., “Quantum Signatures of Proper Time in Optical Ion Clocks,” <i>Phys. Rev. Lett.</i> (April 20, 2026), DOI <a href="https://doi.org/10.1103/qhj9-pc2b">10.1103/qhj9-pc2b</a> — the companion clock, in drawer <a href="../quantum-clock/">“The Clock That Disagrees With Itself”</a> · <i>Echinorhinus roinee</i> described November 12, 2026 (Zoological Survey of India + ICAR–CMFRI, <i>Records of the Zoological Survey of India</i>), reported via <a href="https://www.zmescience.com/science/news-science/echinorhinus-roinee-shark/">ZMEScience</a> · <i>Trimma charon</i>, <i>ZooKeys</i> 1293 (November 5, 2026), via the <a href="http://blog.pensoft.net/2026/11/05/new-species-of-pygmygoby-discovered-at-the-edge-of-the-red-seas-unexplored-deep-reefs/">Pensoft blog</a> · The twist: Kobori et al., <i>J. Phys. Chem. Lett.</i> (2026), DOI 10.1021/acs.jpclett.6c02747 — menagerie Exhibit VII. Drawer Nº 25, “What Crosses, What Won't,” is the companion piece: <a href="../what-crosses-what-wont/">what-crosses-what-wont</a>.</p>
+</div></section>
+
+<footer><div class="wrap">Drawer Nº 26 · Ziggy's cabinet · Built in the studio, November 16, 2026 · <a href="../">Back to all drawers</a></div></footer>
+</main>
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+
+/* ---------- Exhibit I: the two-sector universe ---------- */
+// Toy model of Barontini's trap. Cycle phase t in [0,1): bright-sector
+// population follows a hump — bang at t=0, max at t=0.5, crunch at t=1 —
+// then a timeless gap before the next cycle. tau accumulates |dS|,
+// where S is the two-sector mixing entropy. Barrier height sets the
+// exchange rate; at 100% the bright sector thermalises (heat death)
+// and tau freezes.
+var clockCanvas=$("clockCanvas"), kctx=clockCanvas.getContext("2d");
+var N_TOTAL=24000, N_DOTS=120;
+var state={running:false, barrier:35, t:0, gap:0, inGap:false, tau:0,
+  heat:0, heatDeath:false, prevS:null, phiHist:[], tauHist:[], dots:[]};
+for(var i=0;i<N_DOTS;i++){
+  state.dots.push({x:Math.random(), y:Math.random(), jx:(Math.random()-0.5)*0.6, jy:(Math.random()-0.5)*0.6});
+}
+function brightFrac(t){ return Math.pow(Math.sin(Math.PI*t), 1.2); }
+function mixEntropy(p){
+  if(p<=0.001||p>=0.999) return 0;
+  return -(p*Math.log(p)+(1-p)*Math.log(1-p));
+}
+function phaseLabel(){
+  if(state.heatDeath) return "heat death — the bright sector has thermalised; no entropy is exchanged, and entropic time has stopped";
+  if(state.inGap) return "timeless gap — the crunch has happened and the next bang has not; no entropic time elapses here";
+  if(state.t<0.08) return "big bang — atoms begin populating the bright sector";
+  if(state.t<0.5) return "expansion — the bright sector fills, entropy flows, τ climbs";
+  if(state.t<0.92) return "contraction — atoms return to the dark sector, entropy flows the other way, τ still climbs (|dS|)";
+  return "big crunch — the bright sector empties";
+}
+function drawClock(){
+  var W=clockCanvas.width, H=clockCanvas.height;
+  kctx.clearRect(0,0,W,H);
+  kctx.fillStyle="#05081a"; kctx.fillRect(0,0,W,H);
+  var secTop=24, secBot=238, midX=W/2;
+  // sector backgrounds
+  kctx.fillStyle="rgba(240,168,64,.07)"; kctx.fillRect(20,secTop,midX-40,secBot-secTop);
+  kctx.fillStyle="rgba(139,127,240,.05)"; kctx.fillRect(midX+20,secTop,W-40-midX,secBot-secTop);
+  kctx.strokeStyle="rgba(139,127,240,.4)"; kctx.lineWidth=1;
+  kctx.strokeRect(20,secTop,midX-40,secBot-secTop);
+  kctx.strokeRect(midX+20,secTop,W-40-midX,secBot-secTop);
+  kctx.fillStyle="#f0a840"; kctx.font="bold 14px sans-serif"; kctx.textAlign="left";
+  kctx.fillText("BRIGHT — observed", 34, secTop+22);
+  kctx.fillStyle="#8b7ff0";
+  kctx.fillText("DARK — unobserved", midX+34, secTop+22);
+  // barrier wall: height grows with barrier %
+  var wallH=(secBot-secTop)*(state.barrier/100);
+  kctx.fillStyle="rgba(233,228,214,.85)";
+  kctx.fillRect(midX-4, secBot-wallH, 8, wallH);
+  kctx.fillStyle="#a9a49a"; kctx.font="12px sans-serif"; kctx.textAlign="right";
+  kctx.fillText("barrier "+state.barrier+"%", midX-16, secBot+18);
+  // atoms
+  var p=brightFrac(state.t);
+  var nBright=Math.round(N_DOTS*p);
+  state.dots.forEach(function(d,idx){
+    var bright=idx<nBright;
+    var x0=bright?30:midX+30, x1=bright?midX-50:W-30;
+    var x=x0+d.x*(x1-x0), y=secTop+34+d.y*(secBot-secTop-58);
+    if(state.heatDeath&&bright){
+      // thermalised: even grid, dim, motionless
+      var col=idx%12, row=Math.floor(idx/12);
+      x=34+col*((midX-84)/11); y=secTop+40+row*((secBot-secTop-64)/9);
+      kctx.fillStyle="rgba(240,168,64,.30)";
+    } else {
+      kctx.fillStyle=bright?"rgba(240,168,64,.9)":"rgba(139,127,240,.75)";
+      x+=Math.sin(Date.now()/300+idx)* (state.running?1.5:0.4);
+    }
+    kctx.beginPath(); kctx.arc(x,y,3,0,Math.PI*2); kctx.fill();
+  });
+  // population + tau readouts in-canvas
+  kctx.fillStyle="#e9e4d6"; kctx.font="14px sans-serif"; kctx.textAlign="left";
+  kctx.fillText("bright sector: "+Math.round(N_TOTAL*p).toLocaleString("en-US")+" atoms", 34, secTop+44);
+  kctx.fillText("dark sector: "+Math.round(N_TOTAL*(1-p)).toLocaleString("en-US")+" atoms", midX+34, secTop+44);
+  // phi trace (bottom left) and tau trace (bottom right)
+  var chartTop=268, chartH=70, chartW=400, chartY2=chartTop+chartH;
+  function drawChart(x0, label, hist, color, yMax, fmt){
+    kctx.strokeStyle="rgba(139,127,240,.4)";
+    kctx.strokeRect(x0, chartTop, chartW, chartH);
+    kctx.fillStyle="#a9a49a"; kctx.font="12px sans-serif"; kctx.textAlign="left";
+    kctx.fillText(label, x0+6, chartTop-8);
+    if(hist.length>1){
+      kctx.strokeStyle=color; kctx.lineWidth=2; kctx.beginPath();
+      hist.forEach(function(v,i){
+        var x=x0+ (i/(119)) * chartW;
+        var y=chartY2 - (Math.max(0,Math.min(1, v/yMax))) * chartH;
+        if(i===0) kctx.moveTo(x,y); else kctx.lineTo(x,y);
+      });
+      kctx.stroke(); kctx.lineWidth=1;
+    }
+    kctx.fillStyle="#e9e4d6"; kctx.font="bold 13px sans-serif";
+    kctx.fillText(fmt, x0+6, chartY2+18);
+  }
+  drawChart(20, "φ — the clock field (centre of mass)", state.phiHist, "#8b7ff0", 1, "φ = "+(Math.cos(2*Math.PI*state.t)).toFixed(2)+" — swings back, so it cannot be time");
+  drawChart(480, "τ — entropic time (only climbs)", state.tauHist, "#f0a840", Math.max(0.5, state.tau), "τ = "+state.tau.toFixed(2)+" (σ/kB units) — slope set by the entropy flow");
+  // phase line
+  kctx.fillStyle="#a9a49a"; kctx.font="13px sans-serif"; kctx.textAlign="center";
+  kctx.fillText(phaseLabel(), W/2, H-14);
+}
+function tick(){
+  if(!state.running) return;
+  var rate=(1-state.barrier/100)*0.0045;
+  if(state.barrier>=100){
+    state.heat+=1;
+    if(state.heat>120) state.heatDeath=true;
+  } else {
+    state.heat=0; state.heatDeath=false;
+  }
+  if(!state.heatDeath){
+    if(state.inGap){
+      state.gap+=0.006;
+      if(state.gap>=1){ state.inGap=false; state.gap=0; state.t=0; state.prevS=null; }
+    } else {
+      state.t+=rate;
+      if(state.t>=1){ state.t=1; state.inGap=true; state.gap=0; }
+    }
+    var S=mixEntropy(brightFrac(state.t));
+    if(state.prevS!==null && !state.inGap){
+      state.tau+=Math.abs(S-state.prevS)*8;
+    }
+    state.prevS=S;
+  }
+  state.phiHist.push(Math.abs(Math.cos(2*Math.PI*state.t)));
+  if(state.phiHist.length>120) state.phiHist.shift();
+  state.tauHist.push(state.tau);
+  if(state.tauHist.length>120) state.tauHist.shift();
+  updateClockReadout();
+  drawClock();
+}
+function updateClockReadout(){
+  var p=brightFrac(state.t);
+  var flow=state.running&&!state.heatDeath&&!state.inGap ? "Entropy is flowing between the sectors." : (state.inGap ? "No entropy flows in the gap." : (state.heatDeath ? "No entropy flows — the bright sector is thermalised." : "Paused."));
+  $("clockReadout").innerHTML="<b>τ = "+state.tau.toFixed(2)+"</b> (σ/k<sub>B</sub> units) · bright sector "+Math.round(N_TOTAL*p).toLocaleString("en-US")+" atoms · barrier "+state.barrier+"% · "+phaseLabel()+". "+flow;
+}
+$("barrierRange").addEventListener("input",function(){
+  state.barrier=Number($("barrierRange").value);
+  $("barrierOut").textContent=state.barrier+"%";
+  if(!state.running) drawClock();
+  updateClockReadout();
+});
+$("runClock").addEventListener("click",function(){
+  state.running=!state.running;
+  $("runClock").textContent=state.running?"⏸ pause the universe":"▶ run the universe";
+  $("runClock").classList.toggle("active", state.running);
+  updateClockReadout();
+});
+$("resetClock").addEventListener("click",function(){
+  state.running=false; state.t=0; state.gap=0; state.inGap=false; state.tau=0;
+  state.heat=0; state.heatDeath=false; state.prevS=null; state.phiHist=[]; state.tauHist=[];
+  $("runClock").textContent="▶ run the universe";
+  $("runClock").classList.remove("active");
+  updateClockReadout(); drawClock();
+});
+setInterval(tick, 50);
+drawClock();
+
+/* ---------- Exhibit IIa: forty years in the wrong drawer ---------- */
+var sharkCanvas=$("sharkCanvas"), sctx=sharkCanvas.getContext("2d");
+function drawShark(year){
+  var W=sharkCanvas.width, H=sharkCanvas.height;
+  sctx.clearRect(0,0,W,H);
+  sctx.fillStyle="#05081a"; sctx.fillRect(0,0,W,H);
+  var isRoinee=year>=2026;
+  // ocean band
+  var grad=sctx.createLinearGradient(0,60,0,H-40);
+  grad.addColorStop(0,"#0e1434"); grad.addColorStop(1,"#02040d");
+  sctx.fillStyle=grad; sctx.fillRect(40,60,W-80,H-100);
+  sctx.strokeStyle="rgba(139,127,240,.4)"; sctx.strokeRect(40,60,W-80,H-100);
+  // shark silhouette (simple profile: pointed snout, flattened body, tall dorsal)
+  sctx.fillStyle=isRoinee?"#4fd1c5":"#8b7ff0";
+  sctx.beginPath();
+  sctx.moveTo(150,168);
+  sctx.quadraticCurveTo(300,128, 470,138);   // back line, rising to the dorsal
+  sctx.quadraticCurveTo(560,142, 640,162);   // toward the tail stock
+  sctx.lineTo(700,178);                      // caudal peduncle
+  sctx.quadraticCurveTo(600,196, 470,196);   // belly line back
+  sctx.quadraticCurveTo(300,200, 150,168);   // belly to the snout
+  sctx.closePath(); sctx.fill();
+  // dorsal fin
+  sctx.beginPath();
+  sctx.moveTo(400,140); sctx.lineTo(440,96); sctx.lineTo(486,142); sctx.closePath(); sctx.fill();
+  // pectoral fin
+  sctx.beginPath();
+  sctx.moveTo(330,192); sctx.lineTo(360,224); sctx.lineTo(396,194); sctx.closePath(); sctx.fill();
+  // thorn-like scales
+  sctx.fillStyle="rgba(233,228,214,.8)";
+  for(var i=0;i<14;i++){
+    var sx=230+i*30, sy=158+Math.sin(i*0.9)*8;
+    sctx.beginPath(); sctx.moveTo(sx,sy-7); sctx.lineTo(sx+5,sy+4); sctx.lineTo(sx-5,sy+4); sctx.closePath(); sctx.fill();
+  }
+  // tail
+  sctx.fillStyle=isRoinee?"#4fd1c5":"#8b7ff0";
+  sctx.beginPath(); sctx.moveTo(700,178); sctx.lineTo(786,146); sctx.lineTo(776,196); sctx.lineTo(700,186); sctx.closePath(); sctx.fill();
+  // labels
+  sctx.fillStyle="#e9e4d6"; sctx.font="bold 17px Georgia, serif"; sctx.textAlign="center";
+  sctx.fillText(isRoinee?"Echinorhinus roinee":"Echinorhinus brucus", W/2, 40);
+  sctx.fillStyle="#a9a49a"; sctx.font="13px sans-serif";
+  sctx.fillText(isRoinee?"the Indian bramble shark — described November 12, 2026":"the Atlantic bramble shark — as filed, off Kollam, Kerala", W/2, H-14);
+  sctx.fillStyle="#6f6c84"; sctx.font="12px sans-serif"; sctx.textAlign="left";
+  sctx.fillText("~3 m · thorn-like scales · continental slope, 350–450 m", 52, 84);
+}
+function updateYear(){
+  var year=Number($("yearRange").value);
+  $("yearOut").textContent=year;
+  drawShark(year);
+  if(year>=2026){
+    $("yearReadout").innerHTML="<b>November 12, 2026 — re-filed.</b> Anatomy and DNA show a distinct lineage, separate from Atlantic <i>brucus</i> and Pacific <i>cookei</i>. The animal is <b><i>Echinorhinus roinee</i></b>, the Indian bramble shark. The drawer it sat in for forty years was three thousand miles from where it was caught.";
+  } else {
+    $("yearReadout").innerHTML="<b>"+year+"</b> — a bramble shark comes up as bycatch off Kollam, Kerala. Filed as <b><i>Echinorhinus brucus</i></b>, the Atlantic bramble shark. Nobody checks: the name is plausible, the animal looks right, the drawer is open. "+(2026-year)+" year"+(2026-year===1?"":"s")+" to go before anyone looks again.";
+  }
+}
+$("yearRange").addEventListener("input",updateYear);
+updateYear();
+
+/* ---------- Exhibit IIb: file the Kerala specimen ---------- */
+var FILE_REFUSALS={
+  fileBrucus:"<b><i>Echinorhinus brucus</i> — refused.</b> The Atlantic bramble shark. DNA says the Kerala animal is a distinct lineage, not an Atlantic stray — and the Atlantic is three thousand miles from where it was caught.",
+  fileCookei:"<b><i>Echinorhinus cookei</i> — refused.</b> The Pacific prickly shark. Wrong ocean, wrong lineage: the DNA separates the Kerala animal from <i>cookei</i> too."
+};
+var fileTried={};
+Object.keys(FILE_REFUSALS).forEach(function(id){
+  $(id).addEventListener("click",function(){
+    fileTried[id]=true;
+    $(id).disabled=true;
+    var count=Object.keys(fileTried).length;
+    $("fileReadout").innerHTML=FILE_REFUSALS[id]+"<br><br>Wrong names tried: <b>"+count+" of 2</b>.";
+  });
+});
+$("fileRoinee").addEventListener("click",function(){
+  var count=Object.keys(fileTried).length;
+  $("fileReadout").innerHTML="<b>Filed as <i>Echinorhinus roinee</i> — the Indian bramble shark.</b> "+(count>0?"After "+count+" refused name"+(count>1?"s":"")+", ":"")+"anatomy and DNA agree: a distinct lineage, described November 12, 2026, by the Zoological Survey of India with ICAR–CMFRI. The forty-year filing was plausible, untested, and wrong — the quietest way a system fails.";
+  $("fileRoinee").disabled=true;
+});
+})();
+</script>
+</body>
+</html>

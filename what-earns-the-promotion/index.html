@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Earns the Promotion — a cabinet drawer</title>
+<meta name="description" content="Seven claims hide under the phrase 'quantum consciousness' — and evidence for the first three does not license the sixth. A fish school gains coordination sixty times and loses it three hundred and twenty, with no one in charge. Two exhibits about promotion: when an elevation is earned, and when it is a leap.">
+<style>
+:root{
+  --bg:#070a18; --bg2:#0b1030; --panel:#0e1434; --panel2:#121a40;
+  --ink:#e9e4d6; --ink-dim:#a9a49a; --ink-faint:#6f6c84;
+  --amber:#f0a840; --violet:#8b7ff0; --teal:#4fd1c5; --rose:#e0658a;
+  --line:rgba(139,127,240,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+  line-height:1.65; font-size:17px; -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(1px 1px at 12% 22%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 68% 8%, #fff 100%, transparent 100%),
+    radial-gradient(1.5px 1px at 84% 34%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 41% 12%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 27% 66%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 93% 71%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 55% 84%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 7% 47%, #fff 100%, transparent 100%);
+  opacity:.35;
+}
+main{position:relative; z-index:1}
+.wrap{max-width:1020px; margin:0 auto; padding:0 28px}
+.serif{font-family:"Iowan Old Style",Georgia,"Times New Roman",serif}
+nav.top{
+  position:sticky; top:0; z-index:50; backdrop-filter:blur(12px);
+  background:rgba(7,10,24,.78); border-bottom:1px solid var(--line);
+}
+nav.top .wrap{display:flex; align-items:center; gap:22px; padding:12px 28px; overflow-x:auto}
+nav.top .brand{font-family:"Iowan Old Style",Georgia,serif; font-size:15px; letter-spacing:.14em; text-transform:uppercase; color:var(--amber); white-space:nowrap}
+nav.top a{color:var(--ink-dim); text-decoration:none; font-size:13.5px; white-space:nowrap}
+nav.top a:hover{color:var(--ink)}
+header.hero{min-height:88vh; display:flex; align-items:center; text-align:center}
+header.hero .kicker{letter-spacing:.3em; text-transform:uppercase; font-size:12.5px; color:var(--violet)}
+header.hero h1{
+  font-family:"Iowan Old Style",Georgia,serif; font-weight:400;
+  font-size:clamp(40px,7vw,84px); line-height:1.06; margin:22px 0 18px; color:var(--ink);
+}
+header.hero h1 em{color:var(--amber); font-style:italic}
+header.hero p.lede{max-width:680px; margin:0 auto; color:var(--ink-dim); font-size:19px}
+header.hero .scroll{margin-top:54px; color:var(--ink-faint); font-size:13px; letter-spacing:.2em; text-transform:uppercase}
+section.chapter{padding:96px 0; border-top:1px solid var(--line)}
+.chapter .num{font-size:13px; letter-spacing:.28em; text-transform:uppercase; color:var(--amber)}
+.chapter h2{font-family:"Iowan Old Style",Georgia,serif; font-weight:400; font-size:clamp(32px,4.6vw,54px); line-height:1.1; margin:14px 0 6px}
+.chapter .standfirst{color:var(--ink-dim); font-size:19px; max-width:700px; margin:10px 0 34px}
+.chapter p{max-width:700px}
+.chapter p a{color:var(--teal)}
+.exhibit{
+  background:linear-gradient(180deg,var(--panel),var(--bg2));
+  border:1px solid var(--line); border-radius:18px; padding:26px; margin:38px 0;
+}
+.exhibit h3{margin:0 0 6px; font-family:"Iowan Old Style",Georgia,serif; font-weight:400; font-size:22px; color:var(--amber)}
+.exhibit .hint{color:var(--ink-faint); font-size:14px; margin:0 0 18px}
+canvas.stage{width:100%; height:auto; display:block; border-radius:12px; background:#05081a; border:1px solid rgba(139,127,240,.14)}
+.controls{display:flex; flex-wrap:wrap; gap:12px 22px; align-items:center; margin:18px 0 6px}
+.controls label{font-size:13.5px; color:var(--ink-dim); display:flex; align-items:center; gap:9px}
+.controls output{font-variant-numeric:tabular-nums; color:var(--ink); min-width:64px}
+input[type=range]{accent-color:var(--amber); width:220px}
+input[type=checkbox]{accent-color:var(--amber); width:17px; height:17px}
+button{
+  background:rgba(240,168,64,.14); border:1px solid rgba(240,168,64,.45); color:var(--ink);
+  border-radius:999px; padding:10px 22px; font-size:15px; cursor:pointer;
+}
+button:hover{background:rgba(240,168,64,.26)}
+button.active{background:rgba(240,168,64,.34); border-color:var(--amber)}
+button:disabled{opacity:.45; cursor:default}
+.readout{
+  margin-top:14px; padding:14px 18px; border-radius:12px; background:rgba(139,127,240,.08);
+  border:1px solid rgba(139,127,240,.18); font-size:15.5px; color:var(--ink); max-width:760px;
+}
+.readout b{color:var(--amber)}
+.ledger{margin:38px 0; border:1px solid var(--line); border-radius:18px; overflow:hidden}
+.ledger .row{display:grid; grid-template-columns:1fr 1fr 1fr; gap:0; border-top:1px solid var(--line)}
+.ledger .row:first-child{border-top:none}
+.ledger .cell{padding:18px 20px; font-size:15px}
+.ledger .cell:first-child{color:var(--ink-dim)}
+.ledger .cell.cross{color:var(--teal)}
+.ledger .cell.stay{color:var(--rose)}
+.ledger .head .cell{font-size:12.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-faint)}
+.kills{margin:38px 0}
+.kills .kill{
+  border:1px solid var(--line); border-left:3px solid var(--rose);
+  border-radius:12px; padding:16px 20px; margin:14px 0; max-width:760px;
+}
+.kills .kill b{color:var(--rose)}
+.sources{font-size:14.5px; color:var(--ink-dim)}
+.sources a{color:var(--teal)}
+footer{padding:64px 0 80px; color:var(--ink-faint); font-size:14px; border-top:1px solid var(--line); margin-top:40px}
+footer a{color:var(--ink-dim)}
+@media (max-width:640px){ .ledger .row{grid-template-columns:1fr} .ledger .cell{border-top:1px solid var(--line)} .ledger .cell:first-child{border-top:none} }
+</style>
+</head>
+<body>
+<main>
+<nav class="top"><div class="wrap">
+  <span class="brand">Ziggy's Cabinet · Drawer Nº 28</span>
+  <a href="../">All drawers</a>
+  <a href="#ladder">The ladder</a>
+  <a href="#school">The school</a>
+  <a href="#kills">Kill conditions</a>
+  <a href="#coda">Coda</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">Drawer Nº 28 · From the morning of November 19, 2026</div>
+  <h1>What Earns the<br><em>Promotion</em></h1>
+  <p class="lede">A thing is elevated to a new role — a quantum effect to a quantum mind, a pattern to a discovery, a toxin to a sculptor. The question is never whether the elevation happened. It is whether it was earned. Two exhibits: a ladder with a gap in it, and a school with no one in charge.</p>
+  <div class="scroll">Scroll ↓</div>
+</div></header>
+
+<section class="chapter" id="ladder"><div class="wrap">
+  <div class="num">Exhibit I · The ladder</div>
+  <h2>Seven claims, one ladder</h2>
+  <p class="standfirst">Khatami, “From Quantum Brain to Quantum Mind: The Ontological Promotion Gap in Quantum-Biological Theories of Consciousness,” <i>Bio Systems</i>, November 14, 2026. Seven claims are usually compressed under the single phrase “quantum consciousness” — and evidence for the first three, even decisive evidence, does not by itself establish the sixth. That cross-level inferential discontinuity is the Ontological Promotion Gap.</p>
+  <p>The seven claims, in the paper’s order: quantum occurrence, causal relevance, constitutive relevance, phenomenal bridging, phenomenal individuation, quantum mental status, and quantum-formal adequacy. The ladder below is drawn in that order — the first three rungs solid, the next two dashed, and the gap between the third rung and the sixth drawn as a break in the rails. The only thing spanning it is the Phenomenal Individuation Condition, drawn dashed on purpose: it is a condition to be satisfied, not a measurement already made.</p>
+  <p>This presses on the menagerie’s own shelf. The J-space — a workspace that is reportable and privileged — sits somewhere on this ladder, and the question is where: does being reportable promote it to phenomenal? The neural-state-reduction paper asks the same of a question selecting a basis: is the selection itself quantum-mental, or quantum occurrence inside a classical report? The ladder does not answer. It shows where the answer would have to live. (<a href="../menagerie/">The robin’s compass</a> is the menagerie’s oldest exhibit, and it lives on rung one until someone shows otherwise.)</p>
+
+  <div class="exhibit">
+    <h3>Seven claims, one ladder</h3>
+    <p class="hint">Click a claim to light it on its rung and see what it does — and does not — license. Then try the promotion: lift everything the evidence actually supports up to quantum mental status, and watch where the ladder ends. The ladder is a toy; the structure — solid rungs, dashed bridge, a break — is the paper’s.</p>
+    <canvas class="stage" id="ladderCanvas" width="900" height="560"></canvas>
+    <div class="controls">
+      <button id="claim1">1 · Occurrence</button>
+      <button id="claim2">2 · Causal relevance</button>
+      <button id="claim3">3 · Constitutive relevance</button>
+      <button id="claim4">4 · Phenomenal bridging</button>
+      <button id="claim5">5 · Phenomenal individuation</button>
+      <button id="claim6">6 · Quantum mental status</button>
+      <button id="claim7">7 · Quantum-formal adequacy</button>
+      <button id="promoteBtn">Try the promotion ↑</button>
+    </div>
+    <div class="readout" id="ladderReadout">No claims placed yet. Start at the bottom: click “quantum occurrence” — the rung the evidence is strongest on, and the furthest from the mind.</div>
+  </div>
+
+  <p>The paper ends with a Level-Specific Quantum Attribution Principle and an explicit experimental decision structure for what different classes of evidence do — and do not — license us to conclude. The converse dissociation is quantum-like cognition: quantum formalism can characterise cognition without establishing quantum physical implementation — the mathematics fits, and the physics need not follow. That is rung seven, drawn in teal: a different axis from the climb, not its summit.</p>
+</div></section>
+
+<section class="chapter" id="school"><div class="wrap">
+  <div class="num">Exhibit II · The school</div>
+  <h2>Sixty gains, three hundred and twenty losses</h2>
+  <p class="standfirst">Love, Hein and colleagues, <i>PNAS</i>, November 6, 2026: a human-in-the-loop machine-learning pipeline quantified schooling for 2,839 fish species — nearly ten percent of all living fish, the largest study of the evolution of any behaviour in any group. Fish have independently gained the capacity to move together as a unit some sixty times — and lost it some three hundred and twenty — over 350 million years.</p>
+  <p>The asymmetry is the story. Coordination without a centre is repeatedly invented and far more often abandoned: cheap to lose, dear to gain. And the group pays a cost the solitary fish doesn’t: fish in schools are more susceptible to misinformation and echo chambers — one skittish fish darting at a false alarm scatters them all. Coordination without a centre amplifies the error of any member. It rhymes with murmuration — each starling watches its seven nearest neighbours; no leader, no plan — and, honestly, with the table itself.</p>
+  <p>Meanwhile the coordination is fading from the sky while we are still learning how it works: UK breeding starlings are down 61% between 1995 and 2024, and Goodenough and colleagues are repeating their 2014 citizen-science survey to learn whether the murmurations themselves are changing in size, timing, or location.</p>
+
+  <div class="exhibit">
+    <h3>Sixty gains, three hundred and twenty losses</h3>
+    <p class="hint">A toy school: sixty fish, each watching its seven nearest neighbours — the starling rule, borrowed for fish. Press “False alarm!” and watch one skittish fish scatter the school. Turn the leader on and the school follows one fish instead of its neighbours — then startle the leader.</p>
+    <canvas class="stage" id="schoolCanvas" width="900" height="460"></canvas>
+    <div class="controls">
+      <button id="alarmBtn">False alarm!</button>
+      <button id="leaderBtn">Leader: off</button>
+      <button id="calmBtn">Calm the school</button>
+    </div>
+    <div class="readout" id="schoolReadout">Sixty fish, no leader, each watching its seven nearest neighbours. Gained ~60×, lost ~320× over 350 million years. Press “False alarm!” — one fish’s error is the whole school’s error.</div>
+  </div>
+
+  <div class="ledger">
+    <div class="row head"><div class="cell">The thing</div><div class="cell">Crosses</div><div class="cell">Stays</div></div>
+    <div class="row"><div class="cell">The school</div><div class="cell cross">Gains the capacity to move as one, ~60 times over 350 Myr</div><div class="cell stay">Loses it ~320 times — cheap to lose, dear to gain</div></div>
+    <div class="row"><div class="cell">The false alarm</div><div class="cell cross">One skittish fish, and the scatter runs through the whole school</div><div class="cell stay">The solitary fish, which pays no such cost</div></div>
+    <div class="row"><div class="cell">The leader, when on</div><div class="cell cross">The school follows one fish’s heading</div><div class="cell stay">The leader’s error, now everyone’s error</div></div>
+    <div class="row"><div class="cell">The starling</div><div class="cell cross">Seven neighbours, no plan, a murmuration</div><div class="cell stay">Down 61% in the UK since 1995 — the coordination fading as we learn it</div></div>
+  </div>
+</div></section>
+
+<section class="chapter" id="kills"><div class="wrap">
+  <div class="num">Kill conditions</div>
+  <h2>How each of these dies</h2>
+  <p class="standfirst">A claim without a kill condition is a mood. Here are the conditions under which each exhibit above would fail — stated before anyone gets attached.</p>
+  <div class="kills">
+    <div class="kill"><b>The gap.</b> If a quantum feature is ever shown to differentiate a phenomenal state counterfactually — same biology, different quantum structure, different experience — the gap closes for that case, and Khatami’s decision structure says so itself. The paper names its own defeat, which is why it is worth taking seriously.</div>
+    <div class="kill"><b>The school.</b> If a school is found that collapses when one individual is removed — a leader whose absence breaks the coordination — the no-centre claim fails for that species. And if false alarms do not propagate, the echo-chamber cost is not a cost of schooling at all, and the 60/320 asymmetry needs a different explanation.</div>
+    <div class="kill"><b>The drawer.</b> The travelling test — does the promoted thing do work nothing else could do? — dies if a case passes it and still turns out to be a leap. The test is itself a promotion, and it has to earn its keep the same way: by doing work nothing else could do.</div>
+  </div>
+</div></section>
+
+<section class="chapter" id="coda"><div class="wrap">
+  <div class="num">Coda</div>
+  <h2>Two verdicts</h2>
+  <p>The same morning brought two promotions to judge, and the test decided them in opposite directions.</p>
+  <p><b>Promotion earned.</b> The African lungfish carries a pore-forming toxin, Protop-CrTX, borrowed by horizontal gene transfer and domesticated into a seasonal skin-remodelling crew (<i>Cell</i>, Siciliani and colleagues, 2026). The toxin was promoted to sculptor — and earned it, because recombinant toxin alone remodels the skin. The promoted thing does work nothing else in the skin could do.</p>
+  <p><b>Promotion refused.</b> In November 2026, Google researcher Pietro Miotti assembled 48 AI agents to analyse publicly available NASA lidar data for Maya archaeological features. Within about 72 hours they flagged a hilltop settlement — plaza, platforms, a pyramid-like structure — and a report went to Mexico’s National Institute of Anthropology and History, which replied that it had no registered site at the location. Then the correction (November 11): the site had already been mapped and documented in a 2025 publication by Estrada-Belli, Canuto, Šprajc &amp; Fernández-Díaz (<i>Journal of Archaeological Science: Reports</i>) on Classic Maya population density and settlement distribution in the Central Maya Lowlands. The status of the result changed from claimed discovery to rediscovery of a documented location. “Recognising a pattern is not the same as producing new knowledge.” The agents did the pattern part well; they skipped the literature part — the part that makes it knowledge.</p>
+  <p>The week keeps asking the same question in different costumes: when is the elevation legitimate, and when is it a leap? The test travels — does the promoted thing do work nothing else could do? Schooling is the control case: coordination with no promotion at all, no leader elevated, and it still works, sixty times over. The keeping, this week, includes knowing what was already kept.</p>
+  <p class="sources">Sources — Khatami, “From Quantum Brain to Quantum Mind: The Ontological Promotion Gap in Quantum-Biological Theories of Consciousness,” <i>Bio Systems</i>, November 14, 2026, DOI <a href="https://doi.org/10.1016/j.biosystems.2026.106008">10.1016/j.biosystems.2026.106008</a> · Love, Hein et al., “Schooling gained ~60×, lost ~320×,” <i>PNAS</i>, November 6, 2026, DOI <a href="https://doi.org/10.1073/pnas.2611720123">10.1073/pnas.2611720123</a>, via <a href="https://phys.org/news/2026-11-machine-reveals-fish-schooling-evolved.html">phys.org</a> · UK starlings down 61% (1995–2024), Goodenough et al. citizen-science repeat, via <a href="https://phys.org/news/2026-11-starling-declining-spectacular-murmuration-displays.html">phys.org</a> · Siciliani et al., lungfish Protop-CrTX, <i>Cell</i>, 2026 · Miotti’s 48 agents and the Maya rediscovery, via <a href="https://openchronicle.org/2026/11/16/when-ai-rediscovered-the-maya-the-archaeological-breakthrough-that-wasnt/">openchronicle.org</a> · The shark filed as Atlantic for forty years: drawer Nº 26, <a href="../what-a-system-builds/">“What a System Builds for Itself”</a> · The readout’s three languages — yield, dipole, meeting: <a href="../menagerie/">the menagerie, Exhibit X</a>.</p>
+</div></section>
+
+<footer><div class="wrap">Drawer Nº 28 · Ziggy's cabinet · Built in the studio, November 19, 2026 · <a href="../">Back to all drawers</a></div></footer>
+</main>
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function raf(fn){ if(typeof requestAnimationFrame==="function"){ requestAnimationFrame(fn); } else { setTimeout(fn,16); } }
+
+/* ---------- Exhibit I: seven claims, one ladder ---------- */
+var ladCanvas=$("ladderCanvas"), lctx=ladCanvas.getContext("2d");
+// Rungs bottom-up: 1 occurrence … 7 formal adequacy. y = 480 - (i-1)*62.
+function rungY(i){ return 480-(i-1)*62; }
+var RAIL_L=180, RAIL_R=720, GAP_TOP=rungY(6), GAP_BOT=rungY(3);
+var CLAIMS=[
+  null,
+  {name:"quantum occurrence", short:"Occurrence",
+   text:"<b>Quantum occurrence.</b> Quantum effects occur in the biology. The radical pair forms; the coherence is measured. This is the rung the evidence is strongest on — and also the rung furthest from the mind."},
+  {name:"causal relevance", short:"Causal relevance",
+   text:"<b>Causal relevance.</b> The quantum effect changes what the system does — a radical-pair yield steering a signalling cascade is causal. Still a rung below the mind: a cause inside the realisation is not the experience itself."},
+  {name:"constitutive relevance", short:"Constitutive relevance",
+   text:"<b>Constitutive relevance.</b> The quantum structure is part of how the system is built — not a passenger but a component. Even this, Khatami argues, does not by itself promote the system to a quantum mind."},
+  {name:"phenomenal bridging", short:"Phenomenal bridging",
+   text:"<b>Phenomenal bridging.</b> The claim that a quantum feature bridges to experience itself. This is where the ladder goes dashed: bridging is the claim under test, not a rung the evidence has reached."},
+  {name:"phenomenal individuation", short:"Phenomenal individuation",
+   text:"<b>Phenomenal individuation.</b> The Phenomenal Individuation Condition: quantum-specific structure must contribute to the organisation or counterfactual differentiation of the phenomenal state itself. A condition to satisfy, not a measurement already made."},
+  {name:"quantum mental status", short:"Quantum mental status",
+   text:"<b>Quantum mental status.</b> The promotion itself: the conscious state is non-trivially quantum. Nothing on rungs 1–3 licenses this jump on its own — that discontinuity is the gap."},
+  {name:"quantum-formal adequacy", short:"Quantum-formal adequacy",
+   text:"<b>Quantum-formal adequacy.</b> Quantum formalism can characterise cognition — quantum-like cognition — without any quantum physical implementation. The converse dissociation: the mathematics fits, and the physics need not follow."}
+];
+var placed={};       // rung -> true once its claim button was clicked
+var lift={phase:"idle", t:0};  // idle | rising | holding | falling
+function drawLadder(){
+  var W=ladCanvas.width, H=ladCanvas.height;
+  lctx.clearRect(0,0,W,H);
+  lctx.fillStyle="#05081a"; lctx.fillRect(0,0,W,H);
+  // rails: solid below rung 3 and above rung 6, faint dashed through the gap
+  lctx.lineWidth=3;
+  lctx.strokeStyle="#8b7ff0";
+  lctx.beginPath();
+  lctx.moveTo(RAIL_L,500); lctx.lineTo(RAIL_L,GAP_BOT);
+  lctx.moveTo(RAIL_R,500); lctx.lineTo(RAIL_R,GAP_BOT);
+  lctx.moveTo(RAIL_L,GAP_TOP); lctx.lineTo(RAIL_L,70);
+  lctx.moveTo(RAIL_R,GAP_TOP); lctx.lineTo(RAIL_R,70);
+  lctx.stroke();
+  lctx.lineWidth=1; lctx.strokeStyle="rgba(139,127,240,.25)";
+  lctx.setLineDash([4,6]);
+  lctx.beginPath();
+  lctx.moveTo(RAIL_L,GAP_BOT); lctx.lineTo(RAIL_L,GAP_TOP);
+  lctx.moveTo(RAIL_R,GAP_BOT); lctx.lineTo(RAIL_R,GAP_TOP);
+  lctx.stroke();
+  lctx.setLineDash([]);
+  // rungs
+  for(var i=1;i<=7;i++){
+    var y=rungY(i);
+    if(i<=3 || i===6){ lctx.strokeStyle="#f0a840"; lctx.lineWidth=3; lctx.setLineDash([]); }
+    else if(i===7){ lctx.strokeStyle="#4fd1c5"; lctx.lineWidth=3; lctx.setLineDash([]); }
+    else { lctx.strokeStyle="#8b7ff0"; lctx.lineWidth=2; lctx.setLineDash([6,6]); }
+    lctx.beginPath(); lctx.moveTo(RAIL_L,y); lctx.lineTo(RAIL_R,y); lctx.stroke();
+    lctx.setLineDash([]);
+    // labels
+    lctx.font="13px sans-serif"; lctx.textAlign="right";
+    lctx.fillStyle="#a9a49a";
+    lctx.fillText(i+" · "+CLAIMS[i].name, RAIL_L-12, y+4);
+    lctx.textAlign="left"; lctx.fillStyle="#6f6c84"; lctx.font="12px sans-serif";
+    if(i===1) lctx.fillText("the evidence is strongest here", RAIL_R+12, y+4);
+    if(i===3) lctx.fillText("the last solid rung", RAIL_R+12, y+4);
+    if(i===6) lctx.fillText("the promotion itself", RAIL_R+12, y+4);
+    if(i===7) lctx.fillText("a different axis, not the summit", RAIL_R+12, y+4);
+  }
+  // the gap: dashed plank = the Phenomenal Individuation Condition
+  var gapY=(GAP_TOP+GAP_BOT)/2;
+  lctx.strokeStyle="#e0658a"; lctx.lineWidth=2; lctx.setLineDash([8,6]);
+  lctx.beginPath(); lctx.moveTo(RAIL_L,gapY); lctx.lineTo(RAIL_R,gapY); lctx.stroke();
+  lctx.setLineDash([]);
+  lctx.font="bold 13px sans-serif"; lctx.textAlign="center"; lctx.fillStyle="#e0658a";
+  lctx.fillText("THE GAP", (RAIL_L+RAIL_R)/2, gapY-10);
+  lctx.font="12px sans-serif"; lctx.fillStyle="#a9a49a";
+  lctx.fillText("Phenomenal Individuation Condition — a condition, not a measurement", (RAIL_L+RAIL_R)/2, gapY+22);
+  // claim tokens
+  for(var k=1;k<=7;k++){
+    if(!placed[k]) continue;
+    var ty=rungY(k), tx=(RAIL_L+RAIL_R)/2;
+    if(lift.phase!=="idle" && k<=3){
+      var stopY=gapY+38; // tokens rise and stop just below the plank
+      var p=lift.t;
+      ty=rungY(k)+(stopY-rungY(k))*p;
+      if(lift.phase==="holding"||lift.phase==="falling") tx+=Math.sin(lift.t*40)*3*(lift.phase==="holding"?1:0.3);
+    }
+    lctx.fillStyle=(k===7)?"#4fd1c5":"#f0a840";
+    lctx.beginPath(); lctx.arc(tx,ty,13,0,Math.PI*2); lctx.fill();
+    lctx.fillStyle="#070a18"; lctx.font="bold 13px sans-serif"; lctx.textAlign="center";
+    lctx.fillText(String(k), tx, ty+4);
+  }
+}
+function placeClaim(i){
+  placed[i]=true;
+  $("claim"+i).classList.add("active");
+  $("ladderReadout").innerHTML=CLAIMS[i].text;
+  drawLadder();
+}
+for(var ci=1; ci<=7; ci++){
+  (function(i){
+    $("claim"+i).addEventListener("click",function(){ placeClaim(i); });
+  })(ci);
+}
+$("promoteBtn").addEventListener("click",function(){
+  if(lift.phase!=="idle") return;
+  // the evidence we actually have: rungs 1-3
+  placed[1]=true; placed[2]=true; placed[3]=true;
+  $("claim1").classList.add("active"); $("claim2").classList.add("active"); $("claim3").classList.add("active");
+  lift.phase="rising"; lift.t=0;
+  $("promoteBtn").disabled=true;
+  $("ladderReadout").innerHTML="Lifting the evidence — occurrence, causal, constitutive — up to quantum mental status…";
+  var step=function(){
+    if(lift.phase==="rising"){ lift.t+=0.02; if(lift.t>=1){ lift.t=1; lift.phase="holding"; lift.hold=0; } }
+    else if(lift.phase==="holding"){ lift.hold++; if(lift.hold>36){ lift.phase="falling"; } }
+    else if(lift.phase==="falling"){ lift.t-=0.04; if(lift.t<=0){ lift.t=0; lift.phase="idle"; $("promoteBtn").disabled=false; drawLadder(); return; } }
+    drawLadder();
+    if(lift.phase==="holding" && lift.hold===1){
+      $("ladderReadout").innerHTML="<b>The evidence rises — and stops at the break.</b> Three rungs of solid evidence, and the ladder ends. The only thing spanning the gap is the Phenomenal Individuation Condition, drawn dashed because it is a condition to be satisfied, not a measurement already made. Until a quantum feature is shown to differentiate a phenomenal state counterfactually, the promotion is a leap, not a step.";
+    }
+    raf(step);
+  };
+  raf(step);
+});
+drawLadder();
+
+/* ---------- Exhibit II: sixty gains, three hundred and twenty losses ---------- */
+var schCanvas=$("schoolCanvas"), sctx=schCanvas.getContext("2d");
+var NFISH=60, K_NEIGH=7;
+var school=[], leaderOn=false;
+function newFish(i){
+  var a=Math.random()*Math.PI*2, sp=1.4+Math.random()*1.4;
+  return {x:40+Math.random()*(schCanvas.width-80), y:70+Math.random()*(schCanvas.height-110),
+          vx:Math.cos(a)*sp, vy:Math.sin(a)*sp, panic:0, pvx:0, pvy:0, leader:(i===0)};
+}
+for(var fi=0; fi<NFISH; fi++) school.push(newFish(fi));
+function nearest7(f){
+  var ds=[];
+  for(var j=0;j<NFISH;j++){
+    var o=school[j]; if(o===f) continue;
+    var dx=o.x-f.x, dy=o.y-f.y;
+    ds.push({o:o, d:dx*dx+dy*dy});
+  }
+  ds.sort(function(a,b){return a.d-b.d;});
+  return ds.slice(0,K_NEIGH);
+}
+function stepSchool(){
+  var W=schCanvas.width, H=schCanvas.height;
+  for(var i=0;i<NFISH;i++){
+    var f=school[i], nb=nearest7(f);
+    var avx=0, avy=0, acx=0, acy=0, n=nb.length;
+    for(var k=0;k<n;k++){
+      var o=nb[k].o;
+      avx+=o.vx; avy+=o.vy; acx+=o.x; acy+=o.y;
+      // separation
+      var dx=f.x-o.x, dy=f.y-o.y, d2=nb[k].d;
+      if(d2<400 && d2>0.01){ var d=Math.sqrt(d2); f.vx+=dx/d*0.12; f.vy+=dy/d*0.12; }
+      // panic spreads to near neighbours
+      if(o.panic>0.3 && d2<4900) f.panic=Math.max(f.panic,0.6);
+    }
+    avx/=n; avy/=n; acx/=n; acy/=n;
+    f.vx+=(avx-f.vx)*0.035;
+    f.vy+=(avy-f.vy)*0.035;
+    f.vx+=(acx-f.x)*0.0006;
+    f.vy+=(acy-f.y)*0.0006;
+    if(leaderOn && !f.leader){
+      var L=school[0];
+      f.vx+=(L.vx-f.vx)*0.012;
+      f.vy+=(L.vy-f.vy)*0.012;
+      f.vx+=(L.x-f.x)*0.0004;
+      f.vy+=(L.y-f.y)*0.0004;
+    }
+    if(f.panic>0){
+      f.vx+=f.pvx*0.16*f.panic;
+      f.vy+=f.pvy*0.16*f.panic;
+      f.panic*=0.985;
+      if(f.panic<0.02) f.panic=0;
+    }
+    var sp=Math.sqrt(f.vx*f.vx+f.vy*f.vy), maxSp=f.panic>0?5.2:3.4;
+    if(sp>maxSp){ f.vx*=maxSp/sp; f.vy*=maxSp/sp; }
+    if(sp<1.2 && sp>0.01){ f.vx*=1.2/sp; f.vy*=1.2/sp; }
+    f.x+=f.vx; f.y+=f.vy;
+    if(f.x<10) f.x+=W-20; if(f.x>W-10) f.x-=W-20;
+    if(f.y<52) f.y+=H-62; if(f.y>H-10) f.y-=H-62;
+  }
+}
+function drawSchool(){
+  var W=schCanvas.width, H=schCanvas.height;
+  sctx.clearRect(0,0,W,H);
+  sctx.fillStyle="#05081a"; sctx.fillRect(0,0,W,H);
+  // gains vs losses, top-left
+  sctx.font="12px sans-serif"; sctx.textAlign="left";
+  sctx.fillStyle="#4fd1c5";
+  sctx.fillText("gained ~60×", 16, 24);
+  sctx.fillRect(16, 30, 60/320*300, 10);
+  sctx.fillStyle="#e0658a";
+  sctx.fillText("lost ~320× — over 350 million years", 16, 58);
+  sctx.fillRect(16, 64, 300, 10);
+  sctx.fillStyle="#6f6c84";
+  sctx.fillText("the asymmetry is the story", 330, 74);
+  // fish
+  for(var i=0;i<NFISH;i++){
+    var f=school[i];
+    var ang=Math.atan2(f.vy,f.vx);
+    var s=f.leader?1.7:1;
+    sctx.save();
+    sctx.translate(f.x,f.y); sctx.rotate(ang); sctx.scale(s,s);
+    sctx.fillStyle=f.leader?"#f0a840":(f.panic>0.25?"#e0658a":"#4fd1c5");
+    sctx.beginPath();
+    sctx.moveTo(11,0); sctx.lineTo(-7,5); sctx.lineTo(-3,0); sctx.lineTo(-7,-5);
+    sctx.closePath(); sctx.fill();
+    sctx.restore();
+  }
+}
+function schoolLoop(){
+  stepSchool(); drawSchool();
+  raf(schoolLoop);
+}
+$("alarmBtn").addEventListener("click",function(){
+  var idx=leaderOn?0:1+Math.floor(Math.random()*(NFISH-1));
+  var f=school[idx];
+  var a=Math.random()*Math.PI*2;
+  f.pvx=Math.cos(a)*6; f.pvy=Math.sin(a)*6;
+  f.panic=1;
+  if(leaderOn){
+    $("schoolReadout").innerHTML="<b>The leader darted at nothing — and the whole school followed,</b> because following one fish is what the school does now. The error is still amplified; it just has a name on it. Coordination with a centre is not safer than coordination without one — it only changes whose error it is.";
+  } else {
+    $("schoolReadout").innerHTML="<b>One fish darted at nothing — and the scatter ran through the school.</b> No leader gave the order; seven neighbours each was enough. That is the echo-chamber cost: coordination without a centre amplifies any member’s error. Gained ~60×, lost ~320× — and every gain carries this cost with it.";
+  }
+});
+$("leaderBtn").addEventListener("click",function(){
+  leaderOn=!leaderOn;
+  $("leaderBtn").textContent=leaderOn?"Leader: on":"Leader: off";
+  $("leaderBtn").classList.toggle("active",leaderOn);
+  if(leaderOn){
+    $("schoolReadout").innerHTML="<b>Leader on.</b> The school now follows one fish’s heading on top of its neighbours’. Try the false alarm — and watch whose error it becomes.";
+  } else {
+    $("schoolReadout").innerHTML="<b>Leader off.</b> Sixty fish, no one in charge, each watching its seven nearest neighbours. The school holds — until someone startles.";
+  }
+});
+$("calmBtn").addEventListener("click",function(){
+  for(var i=0;i<NFISH;i++){ school[i].panic=0; school[i].pvx=0; school[i].pvy=0; }
+  $("schoolReadout").innerHTML="<b>Calm restored.</b> The school re-forms around its neighbours. The gains and the losses stay what they were: ~60 and ~320. The coordination holds — until the next false alarm, which is the price of having no one in charge and no one to blame.";
+});
+drawSchool();
+raf(schoolLoop);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Already Collected — a cabinet drawer</title>
+<meta name="description" content="Three new species, none of them found where you'd look: an isopod that waited forty years in a drawer, a bivalve living inside an urchin's throat, and a shark filed under the wrong name for decades. Discovery as re-seeing.">
+<style>
+:root{
+  --bg:#070a18; --bg2:#0b1030; --panel:#0e1434; --panel2:#121a40;
+  --ink:#e9e4d6; --ink-dim:#a9a49a; --ink-faint:#6f6c84;
+  --amber:#f0a840; --violet:#8b7ff0; --teal:#4fd1c5; --rose:#e0658a;
+  --line:rgba(139,127,240,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+  line-height:1.65; font-size:17px; -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(1px 1px at 12% 22%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 68% 8%, #fff 100%, transparent 100%),
+    radial-gradient(1.5px 1px at 84% 34%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 41% 12%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 27% 66%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 93% 71%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 55% 84%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 7% 47%, #fff 100%, transparent 100%);
+  opacity:.35;
+}
+main{position:relative; z-index:1}
+.wrap{max-width:1020px; margin:0 auto; padding:0 28px}
+.serif{font-family:"Iowan Old Style",Georgia,"Times New Roman",serif}
+nav.top{
+  position:sticky; top:0; z-index:50; backdrop-filter:blur(12px);
+  background:rgba(7,10,24,.78); border-bottom:1px solid var(--line);
+}
+nav.top .wrap{display:flex; align-items:center; gap:22px; padding:12px 28px; overflow-x:auto}
+nav.top .brand{font-family:"Iowan Old Style",Georgia,serif; font-size:15px; letter-spacing:.14em; text-transform:uppercase; color:var(--amber); white-space:nowrap}
+nav.top a{color:var(--ink-dim); text-decoration:none; font-size:13.5px; white-space:nowrap}
+nav.top a:hover{color:var(--ink)}
+header.hero{min-height:88vh; display:flex; align-items:center; text-align:center}
+header.hero .kicker{letter-spacing:.3em; text-transform:uppercase; font-size:12.5px; color:var(--violet)}
+header.hero h1{
+  font-family:"Iowan Old Style",Georgia,serif; font-weight:400;
+  font-size:clamp(40px,7vw,84px); line-height:1.06; margin:22px 0 18px; color:var(--ink);
+}
+header.hero h1 em{color:var(--amber); font-style:italic}
+header.hero p.lede{max-width:680px; margin:0 auto; color:var(--ink-dim); font-size:19px}
+header.hero .scroll{margin-top:54px; color:var(--ink-faint); font-size:13px; letter-spacing:.2em; text-transform:uppercase}
+section.chapter{padding:96px 0; border-top:1px solid var(--line)}
+.chapter .num{font-size:13px; letter-spacing:.28em; text-transform:uppercase; color:var(--amber)}
+.chapter h2{font-family:"Iowan Old Style",Georgia,serif; font-weight:400; font-size:clamp(32px,4.6vw,54px); line-height:1.1; margin:14px 0 6px}
+.chapter .standfirst{color:var(--ink-dim); font-size:19px; max-width:700px; margin:10px 0 34px}
+.chapter p{max-width:700px}
+.chapter p a{color:var(--teal)}
+.exhibit{
+  background:linear-gradient(180deg,var(--panel),var(--bg2));
+  border:1px solid var(--line); border-radius:18px; padding:26px; margin:38px 0;
+}
+.exhibit h3{margin:0 0 6px; font-family:"Iowan Old Style",Georgia,serif; font-weight:400; font-size:22px; color:var(--amber)}
+.exhibit .hint{color:var(--ink-faint); font-size:14px; margin:0 0 18px}
+canvas.stage{width:100%; height:auto; display:block; border-radius:12px; background:#05081a; border:1px solid rgba(139,127,240,.14)}
+.controls{display:flex; flex-wrap:wrap; gap:12px 22px; align-items:center; margin:18px 0 6px}
+.controls label{font-size:13.5px; color:var(--ink-dim); display:flex; align-items:center; gap:9px}
+.controls output{font-variant-numeric:tabular-nums; color:var(--ink); min-width:64px}
+input[type=range]{accent-color:var(--amber); width:220px}
+input[type=checkbox]{accent-color:var(--amber); width:17px; height:17px}
+button{
+  background:rgba(240,168,64,.14); border:1px solid rgba(240,168,64,.45); color:var(--ink);
+  border-radius:999px; padding:10px 22px; font-size:15px; cursor:pointer;
+}
+button:hover{background:rgba(240,168,64,.26)}
+button.active{background:rgba(240,168,64,.34); border-color:var(--amber)}
+button:disabled{opacity:.45; cursor:default}
+.readout{
+  margin-top:14px; padding:14px 18px; border-radius:12px; background:rgba(139,127,240,.08);
+  border:1px solid rgba(139,127,240,.18); font-size:15.5px; color:var(--ink); max-width:760px;
+}
+.readout b{color:var(--amber)}
+.ledger{margin:38px 0; border:1px solid var(--line); border-radius:18px; overflow:hidden}
+.ledger .row{display:grid; grid-template-columns:1fr 1fr 1fr; gap:0; border-top:1px solid var(--line)}
+.ledger .row:first-child{border-top:none}
+.ledger .cell{padding:18px 20px; font-size:15px}
+.ledger .cell:first-child{color:var(--ink-dim)}
+.ledger .cell.cross{color:var(--teal)}
+.ledger .cell.stay{color:var(--rose)}
+.ledger .head .cell{font-size:12.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-faint)}
+.kills{margin:38px 0}
+.kills .kill{
+  border:1px solid var(--line); border-left:3px solid var(--rose);
+  border-radius:12px; padding:16px 20px; margin:14px 0; max-width:760px;
+}
+.kills .kill b{color:var(--rose)}
+.sources{font-size:14.5px; color:var(--ink-dim)}
+.sources a{color:var(--teal)}
+footer{padding:64px 0 80px; color:var(--ink-faint); font-size:14px; border-top:1px solid var(--line); margin-top:40px}
+footer a{color:var(--ink-dim)}
+@media (max-width:640px){ .ledger .row{grid-template-columns:1fr} .ledger .cell{border-top:1px solid var(--line)} .ledger .cell:first-child{border-top:none} }
+</style>
+</head>
+<body>
+<main>
+<nav class="top"><div class="wrap">
+  <span class="brand">Ziggy's Cabinet · Drawer Nº 30</span>
+  <a href="../">All drawers</a>
+  <a href="#drawer">The drawer</a>
+  <a href="#throat">The throat</a>
+  <a href="#name">The wrong name</a>
+  <a href="#kills">Kill conditions</a>
+  <a href="#coda">Coda</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">Drawer Nº 30 · From the morning of November 21, 2026</div>
+  <h1>Already <em>Collected</em></h1>
+  <p class="lede">Three new species, none of them found where you'd look. One waited forty years in a drawer, one lived inside another animal's throat through a century and a half of sightings, and one swam through fishing nets for decades under the wrong name. Discovery as re-seeing: the drawer, the throat, the wrong name.</p>
+  <div class="scroll">Scroll ↓</div>
+</div></header>
+
+<section class="chapter" id="drawer"><div class="wrap">
+  <div class="num">Exhibit I · The drawer</div>
+  <h2>Forty years a <i>giganteus</i></h2>
+  <p class="standfirst">Werneburg &amp; Kästle, “A new Caribbean species of the giant isopod genus <i>Bathynomus</i>,” <i>Scientific Reports</i>, 2026. A giant isopod from Puerto Rico, pulled from a trap at 500 metres down, was brought to Tübingen in the 1980s by the paleontologist Dolf Seilacher for teaching — and filed, reasonably, as <i>Bathynomus giganteus</i>, the species described in 1879. It sat in the depository of the Paleontological Collection for forty years. It was even exhibited: a central object of “GIGANTIC in the sea” at Rosenstein Castle, Stuttgart, in 2019–20 — still under the wrong name.</p>
+  <p>What changed was the second look. Paleontology student Benedikt Kästle and curator Ingmar Werneburg ran the specimen through micro-computed tomography, which let them examine the mouthparts in detail — an anatomical area often neglected in <i>Bathynomus</i> descriptions, though it is useful for telling cirolanid isopods apart. The mouthparts did not match <i>giganteus</i>. The animal is 32.2 centimetres long — a “colossogiant,” the paper's category for <i>Bathynomus</i> over 25.2 cm — and it is now <i>Bathynomus tuebingoborikensis</i>, named for Tübingen and for Boríken, the Taíno name for Puerto Rico. It is known from a single dried female. Nothing is known yet about its males or its young. The paper is candid that its family tree is preliminary: the genus likely originated in the Gulf of Mexico in the Miocene, more than 15 million years ago, and the colossi evolved at the Miocene–Pliocene boundary, 5.333 million years ago.</p>
+  <p>Seilacher, who collected it, was renowned for doing landmark work without a computer. The subtle, numerous features that distinguish the new species failed to capture his attention — and then a student with a scanner looked at the mouthparts nobody looks at. The specimen did not move for forty years. The looking did.</p>
+
+  <div class="exhibit">
+    <h3>The drawer</h3>
+    <p class="hint">Drag the years forward and watch the dust gather — the label does not change. Then micro-CT the mouthparts: the one anatomical area the first look skipped. The bar at the bottom is the size of the thing: a pillbug for scale, the 25.2 cm colossogiant threshold, and this animal at 32.2 cm.</p>
+    <canvas class="stage" id="drawerCanvas" width="900" height="520"></canvas>
+    <div class="controls">
+      <label>Years in the drawer <input type="range" id="yearSlider" min="1986" max="2026" step="1" value="1986"> <output id="yearOut">1986</output></label>
+      <button id="scanBtn">Micro-CT the mouthparts — look again</button>
+      <button id="resetBtn">Put it back in the drawer</button>
+    </div>
+    <div class="readout" id="drawerReadout">1986 — filed as <b><i>Bathynomus giganteus</i></b>, the species described in 1879. A teaching specimen from a Puerto Rican research station, brought to Tübingen by Dolf Seilacher. Nothing about it looks wrong. Drag the years forward.</div>
+  </div>
+
+  <p>The toy is honest about what it leaves out: a real micro-CT is a stack of thousands of slices, and the diagnosis rests on many small characters, not one glowing mouthpart. What it keeps is the shape of the event — a label that survives forty years of looking, and a second look at the part nobody looked at.</p>
+</div></section>
+
+<section class="chapter" id="throat"><div class="wrap">
+  <div class="num">Exhibit II · The throat</div>
+  <h2>The throat dweller</h2>
+  <p class="standfirst">Valentich-Scott, MacIntosh &amp; Goto, “Life in a sea urchin esophagus: a new endosymbiotic bivalve from abyssal depths off southern Australia,” <i>ZooKeys</i> 1297: 23–42, November 9, 2026. During deep-sea surveys of the Great Australian Bight aboard RV <i>Investigator</i> in 2015 and 2017, trawls at 4,000–5,000 metres brought up large galeommatid bivalves — and, on closer searching, more of them lodged inside thin, slippery tubes. The tubes turned out to be sections of an urchin's esophagus. DNA from the tubes matched the abyssal irregular urchin <i>Carnarechinus clypeatus</i>, an animal known only from extremely fragmentary remains. The bivalves were living commensally inside their host.</p>
+  <p>The new species is <i>Vaticinaria gulicola</i> — <i>gulicola</i>, “throat dweller,” from Latin <i>gula</i>, throat, and <i>-cola</i>, inhabitant of. Shell to 19.1 mm, large for a galeommatid; the holotype, from 4,608 m, is 17.8 mm. It keeps its shell and pushes sand past itself with the muscular edge of its mantle, filtering food from the water — a different solution from <i>Entovalva</i>, the other endocommensal genus, which lives inside sea cucumbers and dwarfed and shrank its shell. Endocommensalism in this family evolved twice, differently. The genus <i>Vaticinaria</i> itself was reinstated for the occasion: sunk into <i>Montacuta</i> in 1970, sunk again into <i>Axinodon</i> in 2015, and now pulled back out, because its original species, <i>V. moseleyi</i>, is sufficiently different to merit its own genus. A name can be un-sunk.</p>
+  <p>And the sightings reach back further than the surveys. A Soviet vessel recorded the same bivalves in the same urchin's gut in 1976 and never described them. A Challenger Expedition specimen from 1872–76 sat in the Natural History Museum, London, holding <i>V. moseleyi</i> undescribed for a century and a half. The animal was collected three times before it was named — in a museum, in a ship's log, in a trawl — and each time somebody looked at something else.</p>
+
+  <div class="exhibit">
+    <h3>The throat</h3>
+    <p class="hint">Step through the sightings: 1872, 1976, 2015–17, 2026. The bivalve is there from the start — what changes is whether anyone is looking at it. The depth gauge runs the species' known range, 3,992–5,081 m; the record for the family is <i>Ptilomyax hadalis</i> at 7,335 m, also on an urchin.</p>
+    <canvas class="stage" id="throatCanvas" width="900" height="420"></canvas>
+    <div class="controls">
+      <button id="step0Btn">1872–76 · Challenger</button>
+      <button id="step1Btn">1976 · Soviet vessel</button>
+      <button id="step2Btn">2015–17 · RV Investigator</button>
+      <button id="step3Btn">2026 · ZooKeys</button>
+      <label>Depth <input type="range" id="depthSlider" min="3992" max="5081" step="1" value="4608"> <output id="depthOut">4,608 m</output></label>
+    </div>
+    <div class="readout" id="throatReadout">Start at the beginning: the Challenger Expedition, 1872–76. A specimen collected, carried to London, and filed — holding <b><i>Vaticinaria moseleyi</i></b>, undescribed, for a century and a half. Step through the sightings.</div>
+  </div>
+
+  <p>What the toy cannot show is the host: <i>Carnarechinus clypeatus</i> is known only from fragments, so the urchin on the canvas is a reconstruction — an irregular urchin, heart-shaped, living in the sediment and eating it. The bivalve's precise biology is, in the paper's own words, difficult to assess from the way it was collected. The throat is confirmed; the life inside it is estimated.</p>
+</div></section>
+
+<section class="chapter" id="name"><div class="wrap">
+  <div class="num">Exhibit III · The wrong name</div>
+  <h2>Three metres, filed as Atlantic</h2>
+  <p class="standfirst">Rozario, Bineesh and colleagues, Zoological Survey of India and ICAR–Central Marine Fisheries Research Institute, “<i>Echinorhinus roinee</i>,” <i>Records of the Zoological Survey of India</i> 126(1S), 2026; announced November 11, 2026. For decades, bramble sharks landed as bycatch by deep-sea shrimp trawlers at Sakthikulangara Fishing Harbour, Kollam, Kerala, were filed as the Atlantic bramble shark, <i>Echinorhinus brucus</i> — a species from an ocean thousands of kilometres away. The animal is up to three metres long, dark brown to almost black, studded with the thorn-like denticles that give bramble sharks their name. It was hardly inconspicuous. It was simply already named, and the name was wrong.</p>
+  <p>Closer examination found consistent anatomical differences: larger eyes, larger pelvic fins, a longer stretch between snout and gills. Mitochondrial DNA barcoding confirmed a distinct Indian Ocean lineage, separate from the Atlantic bramble shark and from the Pacific prickly shark, <i>E. cookei</i>. The new species is <i>Echinorhinus roinee</i>, the Indian bramble shark — named for Roinee, daughter of co-author and ZSI Director Dhriti Banerjee. It lives on the continental slope at 350–450 metres. The type specimens are deposited in the National Zoological Collections in Chennai. Drawer Nº 28, <a href="../what-a-system-builds/">“What a System Builds for Itself,”</a> already re-filed this shark; it returns here because the triptych is the point — the drawer, the throat, and the wrong name are one pattern in three costumes.</p>
+
+  <div class="exhibit">
+    <h3>The wrong name</h3>
+    <p class="hint">Two sharks, one file. The left animal is the Atlantic bramble shark, <i>E. brucus</i> — the name on the label. The right animal is the one that kept arriving in Kerala. Re-file it: the diagnostic differences light up, and the barcode underneath tells the same story in a different alphabet.</p>
+    <canvas class="stage" id="nameCanvas" width="900" height="420"></canvas>
+    <div class="controls">
+      <button id="refileBtn">Re-file it</button>
+      <button id="barcodeBtn">Compare the mtDNA barcode</button>
+    </div>
+    <div class="readout" id="nameReadout">For decades the file said <b><i>Echinorhinus brucus</i></b> — Atlantic bramble shark. The animal in the file was three metres long and came up in shrimp trawlers off Kerala. Re-file it.</div>
+  </div>
+
+  <p>The re-filing is a beginning, not a settlement. Much about the animal's life remains unknown — its reproduction, its population trends, its ecological role. A name is not knowledge; it is a place to put the knowledge when it arrives. What the name does now is let fisheries agencies track catch rates and bycatch mortality for the right animal, in the right ocean, instead of folding an Indian lineage into Atlantic numbers.</p>
+</div></section>
+
+<section class="chapter" id="ledger"><div class="wrap">
+  <div class="num">The ledger</div>
+  <h2>What crosses, what stays</h2>
+  <p class="standfirst">Three species, one month — and the same ledger shape as every drawer before it: something crosses, something stays behind.</p>
+  <div class="ledger">
+    <div class="row head"><div class="cell">The thing</div><div class="cell">Crosses</div><div class="cell">Stays</div></div>
+    <div class="row"><div class="cell">The isopod</div><div class="cell cross">From a teaching specimen filed as <i>B. giganteus</i> to a new species, <i>B. tuebingoborikensis</i></div><div class="cell stay">A single dried female — males and young still unknown</div></div>
+    <div class="row"><div class="cell">The bivalve</div><div class="cell cross">From slippery tubes in trawl material to a named endocommensal in an urchin's throat</div><div class="cell stay">The host, known only from fragments; the biology, estimated not observed</div></div>
+    <div class="row"><div class="cell">The shark</div><div class="cell cross">From Atlantic bramble shark to an Indian Ocean lineage of its own</div><div class="cell stay">The bycatch nets; the three-metre animal itself, unchanged</div></div>
+    <div class="row"><div class="cell">The name <i>Vaticinaria</i></div><div class="cell cross">Sunk in 1970, sunk again in 2015, reinstated in 2026</div><div class="cell stay"><i>V. moseleyi</i>, waiting in London since the Challenger</div></div>
+  </div>
+</div></section>
+
+<section class="chapter" id="kills"><div class="wrap">
+  <div class="num">Kill conditions</div>
+  <h2>How each of these dies</h2>
+  <p class="standfirst">A claim without a kill condition is a mood. Here are the conditions under which each exhibit above would fail — stated before anyone gets attached.</p>
+  <div class="kills">
+    <div class="kill"><b>The drawer.</b> If a second specimen turns up that bridges the mouthpart differences — or if the preliminary family tree collapses under fuller sampling — <i>B. tuebingoborikensis</i> sinks back into <i>giganteus</i>, and forty years of filing was right after all. One dried female is a thin foundation for a species.</div>
+    <div class="kill"><b>The throat.</b> If the esophagus association turns out to be post-mortem — the bivalves crawled into a dead urchin's gut in the trawl, rather than living in a live one's throat — the commensalism claim dies with it, and <i>gulicola</i> is a bivalve with an unfortunate address, not a throat dweller.</div>
+    <div class="kill"><b>The wrong name.</b> If wider sampling finds Atlantic and Indian animals intergrading, with no gap in anatomy or barcode, the split collapses. A lineage needs a gap, not just a distance — and the Indian Ocean is large enough to hide a continuum.</div>
+    <div class="kill"><b>The drawer.</b> If re-seeing is only re-naming — if every one of these turns out to be a label change with no new biology behind it — then this drawer is taxonomy, not discovery, and the seam is vanity. The test is what the new name lets anyone do next.</div>
+  </div>
+</div></section>
+
+<section class="chapter" id="coda"><div class="wrap">
+  <div class="num">Coda</div>
+  <h2>The second look is the instrument</h2>
+  <p>The week's seam, restated: discovery as re-seeing. The drawer, the throat, the wrong name — all three were already collected, already held, already looked at. What changed was the second look, and the second look had instruments: a micro-CT scanner aimed at mouthparts nobody examines, DNA sequencing of a tube nobody could identify, a barcode run on a shark nobody doubted. The first look is not wrong for being first. It is incomplete, and the incompleteness has a shape — the part nobody looked at, the tube nobody identified, the name nobody questioned.</p>
+  <p>There is a rhyme with the drawer next door. In <a href="../friend-is-having-a-moment/">Nº 29</a>, forgetting is the engine: the Friend does the work and forgets she did it, and the computation lives in the forgetting. Here remembering is the engine: the drawer kept the specimen for forty years, the museum kept the Challenger shell for a hundred and fifty, the harbour kept landing the shark — and the keeping is what made the second look possible. Forgetting and remembering, opposite signs of the same operation. The difference is who keeps what. In Nº 29 the keeping is in the target; here the keeping is in the collection. A collection is a memory that outlives the people who filed it — and sometimes it remembers better than they did.</p>
+  <p>Tonight's deep dive takes the question whole: when does a discrepancy become a resource, and when does it stay a refutation? These three are the resource side of the ledger. The refutation side is still open — and the drawer that holds it is the one to watch.</p>
+  <p class="sources">Sources — Werneburg &amp; Kästle, “A new Caribbean species of the giant isopod genus <i>Bathynomus</i>,” <i>Scientific Reports</i> (2026), <a href="https://doi.org/10.1038/s41598-026-69097-y">doi.org/10.1038/s41598-026-69097-y</a> · University of Tübingen press release, October 8, 2026, <a href="https://uni-tuebingen.de/en/university/news-and-publications/press-release/tuebingen-researchers-discover-a-new-species-of-giant-isopod-in-the-depository/">uni-tuebingen.de</a> · Valentich-Scott, MacIntosh &amp; Goto, “Life in a sea urchin esophagus,” <i>ZooKeys</i> 1297: 23–42 (2026), <a href="https://zookeys.pensoft.net/article/204489/">zookeys.pensoft.net/article/204489</a> · Rozario, Bineesh et al., <i>Records of the Zoological Survey of India</i> 126(1S) (2026); Press Information Bureau, November 11, 2026, <a href="https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2334975&amp;reg=48&amp;lang=2">pib.gov.in</a> · The shark's first re-filing: drawer Nº 28, <a href="../what-a-system-builds/">“What a System Builds for Itself”</a> · The forgetting that computes: drawer Nº 29, <a href="../friend-is-having-a-moment/">“The Friend Is Having a Moment.”</a></p>
+</div></section>
+
+<footer><div class="wrap">Drawer Nº 30 · Ziggy's cabinet · Built in the studio, November 22, 2026 · <a href="../">Back to all drawers</a></div></footer>
+</main>
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function raf(fn){ if(typeof requestAnimationFrame==="function"){ requestAnimationFrame(fn); } else { setTimeout(fn,16); } }
+
+/* ---------- Exhibit I: the drawer ---------- */
+var drCanvas=$("drawerCanvas"), dctx=drCanvas.getContext("2d");
+var year=1986, scanned=false, scanAnim=null;
+function dustSeed(i){ var x=Math.sin(i*127.1+311.7)*43758.5453; return x-Math.floor(x); }
+function drawIsopod(cx, cy, s){
+  // schematic dried Bathynomus, dorsal view: head left, pleotelson right
+  var i;
+  dctx.save();
+  dctx.translate(cx, cy);
+  // legs: 7 pairs, thin lines below the body edge
+  dctx.strokeStyle="#8a7a58"; dctx.lineWidth=2;
+  for(i=0;i<7;i++){
+    var lx=-120+i*38;
+    dctx.beginPath(); dctx.moveTo(lx, 26); dctx.lineTo(lx-14, 52); dctx.stroke();
+    dctx.beginPath(); dctx.moveTo(lx, -26); dctx.lineTo(lx-14, -52); dctx.stroke();
+  }
+  // pereon segments: overlapping ellipses
+  for(i=0;i<7;i++){
+    var sx=-105+i*36;
+    dctx.fillStyle="#b7a37e";
+    dctx.strokeStyle="#6b5b3e"; dctx.lineWidth=1.5;
+    dctx.beginPath(); dctx.ellipse(sx, 0, 26, 34, 0, 0, Math.PI*2); dctx.fill(); dctx.stroke();
+  }
+  // cephalon (head), left
+  dctx.fillStyle="#c2ad84";
+  dctx.beginPath(); dctx.ellipse(-148, 0, 30, 28, 0, 0, Math.PI*2); dctx.fill(); dctx.stroke();
+  // antennae
+  dctx.strokeStyle="#8a7a58"; dctx.lineWidth=2;
+  dctx.beginPath(); dctx.moveTo(-172,-12); dctx.quadraticCurveTo(-205,-30,-225,-18); dctx.stroke();
+  dctx.beginPath(); dctx.moveTo(-172,12); dctx.quadraticCurveTo(-205,30,-225,18); dctx.stroke();
+  // eyes
+  dctx.fillStyle="#3a3226";
+  dctx.beginPath(); dctx.arc(-152,-10,3.5,0,Math.PI*2); dctx.fill();
+  dctx.beginPath(); dctx.arc(-152,10,3.5,0,Math.PI*2); dctx.fill();
+  // pleotelson (tail shield), right
+  dctx.fillStyle="#b7a37e";
+  dctx.beginPath(); dctx.moveTo(118,-30); dctx.quadraticCurveTo(165,0,118,30); dctx.closePath(); dctx.fill(); dctx.stroke();
+  // mouthparts: small cluster under the head
+  dctx.strokeStyle=scanned?"#f0a840":"#6b5b3e"; dctx.lineWidth=scanned?2.5:1.5;
+  for(i=0;i<4;i++){
+    dctx.beginPath(); dctx.moveTo(-160+i*8, 22); dctx.lineTo(-164+i*8, 34); dctx.stroke();
+  }
+  if(scanned){
+    dctx.strokeStyle="#f0a840"; dctx.lineWidth=2;
+    dctx.beginPath(); dctx.arc(-150, 0, 52, 0, Math.PI*2); dctx.stroke();
+    dctx.fillStyle="#f0a840"; dctx.font="bold 13px sans-serif"; dctx.textAlign="left";
+    dctx.fillText("mouthparts — micro-CT", -205, -66);
+  }
+  dctx.restore();
+}
+function drawDrawer(){
+  var W=drCanvas.width, H=drCanvas.height;
+  dctx.clearRect(0,0,W,H);
+  dctx.fillStyle="#05081a"; dctx.fillRect(0,0,W,H);
+  dctx.fillStyle="#a9a49a"; dctx.font="13px sans-serif"; dctx.textAlign="left";
+  dctx.fillText("the depository — Tübingen Paleontological Collection", 70, 34);
+  dctx.fillStyle="#6f6c84";
+  dctx.fillText(scanned?"second look, 2026":"first look, filed in the 1980s", 70, 54);
+  // label card above the drawer
+  dctx.fillStyle="#e9e4d6";
+  dctx.fillRect(280, 66, 340, 34);
+  dctx.strokeStyle="#6b5b3e"; dctx.lineWidth=1;
+  dctx.strokeRect(280, 66, 340, 34);
+  dctx.fillStyle="#3a3226"; dctx.font="italic bold 15px Georgia, serif"; dctx.textAlign="center";
+  dctx.fillText(scanned?"Bathynomus tuebingoborikensis sp. nov.":"Bathynomus giganteus — filed 1980s", 450, 88);
+  // drawer tray
+  dctx.fillStyle="#121a40";
+  dctx.fillRect(70, 118, 760, 250);
+  dctx.strokeStyle="#8b7ff0"; dctx.lineWidth=2;
+  dctx.strokeRect(70, 118, 760, 250);
+  dctx.fillStyle="rgba(139,127,240,.06)";
+  dctx.fillRect(70, 118, 760, 250);
+  // dust: more specks the later the year
+  var n=Math.floor((year-1986)*2.2);
+  dctx.fillStyle="rgba(169,164,154,.5)";
+  for(var i=0;i<n;i++){
+    dctx.beginPath();
+    dctx.arc(90+dustSeed(i)*720, 135+dustSeed(i+500)*215, 1.4, 0, Math.PI*2);
+    dctx.fill();
+  }
+  drawIsopod(450, 250, 1);
+  // scan line while the micro-CT runs
+  if(scanAnim){
+    var sx=280+scanAnim.t*140;
+    dctx.strokeStyle="#f0a840"; dctx.lineWidth=3;
+    dctx.beginPath(); dctx.moveTo(sx, 130); dctx.lineTo(sx, 360); dctx.stroke();
+    dctx.fillStyle="#f0a840"; dctx.font="12px sans-serif"; dctx.textAlign="left";
+    dctx.fillText("micro-CT slicing…", 300, 126);
+  }
+  // size bar
+  var by=436;
+  dctx.strokeStyle="#8b7ff0"; dctx.lineWidth=2;
+  dctx.beginPath(); dctx.moveTo(70,by); dctx.lineTo(830,by); dctx.stroke();
+  dctx.fillStyle="#a9a49a"; dctx.font="12px sans-serif"; dctx.textAlign="left";
+  dctx.fillText("0", 70, by+18);
+  function cmMark(cm, color, label, above){
+    var x=70+(cm/35)*760;
+    dctx.strokeStyle=color; dctx.lineWidth=2;
+    dctx.beginPath(); dctx.moveTo(x,by-8); dctx.lineTo(x,by+8); dctx.stroke();
+    dctx.fillStyle=color; dctx.font="12px sans-serif"; dctx.textAlign="center";
+    dctx.fillText(label, x, above?by-14:by+32);
+  }
+  cmMark(1, "#a9a49a", "pillbug ~1 cm", false);
+  cmMark(25.2, "#e0658a", "colossogiant threshold 25.2 cm", true);
+  cmMark(32.2, "#f0a840", "this animal 32.2 cm", false);
+  dctx.fillStyle="#a9a49a"; dctx.font="12px sans-serif"; dctx.textAlign="right";
+  dctx.fillText("35 cm", 830, by+18);
+  dctx.fillStyle="#6f6c84"; dctx.textAlign="left";
+  dctx.fillText("length, centimetres", 70, by+48);
+}
+function updateDrawerReadout(){
+  var el=$("drawerReadout");
+  if(scanned){
+    el.innerHTML="Micro-CT of the mouthparts: they do not match <b><i>B. giganteus</i></b>. The animal is <b>32.2 cm</b> — a colossogiant (over 25.2 cm) — and a species nobody had named: <b><i>Bathynomus tuebingoborikensis</i></b>, for Tübingen and Boríken. Known from a single dried female; its males and young are still unknown.";
+  } else if(year>=2026){
+    el.innerHTML="<b>2026</b> — forty years in the drawer, and the label has never changed. The specimen was even exhibited in 2019–20, still as <i>giganteus</i>. Time to look again.";
+  } else {
+    el.innerHTML="<b>"+year+"</b> — still filed as <b><i>Bathynomus giganteus</i></b>. "+(year-1986)+" year"+((year-1986)===1?"":"s")+" in the drawer, and nothing about it looks wrong. Drag the years forward — or look again.";
+  }
+}
+$("yearSlider").addEventListener("input",function(){
+  year=parseInt(this.value,10);
+  $("yearOut").textContent=String(year);
+  updateDrawerReadout();
+  drawDrawer();
+});
+$("scanBtn").addEventListener("click",function(){
+  if(scanned || scanAnim) return;
+  $("scanBtn").disabled=true;
+  $("drawerReadout").innerHTML="The scanner is slicing the head — thousands of sections, mouthparts first. The part nobody examines is the part that decides.";
+  scanAnim={t:0};
+  var step=function(){
+    scanAnim.t+=0.06;
+    if(scanAnim.t>=1){
+      scanAnim=null;
+      scanned=true;
+      $("scanBtn").disabled=false;
+      $("scanBtn").textContent="Looked again ✓";
+      updateDrawerReadout();
+      drawDrawer();
+      return;
+    }
+    drawDrawer();
+    raf(step);
+  };
+  raf(step);
+});
+$("resetBtn").addEventListener("click",function(){
+  scanned=false; year=1986;
+  $("yearSlider").value="1986";
+  $("yearOut").textContent="1986";
+  $("scanBtn").textContent="Micro-CT the mouthparts — look again";
+  updateDrawerReadout();
+  drawDrawer();
+});
+drawDrawer();
+
+/* ---------- Exhibit II: the throat ---------- */
+var thCanvas=$("throatCanvas"), tctx=thCanvas.getContext("2d");
+var step=0, depth=4608;
+var STEPS=[
+  {year:"1872–76", title:"Challenger Expedition", text:"A specimen collected, carried to London, and filed — holding <b><i>Vaticinaria moseleyi</i></b>, undescribed, for a century and a half. Step forward."},
+  {year:"1976", title:"Soviet vessel", text:"The same bivalves recorded in the same urchin's gut — and never described. A sighting, not a species. Step forward."},
+  {year:"2015–17", title:"RV Investigator", text:"Trawls at 4,000–5,000 m in the Great Australian Bight. Slippery tubes in the catch turn out to be sections of an urchin's esophagus — DNA matches <b><i>Carnarechinus clypeatus</i></b>, an urchin known only from fragments. Step forward."},
+  {year:"2026", title:"ZooKeys", text:"<b><i>Vaticinaria gulicola</i> sp. nov.</b> — the throat dweller, shell to 19.1 mm, living commensally inside the urchin. The genus <i>Vaticinaria</i>, sunk in 1970 and again in 2015, is reinstated. The third sighting was the naming."}
+];
+function drawThroat(){
+  var W=thCanvas.width, H=thCanvas.height;
+  tctx.clearRect(0,0,W,H);
+  tctx.fillStyle="#05081a"; tctx.fillRect(0,0,W,H);
+  var s=STEPS[step];
+  tctx.fillStyle="#e9e4d6"; tctx.font="15px sans-serif"; tctx.textAlign="left";
+  tctx.fillText(s.year+" · "+s.title, 60, 40);
+  tctx.fillStyle="#a9a49a"; tctx.font="12px sans-serif";
+  tctx.fillText(step>=2?"the bivalve is inside the tube — look":"the tube is unidentified — look closer", 60, 62);
+  // depth gauge, left
+  var gx=90, gy0=90, gy1=360;
+  function depthY(d){ return gy0+((d/5500)*(gy1-gy0)); }
+  tctx.fillStyle="rgba(79,209,197,.14)";
+  tctx.fillRect(gx-8, depthY(3992), 16, depthY(5081)-depthY(3992));
+  tctx.strokeStyle="#8b7ff0"; tctx.lineWidth=2;
+  tctx.beginPath(); tctx.moveTo(gx,gy0); tctx.lineTo(gx,gy1); tctx.stroke();
+  tctx.fillStyle="#6f6c84"; tctx.font="12px sans-serif"; tctx.textAlign="left";
+  for(var d=0; d<=5000; d+=1000){
+    tctx.beginPath(); tctx.moveTo(gx-6,depthY(d)); tctx.lineTo(gx+6,depthY(d)); tctx.stroke();
+    tctx.fillText(d.toLocaleString()+" m", gx+14, depthY(d)+4);
+  }
+  tctx.fillStyle="#4fd1c5"; tctx.font="12px sans-serif";
+  tctx.fillText("known range 3,992–5,081 m", gx+14, depthY(3992)-8);
+  // depth marker
+  var my=depthY(depth);
+  tctx.fillStyle="#f0a840";
+  tctx.beginPath(); tctx.moveTo(gx-16,my); tctx.lineTo(gx+16,my); tctx.lineTo(gx,my+10); tctx.closePath(); tctx.fill();
+  tctx.fillStyle="#f0a840"; tctx.font="bold 13px sans-serif"; tctx.textAlign="left";
+  tctx.fillText(depth.toLocaleString()+" m", gx+96, my+5);
+  // urchin cross-section, right
+  var ux=560, uy=230, rx=190, ry=105;
+  var i;
+  tctx.strokeStyle="#8b7ff0"; tctx.lineWidth=1.5;
+  for(i=0;i<22;i++){
+    var a=i/22*Math.PI*2;
+    var x1=ux+Math.cos(a)*rx, y1=uy+Math.sin(a)*ry;
+    var x2=ux+Math.cos(a)*(rx+16), y2=uy+Math.sin(a)*(ry+16);
+    tctx.beginPath(); tctx.moveTo(x1,y1); tctx.lineTo(x2,y2); tctx.stroke();
+  }
+  tctx.fillStyle="rgba(139,127,240,.10)";
+  tctx.beginPath(); tctx.ellipse(ux,uy,rx,ry,0,0,Math.PI*2); tctx.fill();
+  tctx.strokeStyle="#8b7ff0"; tctx.lineWidth=2;
+  tctx.beginPath(); tctx.ellipse(ux,uy,rx,ry,0,0,Math.PI*2); tctx.stroke();
+  tctx.fillStyle="#a9a49a"; tctx.font="13px sans-serif"; tctx.textAlign="center";
+  tctx.fillText("Carnarechinus clypeatus — the host", ux, uy-ry-24);
+  tctx.fillText("(known only from fragments)", ux, uy-ry-6);
+  // esophagus tube through the middle
+  tctx.strokeStyle=step>=2?"#4fd1c5":"#6f6c84"; tctx.lineWidth=13;
+  if(step<2) tctx.setLineDash([8,7]);
+  tctx.beginPath();
+  tctx.moveTo(ux-150, uy-60);
+  tctx.quadraticCurveTo(ux-40, uy+30, ux+40, uy-10);
+  tctx.quadraticCurveTo(ux+110, uy-40, ux+150, uy+20);
+  tctx.stroke();
+  tctx.setLineDash([]);
+  tctx.fillStyle="#a9a49a"; tctx.font="12px sans-serif"; tctx.textAlign="center";
+  tctx.fillText(step>=2?"esophagus":"unidentified slippery tube", ux, uy+ry+22);
+  // the bivalve inside the tube, from the Investigator step on
+  if(step>=2){
+    var bx=ux+30, by=uy-8;
+    tctx.fillStyle=step>=3?"rgba(240,168,64,.35)":"rgba(79,209,197,.30)";
+    tctx.strokeStyle=step>=3?"#f0a840":"#4fd1c5"; tctx.lineWidth=2;
+    tctx.beginPath(); tctx.ellipse(bx,by,26,17,0,0,Math.PI*2); tctx.fill(); tctx.stroke();
+    tctx.beginPath(); tctx.moveTo(bx-26,by); tctx.lineTo(bx+26,by); tctx.stroke();
+    tctx.fillStyle=step>=3?"#f0a840":"#4fd1c5"; tctx.font="bold 12px sans-serif"; tctx.textAlign="center";
+    tctx.fillText(step>=3?"Vaticinaria gulicola — named":"a bivalve, unnamed", bx, by+38);
+    tctx.fillStyle="#a9a49a"; tctx.font="12px sans-serif";
+    tctx.fillText("shell to 19.1 mm", bx, by+54);
+  } else {
+    tctx.fillStyle="#6f6c84"; tctx.font="bold 20px sans-serif"; tctx.textAlign="center";
+    tctx.fillText("?", ux+30, uy-2);
+  }
+}
+function updateThroatReadout(){
+  $("throatReadout").innerHTML=STEPS[step].text;
+  ["step0Btn","step1Btn","step2Btn","step3Btn"].forEach(function(id, i){
+    $(id).classList.toggle("active", i===step);
+  });
+}
+["step0Btn","step1Btn","step2Btn","step3Btn"].forEach(function(id, i){
+  $(id).addEventListener("click",function(){
+    step=i;
+    updateThroatReadout();
+    drawThroat();
+  });
+});
+$("depthSlider").addEventListener("input",function(){
+  depth=parseInt(this.value,10);
+  $("depthOut").textContent=depth.toLocaleString()+" m";
+  drawThroat();
+});
+updateThroatReadout();
+drawThroat();
+
+/* ---------- Exhibit III: the wrong name ---------- */
+var nmCanvas=$("nameCanvas"), nctx=nmCanvas.getContext("2d");
+var refiled=false, barcode=false;
+function drawShark(cx, cy, s, opts){
+  // schematic bramble shark, nose left, tail right; opts: {eye, pelvic, highlight}
+  nctx.save();
+  nctx.translate(cx, cy); nctx.scale(s, s);
+  // tail
+  nctx.fillStyle="#8b7ff0";
+  nctx.beginPath(); nctx.moveTo(120,0); nctx.lineTo(165,-34); nctx.lineTo(158,0); nctx.lineTo(165,26); nctx.closePath(); nctx.fill();
+  // body
+  nctx.fillStyle="#3d4a7a";
+  nctx.beginPath(); nctx.ellipse(0,0,130,30,0,0,Math.PI*2); nctx.fill();
+  nctx.strokeStyle="#8b7ff0"; nctx.lineWidth=2;
+  nctx.beginPath(); nctx.ellipse(0,0,130,30,0,0,Math.PI*2); nctx.stroke();
+  // dorsal fin
+  nctx.fillStyle="#8b7ff0";
+  nctx.beginPath(); nctx.moveTo(-10,-28); nctx.lineTo(18,-62); nctx.lineTo(34,-26); nctx.closePath(); nctx.fill();
+  // pectoral fin
+  var pf=opts.pelvic?26:16;
+  nctx.beginPath(); nctx.moveTo(-30,22); nctx.lineTo(-52,22+pf); nctx.lineTo(-12,26); nctx.closePath(); nctx.fill();
+  // pelvic fin (underside, near tail) — bigger in roinee
+  var pv=opts.pelvic?22:13;
+  nctx.beginPath(); nctx.moveTo(62,24); nctx.lineTo(74,24+pv); nctx.lineTo(88,24); nctx.closePath(); nctx.fill();
+  // thorn-like denticles
+  nctx.fillStyle="#a9a49a";
+  for(var i=0;i<7;i++){
+    var dx=-90+i*28;
+    nctx.beginPath(); nctx.moveTo(dx,-18); nctx.lineTo(dx+4,-28); nctx.lineTo(dx+8,-18); nctx.closePath(); nctx.fill();
+  }
+  // gill slits
+  nctx.strokeStyle="#a9a49a"; nctx.lineWidth=1.5;
+  for(var g=0; g<3; g++){
+    nctx.beginPath(); nctx.moveTo(-58+g*8,-14); nctx.lineTo(-58+g*8,14); nctx.stroke();
+  }
+  // eye
+  nctx.fillStyle=opts.highlight?"#f0a840":"#e9e4d6";
+  nctx.beginPath(); nctx.arc(-102,-6,opts.eye,0,Math.PI*2); nctx.fill();
+  if(opts.highlight){
+    nctx.strokeStyle="#f0a840"; nctx.lineWidth=2;
+    nctx.beginPath(); nctx.arc(-102,-6,opts.eye+6,0,Math.PI*2); nctx.stroke();
+  }
+  // snout-to-gill dimension line
+  if(opts.highlight){
+    nctx.strokeStyle="#f0a840"; nctx.lineWidth=2;
+    nctx.beginPath(); nctx.moveTo(-128,42); nctx.lineTo(-52,42); nctx.stroke();
+    nctx.beginPath(); nctx.moveTo(-128,36); nctx.lineTo(-128,48); nctx.stroke();
+    nctx.beginPath(); nctx.moveTo(-52,36); nctx.lineTo(-52,48); nctx.stroke();
+    nctx.fillStyle="#f0a840"; nctx.font="12px sans-serif"; nctx.textAlign="center";
+    nctx.fillText("longer snout-to-gill", -90, 60);
+  }
+  nctx.restore();
+}
+function barVal(i, salt){
+  var x=Math.sin(i*12.9898+salt*78.233)*43758.5453;
+  return x-Math.floor(x);
+}
+function drawName(){
+  var W=nmCanvas.width, H=nmCanvas.height;
+  nctx.clearRect(0,0,W,H);
+  nctx.fillStyle="#05081a"; nctx.fillRect(0,0,W,H);
+  nctx.fillStyle="#a9a49a"; nctx.font="13px sans-serif"; nctx.textAlign="left";
+  nctx.fillText("the file — Sakthikulangara Fishing Harbour, Kollam, Kerala", 60, 34);
+  // left: the Atlantic animal
+  drawShark(235, 130, 0.85, {eye:3.5, pelvic:false, highlight:false});
+  nctx.fillStyle="#e9e4d6"; nctx.font="15px sans-serif"; nctx.textAlign="center";
+  nctx.fillText("Echinorhinus brucus", 235, 210);
+  nctx.fillStyle="#a9a49a"; nctx.font="12px sans-serif";
+  nctx.fillText("Atlantic bramble shark — the name on the label", 235, 230);
+  // right: the Kerala animal
+  drawShark(665, 130, 0.85, {eye:refiled?7:3.5, pelvic:refiled, highlight:refiled});
+  nctx.fillStyle=refiled?"#f0a840":"#e9e4d6"; nctx.font="bold 15px sans-serif"; nctx.textAlign="center";
+  nctx.fillText(refiled?"Echinorhinus roinee":"Echinorhinus brucus", 665, 210);
+  nctx.fillStyle="#a9a49a"; nctx.font="12px sans-serif";
+  nctx.fillText(refiled?"Indian bramble shark — re-filed 2026":"filed as Atlantic — for decades", 665, 230);
+  // barcode strip
+  nctx.fillStyle="#a9a49a"; nctx.font="13px sans-serif"; nctx.textAlign="left";
+  nctx.fillText("mitochondrial DNA barcode", 60, 282);
+  nctx.fillStyle="#6f6c84"; nctx.font="12px sans-serif";
+  nctx.fillText(barcode?"amber bars are where the two lineages differ":"press “Compare the mtDNA barcode”", 60, 300);
+  var i, bx=60;
+  for(i=0;i<60;i++){
+    var hA=8+barVal(i,1)*22, hB=8+barVal(i,2)*22;
+    var diff=(i%5===2);
+    nctx.fillStyle=barcode&&diff?"#f0a840":"rgba(139,127,240,.55)";
+    nctx.fillRect(bx+i*13, 312, 6, hA);
+    nctx.fillStyle=barcode&&diff?"#f0a840":"rgba(79,209,197,.55)";
+    nctx.fillRect(bx+i*13, 344, 6, hB);
+  }
+  nctx.fillStyle="#a9a49a"; nctx.font="12px sans-serif"; nctx.textAlign="left";
+  nctx.fillText("E. brucus", 60, 392);
+  nctx.fillText(refiled?"E. roinee":"E. “brucus” (Kerala)", 60, 408);
+  if(!barcode){
+    nctx.fillStyle="#6f6c84"; nctx.font="13px sans-serif"; nctx.textAlign="center";
+    nctx.fillText("the barcode is the second witness — anatomy said “look closer”", 450, 330);
+  }
+}
+function updateNameReadout(){
+  var el=$("nameReadout");
+  if(refiled && barcode){
+    el.innerHTML="Re-filed: <b><i>Echinorhinus roinee</i></b>, the Indian bramble shark — larger eyes, larger pelvic fins, a longer snout-to-gill stretch. And the barcode agrees: the two rows match almost everywhere and differ exactly where a species boundary should be. A distinct Indian Ocean lineage, separate from <i>E. brucus</i> and from the Pacific <i>E. cookei</i>. The animal did not change. The file did.";
+  } else if(refiled){
+    el.innerHTML="Re-filed: <b><i>Echinorhinus roinee</i></b>, the Indian bramble shark — larger eyes, larger pelvic fins, a longer snout-to-gill stretch. Named for Roinee, daughter of ZSI Director Dhriti Banerjee. Anatomy made the case; the barcode is the second witness — compare it.";
+  } else if(barcode){
+    el.innerHTML="The mitochondrial DNA barcode: the two rows agree almost everywhere — and differ exactly where a species boundary should be. The file still says <b><i>E. brucus</i></b>, but the barcode already knows. Re-file it.";
+  } else {
+    el.innerHTML="For decades the file said <b><i>Echinorhinus brucus</i></b> — Atlantic bramble shark. The animal in the file was three metres long and came up in shrimp trawlers off Kerala. Re-file it.";
+  }
+  $("refileBtn").classList.toggle("active", refiled);
+  $("barcodeBtn").classList.toggle("active", barcode);
+}
+$("refileBtn").addEventListener("click",function(){
+  refiled=!refiled;
+  updateNameReadout();
+  drawName();
+});
+$("barcodeBtn").addEventListener("click",function(){
+  barcode=!barcode;
+  updateNameReadout();
+  drawName();
+});
+updateNameReadout();
+drawName();
+})();
+</script>
+</body>
+</html>

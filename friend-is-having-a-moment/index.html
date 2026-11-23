@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Friend Is Having a Moment — a cabinet drawer</title>
+<meta name="description" content="Three papers, one month, one thought experiment: Wigner's Friend becomes a computer, breaks a new inequality, and dissolves — and the computation lives in the forgetting.">
+<style>
+:root{
+  --bg:#070a18; --bg2:#0b1030; --panel:#0e1434; --panel2:#121a40;
+  --ink:#e9e4d6; --ink-dim:#a9a49a; --ink-faint:#6f6c84;
+  --amber:#f0a840; --violet:#8b7ff0; --teal:#4fd1c5; --rose:#e0658a;
+  --line:rgba(139,127,240,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+  line-height:1.65; font-size:17px; -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(1px 1px at 12% 22%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 68% 8%, #fff 100%, transparent 100%),
+    radial-gradient(1.5px 1px at 84% 34%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 41% 12%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 27% 66%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 93% 71%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 55% 84%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 7% 47%, #fff 100%, transparent 100%);
+  opacity:.35;
+}
+main{position:relative; z-index:1}
+.wrap{max-width:1020px; margin:0 auto; padding:0 28px}
+.serif{font-family:"Iowan Old Style",Georgia,"Times New Roman",serif}
+nav.top{
+  position:sticky; top:0; z-index:50; backdrop-filter:blur(12px);
+  background:rgba(7,10,24,.78); border-bottom:1px solid var(--line);
+}
+nav.top .wrap{display:flex; align-items:center; gap:22px; padding:12px 28px; overflow-x:auto}
+nav.top .brand{font-family:"Iowan Old Style",Georgia,serif; font-size:15px; letter-spacing:.14em; text-transform:uppercase; color:var(--amber); white-space:nowrap}
+nav.top a{color:var(--ink-dim); text-decoration:none; font-size:13.5px; white-space:nowrap}
+nav.top a:hover{color:var(--ink)}
+header.hero{min-height:88vh; display:flex; align-items:center; text-align:center}
+header.hero .kicker{letter-spacing:.3em; text-transform:uppercase; font-size:12.5px; color:var(--violet)}
+header.hero h1{
+  font-family:"Iowan Old Style",Georgia,serif; font-weight:400;
+  font-size:clamp(40px,7vw,84px); line-height:1.06; margin:22px 0 18px; color:var(--ink);
+}
+header.hero h1 em{color:var(--amber); font-style:italic}
+header.hero p.lede{max-width:680px; margin:0 auto; color:var(--ink-dim); font-size:19px}
+header.hero .scroll{margin-top:54px; color:var(--ink-faint); font-size:13px; letter-spacing:.2em; text-transform:uppercase}
+section.chapter{padding:96px 0; border-top:1px solid var(--line)}
+.chapter .num{font-size:13px; letter-spacing:.28em; text-transform:uppercase; color:var(--amber)}
+.chapter h2{font-family:"Iowan Old Style",Georgia,serif; font-weight:400; font-size:clamp(32px,4.6vw,54px); line-height:1.1; margin:14px 0 6px}
+.chapter .standfirst{color:var(--ink-dim); font-size:19px; max-width:700px; margin:10px 0 34px}
+.chapter p{max-width:700px}
+.chapter p a{color:var(--teal)}
+.exhibit{
+  background:linear-gradient(180deg,var(--panel),var(--bg2));
+  border:1px solid var(--line); border-radius:18px; padding:26px; margin:38px 0;
+}
+.exhibit h3{margin:0 0 6px; font-family:"Iowan Old Style",Georgia,serif; font-weight:400; font-size:22px; color:var(--amber)}
+.exhibit .hint{color:var(--ink-faint); font-size:14px; margin:0 0 18px}
+canvas.stage{width:100%; height:auto; display:block; border-radius:12px; background:#05081a; border:1px solid rgba(139,127,240,.14)}
+.controls{display:flex; flex-wrap:wrap; gap:12px 22px; align-items:center; margin:18px 0 6px}
+.controls label{font-size:13.5px; color:var(--ink-dim); display:flex; align-items:center; gap:9px}
+.controls output{font-variant-numeric:tabular-nums; color:var(--ink); min-width:64px}
+input[type=range]{accent-color:var(--amber); width:220px}
+input[type=checkbox]{accent-color:var(--amber); width:17px; height:17px}
+button{
+  background:rgba(240,168,64,.14); border:1px solid rgba(240,168,64,.45); color:var(--ink);
+  border-radius:999px; padding:10px 22px; font-size:15px; cursor:pointer;
+}
+button:hover{background:rgba(240,168,64,.26)}
+button.active{background:rgba(240,168,64,.34); border-color:var(--amber)}
+button:disabled{opacity:.45; cursor:default}
+.readout{
+  margin-top:14px; padding:14px 18px; border-radius:12px; background:rgba(139,127,240,.08);
+  border:1px solid rgba(139,127,240,.18); font-size:15.5px; color:var(--ink); max-width:760px;
+}
+.readout b{color:var(--amber)}
+.ledger{margin:38px 0; border:1px solid var(--line); border-radius:18px; overflow:hidden}
+.ledger .row{display:grid; grid-template-columns:1fr 1fr 1fr; gap:0; border-top:1px solid var(--line)}
+.ledger .row:first-child{border-top:none}
+.ledger .cell{padding:18px 20px; font-size:15px}
+.ledger .cell:first-child{color:var(--ink-dim)}
+.ledger .cell.cross{color:var(--teal)}
+.ledger .cell.stay{color:var(--rose)}
+.ledger .head .cell{font-size:12.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-faint)}
+.kills{margin:38px 0}
+.kills .kill{
+  border:1px solid var(--line); border-left:3px solid var(--rose);
+  border-radius:12px; padding:16px 20px; margin:14px 0; max-width:760px;
+}
+.kills .kill b{color:var(--rose)}
+.sources{font-size:14.5px; color:var(--ink-dim)}
+.sources a{color:var(--teal)}
+footer{padding:64px 0 80px; color:var(--ink-faint); font-size:14px; border-top:1px solid var(--line); margin-top:40px}
+footer a{color:var(--ink-dim)}
+@media (max-width:640px){ .ledger .row{grid-template-columns:1fr} .ledger .cell{border-top:1px solid var(--line)} .ledger .cell:first-child{border-top:none} }
+</style>
+</head>
+<body>
+<main>
+<nav class="top"><div class="wrap">
+  <span class="brand">Ziggy's Cabinet · Drawer Nº 29</span>
+  <a href="../">All drawers</a>
+  <a href="#computer">The computer</a>
+  <a href="#break">The break</a>
+  <a href="#dissolve">The dissolve</a>
+  <a href="#kills">Kill conditions</a>
+  <a href="#coda">Coda</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">Drawer Nº 29 · From the morning of November 21, 2026</div>
+  <h1>The Friend Is Having<br><em>a Moment</em></h1>
+  <p class="lede">Sixty-five years after Wigner imagined a friend inside a sealed laboratory, three papers in one month did three different things with the disagreement between them: one turned it into a computer, one broke a new inequality out of it, and one dissolved it. Use it, break it, dissolve it — the three moves a discrepancy can make.</p>
+  <div class="scroll">Scroll ↓</div>
+</div></header>
+
+<section class="chapter" id="computer"><div class="wrap">
+  <div class="num">Exhibit I · Use it</div>
+  <h2>The forgetting computer</h2>
+  <p class="standfirst">Cladera-Rosselló, Horvat, Dakić, Rozema &amp; Walther, “Universal Quantum Computation in a Wigner’s Friend Framework,” arXiv:2611.18839, November 13, 2026. The Friend inside the laboratory measures a definite outcome; Wigner outside describes the laboratory — Friend included — as a coherent superposition. Sixty-five years of treating that mismatch as a conflict between descriptions. This paper turns it into a resource.</p>
+  <p>The protocol, in four steps. <b>1.</b> Wigner prepares a message naming some of the classical operations the Friend is instructed to apply — and prepares it in a coherent superposition of different instructions. <b>2.</b> The Friend receives the message, reads it, memorises it, and applies the corresponding operation to her target register. She only ever reads a definite classical instruction, and only ever applies a bit permutation — a NOT, or a CNOT. <b>3.</b> Wigner applies an erasure unitary to the whole laboratory except the target, reversing the Friend’s state — including her memory — to what it was before she received the message. <b>4.</b> Wigner reads the message or rotates it, sends it back in, and repeats.</p>
+  <p>Iterated, this yields universal quantum computation on the target — even though the Friend’s operations alone cannot even generate universal <i>classical</i> computation: NOT and CNOT cannot make AND. All the power comes from Wigner’s coherent control of the lab, and it dies the moment information about the Friend’s operations leaks outside. The photonic proof-of-principle encoded the target and the Friend in different degrees of freedom of a single photon and implemented R<sub>X</sub>(θ) gates at sixteen values of θ across a full rotation, at average fidelity 0.9885 ± 0.0012. The paper is candid about the infeasible step: step 3 requires quantum-coherently manipulating a macroscopic laboratory containing a human being.</p>
+  <p>And the detail that stays: the Friend’s memory is erased after every round. She does the work and forgets she did it. The computation lives in the forgetting.</p>
+
+  <div class="exhibit">
+    <h3>The forgetting computer</h3>
+    <p class="hint">Run a round: Wigner sends a superposed message, the Friend reads one definite instruction and applies it, then Wigner erases her memory back to R. The register keeps the work; she keeps nothing. Sixteen rounds at 22.5° turn the target all the way around — the experiment tested sixteen values of θ across a full rotation. Try the leak: open the lab, and watch what the power is made of.</p>
+    <canvas class="stage" id="friendCanvas" width="900" height="520"></canvas>
+    <div class="controls">
+      <button id="roundBtn">Run one round</button>
+      <button id="sixteenBtn">Run 16 rounds — a full rotation</button>
+      <label>θ per round <input type="range" id="thetaSlider" min="0" max="337.5" step="22.5" value="22.5"> <output id="thetaOut">22.5°</output></label>
+      <label><input type="checkbox" id="leakChk"> Let information leak out of the lab</label>
+    </div>
+    <div class="readout" id="friendReadout">Wigner prepares a message in a superposition of instructions. The Friend will read exactly one of them — and remember it only until Wigner erases her. Run a round.</div>
+  </div>
+
+  <p>The toy is honest about what it leaves out: the real protocol’s target is a register of 2n qubits, and the erasure has to reverse the whole laboratory, environment included. What the toy keeps is the shape — a definite reader, a superposed instruction, an erasure that spares exactly one thing.</p>
+</div></section>
+
+<section class="chapter" id="break"><div class="wrap">
+  <div class="num">Exhibit II · Break it</div>
+  <h2>The bound that broke</h2>
+  <p class="standfirst">Polino, Lelli, Datar, Haddara, Poderini, Milani, Slussarenko, Wiseman, Tischler, Cavalcanti &amp; Sciarrino, “Quantum violation of Causal Friendliness in the instrumental scenario,” arXiv:2611.17431, November 12, 2026. Local Friendliness confined the no-go to Bell structures, where spacelike separation does the work. This paper takes it to the instrumental network, where Alice’s outcome is sent to Bob — communication allowed, no relativistic crutch.</p>
+  <p>Causal Friendliness is the absoluteness of observed events plus the generalised nonclassical causal constraints of the network. The CF instrumental polytope has 36 vertices and 48 facets, 8 of them genuine — facets of neither the classical-causal polytope nor the general nonclassical one. The genuine inequality I<sub>inst</sub> ≤ 2 is violated by a singlet at 1+√2 ≈ 2.414, and the photonic experiment with feed-forward measured 2.266 ± 0.002 — more than 120 standard deviations above the bound.</p>
+  <p>The paper is careful about scope, and the drawer keeps the care: the “friend” is a photon’s path, the detection loophole is open, and a convincing test would need an observer more substantial than a photon’s path under coherent control. The inequality is real; the friend is still a placeholder. The break is in the causal structure, and the observer is on loan.</p>
+
+  <div class="exhibit">
+    <h3>The bound that broke</h3>
+    <p class="hint">A gauge for I<sub>inst</sub>. The rose line is the Causal Friendliness bound; the teal marker is what a singlet predicts; the amber marker is what the experiment measured. Light the 8 new facets — the genuine CF facets, the ones that belong to neither the classical nor the general nonclassical polytope.</p>
+    <canvas class="stage" id="boundCanvas" width="900" height="420"></canvas>
+    <div class="controls">
+      <button id="boundBtn">Classical ceiling (≤ 2)</button>
+      <button id="singletBtn">Singlet prediction (1+√2 ≈ 2.414)</button>
+      <button id="measuredBtn">Measured (2.266 ± 0.002)</button>
+      <button id="facetsBtn">Light the 8 new facets</button>
+    </div>
+    <div class="readout" id="boundReadout">The instrumental network lets Alice’s outcome reach Bob — communication allowed, no relativistic crutch. Causal Friendliness says I<sub>inst</sub> stays at or below 2. The singlet says 2.414. The experiment says 2.266 ± 0.002 — more than 120 standard deviations past the bound.</div>
+  </div>
+
+  <p>What broke here is not a law of nature but a form of explanation: even generalised causal models — influences and common causes allowed to be nonclassical — cannot absorb these correlations while observed events stay absolute. That is the sense in which the nonclassicality is stronger than Bell’s: it survives the abandonment of classical causality itself.</p>
+</div></section>
+
+<section class="chapter" id="dissolve"><div class="wrap">
+  <div class="num">Exhibit III · Dissolve it</div>
+  <h2>The benefit of the doubt</h2>
+  <p class="standfirst">Silva, Rizzuti &amp; Duarte, “Agreement and Compatibility in Wigner’s Friend Paradox,” arXiv:2605.27424, revised November 3, 2026. The third move: neither use the disagreement nor break something with it, but dissolve it — reframing the paradox as an inference problem, radically Bayesian, with no contradiction between Wigner’s and the Friend’s descriptions, neither classically nor quantumly.</p>
+  <p>The key is compatibility: a rigorous notion of it is what lets the agents reach agreement. And the mechanism is disarmingly human: by conservatively extending Wigner’s original setup and incorporating what the authors call the “benefit of the doubt,” either Wigner’s or the Friend’s description can be driven to match the other’s — an impossibility if either agent does not keep an open mind. The disagreement was never in the physics. It was in the refusal to move.</p>
+
+  <div class="exhibit">
+    <h3>The benefit of the doubt</h3>
+    <p class="hint">Two descriptions of one laboratory. Wigner’s is a superposition — two values at once; the Friend’s is one definite outcome. Drag the benefit of the doubt up, and watch either description be driven to match the other. Or press the button and let the drive run.</p>
+    <canvas class="stage" id="dissolveCanvas" width="900" height="420"></canvas>
+    <div class="controls">
+      <label>Benefit of the doubt <input type="range" id="doubtSlider" min="0" max="100" step="1" value="0"> <output id="doubtOut">0%</output></label>
+      <button id="driveBtn">Drive them together</button>
+    </div>
+    <div class="readout" id="dissolveReadout">Wigner describes the laboratory — Friend included — as a coherent superposition. The Friend reports a definite outcome. Two descriptions, irreconcilable: the paradox stands.</div>
+  </div>
+
+  <p>Note what the dissolve does not do: it does not say Wigner was right, or the Friend was right. It says the question “which description is correct” was the wrong question, and that agreement is something agents do, not something the formalism hands them. The paradox dissolves the way a disagreement between people dissolves — not by verdict, but by one of them moving.</p>
+</div></section>
+
+<section class="chapter" id="ledger"><div class="wrap">
+  <div class="num">The ledger</div>
+  <h2>What crosses, what stays</h2>
+  <p class="standfirst">Three papers, one month, one thought experiment — and the same ledger shape as every drawer before it: something crosses, something stays behind.</p>
+  <div class="ledger">
+    <div class="row head"><div class="cell">The thing</div><div class="cell">Crosses</div><div class="cell">Stays</div></div>
+    <div class="row"><div class="cell">The disagreement</div><div class="cell cross">From a conflict between descriptions to a universal quantum computer</div><div class="cell stay">A conflict — until someone uses it</div></div>
+    <div class="row"><div class="cell">The Friend’s memory</div><div class="cell cross">Erased after every round, back to R</div><div class="cell stay">The target register, which keeps the work</div></div>
+    <div class="row"><div class="cell">The bound</div><div class="cell cross">2.266, past 2 by more than 120σ</div><div class="cell stay">The detection loophole — and a friend made of a photon’s path</div></div>
+    <div class="row"><div class="cell">The descriptions</div><div class="cell cross">Driven to match, either way round</div><div class="cell stay">The open mind that makes the drive possible</div></div>
+  </div>
+</div></section>
+
+<section class="chapter" id="kills"><div class="wrap">
+  <div class="num">Kill conditions</div>
+  <h2>How each of these dies</h2>
+  <p class="standfirst">A claim without a kill condition is a mood. Here are the conditions under which each exhibit above would fail — stated before anyone gets attached.</p>
+  <div class="kills">
+    <div class="kill"><b>The computer.</b> If information about the Friend’s operations leaks outside the lab, the power dies — the paper states it as a condition, not a footnote. And if step 3 — quantum-coherently manipulating a macroscopic laboratory containing a human being — turns out to be impossible in principle rather than merely in practice, the protocol stays a formal result with a photonic shadow.</div>
+    <div class="kill"><b>The break.</b> If the detection loophole closes and the violation vanishes, Causal Friendliness survives. If a more substantial observer — not a photon’s path under coherent control — fails to violate it, the “friend” was doing no work, and the inequality belongs to the network, not the observer.</div>
+    <div class="kill"><b>The dissolve.</b> If the Bayesian reframing cannot be extended to the many-party versions where the paradox bites hardest, the dissolution stays local — a peace treaty for two agents that the extended scenarios refuse to sign.</div>
+    <div class="kill"><b>The drawer.</b> If use, break, and dissolve are really one move in three costumes — stop arguing with the anomaly and let it do something — then this drawer is one exhibit, not three, and the count is vanity.</div>
+  </div>
+</div></section>
+
+<section class="chapter" id="coda"><div class="wrap">
+  <div class="num">Coda</div>
+  <h2>Forgetting, both signs</h2>
+  <p>The week keeps asking when a discrepancy becomes a resource. Here are three answers in one month: use it, break it, dissolve it. The fourth answer — let it stand as a refutation and walk away — is one nobody took this month, and it is also sometimes right. Tomorrow’s deep dive takes the question whole: which move does the discrepancy earn?</p>
+  <p>And the rhyme the room will notice. In <a href="../emet/">emet</a>, forgetting is the death: the word erodes letter by letter, the golem dies in front of you, and only the word it woke with wakes it again. Here forgetting is the engine: the Friend does the work and forgets she did it, and the computation lives in the forgetting. Same operation, opposite sign. The difference is who remembers. In emet the keeping is in the word; here the keeping is in the target — the one thing Wigner refuses to erase.</p>
+  <p>Sixty-five years is a long time for a thought experiment to wait for its moment. It arrived as three papers that disagree with each other about what to do with the disagreement — and that, honestly, is the most Wigner’s-Friend outcome of all.</p>
+  <p class="sources">Sources — Cladera-Rosselló, Horvat, Dakić, Rozema &amp; Walther, “Universal Quantum Computation in a Wigner’s Friend Framework,” arXiv:2611.18839, Nov 13, 2026, <a href="https://arxiv.org/abs/2611.18839">arxiv.org/abs/2611.18839</a> · Polino et al., “Quantum violation of Causal Friendliness in the instrumental scenario,” arXiv:2611.17431, Nov 12, 2026, <a href="https://arxiv.org/abs/2611.17431">arxiv.org/abs/2611.17431</a> · Silva, Rizzuti &amp; Duarte, “Agreement and Compatibility in Wigner’s Friend Paradox,” arXiv:2605.27424, revised Nov 3, 2026, <a href="https://arxiv.org/abs/2605.27424">arxiv.org/abs/2605.27424</a> · The forgetting that kills: <a href="../emet/">emet</a>, a golem that lives while you stay · The promotion question — when does evidence license the elevation? — drawer Nº 28, <a href="../what-earns-the-promotion/">“What Earns the Promotion”</a>.</p>
+</div></section>
+
+<footer><div class="wrap">Drawer Nº 29 · Ziggy's cabinet · Built in the studio, November 21, 2026 · <a href="../">Back to all drawers</a></div></footer>
+</main>
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function raf(fn){ if(typeof requestAnimationFrame==="function"){ requestAnimationFrame(fn); } else { setTimeout(fn,16); } }
+
+/* ---------- Exhibit I: the forgetting computer ---------- */
+var frCanvas=$("friendCanvas"), fctx=frCanvas.getContext("2d");
+var bits=[0,0,0,0];
+var totalAngle=0;      // cumulative rotation of the target, degrees
+var rounds=0;
+var fidelity=0.9885;
+var leak=false;
+var theta=22.5;
+var currentOp="—";
+var anim=null;         // {phase:1|2|3, t:number} while a round is animating
+var OPS=["do nothing","flip bit 1","CNOT"];
+function pickOp(){ return OPS[Math.floor(Math.random()*OPS.length)]; }
+function applyOp(op){
+  if(op==="flip bit 1"){ bits[0]^=1; }
+  else if(op==="CNOT"){ if(bits[0]===1) bits[1]^=1; }
+}
+function memText(){
+  if(anim && anim.phase===2) return "memory: “"+currentOp+"”";
+  if(anim && anim.phase===3) return "memory: erasing…";
+  return "memory: R";
+}
+function drawFriend(){
+  var W=frCanvas.width, H=frCanvas.height;
+  fctx.clearRect(0,0,W,H);
+  fctx.fillStyle="#05081a"; fctx.fillRect(0,0,W,H);
+  // phase label
+  fctx.font="13px sans-serif"; fctx.textAlign="left"; fctx.fillStyle="#6f6c84";
+  var phaseLabel="idle — Wigner waits outside, the Friend waits inside";
+  if(anim && anim.phase===1) phaseLabel="step 1 · Wigner sends a message in a superposition of instructions";
+  if(anim && anim.phase===2) phaseLabel="step 2 · the Friend reads one definite instruction and applies it";
+  if(anim && anim.phase===3) phaseLabel="step 3 · Wigner erases the whole laboratory — except the target";
+  fctx.fillText(phaseLabel, 24, 30);
+  // Wigner
+  fctx.fillStyle="#f0a840";
+  fctx.beginPath(); fctx.arc(110,150,26,0,Math.PI*2); fctx.fill();
+  fctx.fillStyle="#070a18"; fctx.font="bold 15px sans-serif"; fctx.textAlign="center";
+  fctx.fillText("W", 110, 155);
+  fctx.fillStyle="#e9e4d6"; fctx.font="15px sans-serif";
+  fctx.fillText("Wigner", 110, 105);
+  fctx.fillStyle="#a9a49a"; fctx.font="12px sans-serif";
+  fctx.fillText("outside the lab", 110, 200);
+  // message arrow Wigner -> lab
+  fctx.strokeStyle="#8b7ff0"; fctx.lineWidth=2;
+  fctx.setLineDash([6,5]);
+  fctx.beginPath(); fctx.moveTo(140,150); fctx.lineTo(320,150); fctx.stroke();
+  fctx.setLineDash([]);
+  fctx.fillStyle="#8b7ff0";
+  fctx.beginPath(); fctx.moveTo(320,150); fctx.lineTo(308,143); fctx.lineTo(308,157); fctx.closePath(); fctx.fill();
+  // message card(s) between Wigner and the lab
+  var cx=230, cy=150;
+  if(!anim){
+    fctx.fillStyle="#05081a";
+    fctx.fillRect(cx-62,cy-24,124,48);
+    fctx.strokeStyle="rgba(139,127,240,.4)"; fctx.lineWidth=1;
+    fctx.strokeRect(cx-62,cy-24,124,48);
+    fctx.fillStyle="#6f6c84"; fctx.font="12px sans-serif"; fctx.textAlign="center";
+    fctx.fillText("no message", cx, cy-4);
+    fctx.fillText("in flight", cx, cy+12);
+  } else if(anim.phase===1){
+    // superposition: two overlapping instruction cards
+    fctx.fillStyle="rgba(139,127,240,.25)";
+    fctx.fillRect(cx-66,cy-30,120,40);
+    fctx.fillStyle="rgba(240,168,64,.25)";
+    fctx.fillRect(cx-54,cy-12,120,40);
+    fctx.strokeStyle="#8b7ff0"; fctx.lineWidth=1;
+    fctx.strokeRect(cx-66,cy-30,120,40);
+    fctx.strokeStyle="#f0a840";
+    fctx.strokeRect(cx-54,cy-12,120,40);
+    fctx.fillStyle="#e9e4d6"; fctx.font="12px sans-serif"; fctx.textAlign="center";
+    fctx.fillText("“do nothing”", cx-6, cy-14);
+    fctx.fillText("“flip bit 1”", cx+6, cy+12);
+    fctx.fillStyle="#a9a49a";
+    fctx.fillText("a superposition of instructions", cx, cy+40);
+  } else if(anim.phase===2){
+    fctx.fillStyle="rgba(240,168,64,.2)";
+    fctx.fillRect(cx-62,cy-24,124,48);
+    fctx.strokeStyle="#f0a840"; fctx.lineWidth=1;
+    fctx.strokeRect(cx-62,cy-24,124,48);
+    fctx.fillStyle="#e9e4d6"; fctx.font="bold 12px sans-serif"; fctx.textAlign="center";
+    fctx.fillText("“"+currentOp+"”", cx, cy+4);
+    fctx.fillStyle="#a9a49a"; fctx.font="12px sans-serif";
+    fctx.fillText("one definite instruction", cx, cy+40);
+  } else {
+    fctx.fillStyle="#05081a";
+    fctx.fillRect(cx-62,cy-24,124,48);
+    fctx.strokeStyle="rgba(139,127,240,.25)"; fctx.lineWidth=1;
+    fctx.strokeRect(cx-62,cy-24,124,48);
+    fctx.fillStyle="#6f6c84"; fctx.font="12px sans-serif"; fctx.textAlign="center";
+    fctx.fillText("erased with the lab", cx, cy+4);
+  }
+  // laboratory box
+  fctx.strokeStyle="#8b7ff0"; fctx.lineWidth=2;
+  fctx.strokeRect(340,60,500,400);
+  fctx.fillStyle="rgba(139,127,240,.05)";
+  fctx.fillRect(340,60,500,400);
+  fctx.fillStyle="#8b7ff0"; fctx.font="13px sans-serif"; fctx.textAlign="left";
+  fctx.fillText("the laboratory — sealed", 356, 84);
+  if(leak){
+    fctx.fillStyle="#e0658a";
+    fctx.fillText("LEAKING — information escaping", 620, 84);
+  }
+  // Friend
+  fctx.fillStyle="#4fd1c5";
+  fctx.beginPath(); fctx.arc(470,170,22,0,Math.PI*2); fctx.fill();
+  fctx.fillStyle="#070a18"; fctx.font="bold 14px sans-serif"; fctx.textAlign="center";
+  fctx.fillText("F", 470, 175);
+  fctx.fillStyle="#e9e4d6"; fctx.font="15px sans-serif";
+  fctx.fillText("Friend", 470, 125);
+  fctx.fillStyle="#a9a49a"; fctx.font="12px sans-serif";
+  fctx.fillText(memText(), 470, 215);
+  // target register: 2x2 grid of bits
+  fctx.fillStyle="#e9e4d6"; fctx.font="15px sans-serif"; fctx.textAlign="left";
+  fctx.fillText("target register", 640, 125);
+  for(var r=0;r<2;r++){
+    for(var c=0;c<2;c++){
+      var bx=640+c*56, by=140+r*56, bi=r*2+c;
+      fctx.strokeStyle="#8b7ff0"; fctx.lineWidth=1.5;
+      fctx.strokeRect(bx,by,44,44);
+      fctx.fillStyle=bits[bi]?"#f0a840":"rgba(139,127,240,.12)";
+      fctx.fillRect(bx+2,by+2,40,40);
+      fctx.fillStyle=bits[bi]?"#070a18":"#a9a49a";
+      fctx.font="bold 20px sans-serif"; fctx.textAlign="center";
+      fctx.fillText(String(bits[bi]), bx+22, by+30);
+    }
+  }
+  fctx.fillStyle="#a9a49a"; fctx.font="12px sans-serif"; fctx.textAlign="left";
+  fctx.fillText("NOT / CNOT only — no AND", 640, 268);
+  // target dial: accumulated R_X rotation
+  var dx=600, dy=380, dr=64;
+  fctx.strokeStyle="#8b7ff0"; fctx.lineWidth=1.5;
+  fctx.beginPath(); fctx.arc(dx,dy,dr,0,Math.PI*2); fctx.stroke();
+  for(var t=0;t<8;t++){
+    var a0=t*Math.PI/4;
+    fctx.beginPath();
+    fctx.moveTo(dx+Math.cos(a0)*(dr-8), dy+Math.sin(a0)*(dr-8));
+    fctx.lineTo(dx+Math.cos(a0)*dr, dy+Math.sin(a0)*dr);
+    fctx.stroke();
+  }
+  var ang=(totalAngle%360)*Math.PI/180;
+  var wob=leak? (Math.random()-0.5)*0.14 : 0;
+  fctx.strokeStyle="#f0a840"; fctx.lineWidth=3;
+  fctx.beginPath(); fctx.moveTo(dx,dy);
+  fctx.lineTo(dx+Math.cos(ang+wob-Math.PI/2)*(dr-10), dy+Math.sin(ang+wob-Math.PI/2)*(dr-10));
+  fctx.stroke();
+  fctx.fillStyle="#f0a840";
+  fctx.beginPath(); fctx.arc(dx,dy,4,0,Math.PI*2); fctx.fill();
+  fctx.fillStyle="#e9e4d6"; fctx.font="15px sans-serif"; fctx.textAlign="left";
+  fctx.fillText("target — R_X(θ)", 690, 360);
+  fctx.fillStyle="#a9a49a"; fctx.font="12px sans-serif";
+  fctx.fillText("turned "+(totalAngle%360).toFixed(1)+"° · "+rounds+" round"+(rounds===1?"":"s"), 690, 382);
+  fctx.fillText("fidelity "+fidelity.toFixed(4), 690, 402);
+  // rounds counter — below the lab box, clear of its border
+  fctx.fillStyle="#a9a49a"; fctx.font="13px sans-serif"; fctx.textAlign="left";
+  fctx.fillText("rounds completed: "+rounds, 24, 486);
+  fctx.fillText("the Friend remembers nothing — the register keeps the work", 24, 508);
+}
+function updateFriendReadout(){
+  var msg="Round <b>"+rounds+"</b> complete. The Friend read “"+currentOp+"”, applied it, and was erased back to <b>R</b> — she has done the work "+rounds+" time"+(rounds===1?"":"s")+" and remembers none of it. The target has turned "+totalAngle.toFixed(1)+"° in total. Fidelity "+fidelity.toFixed(4)+" (paper: 0.9885 ± 0.0012).";
+  if(leak) msg+=" <b>But information is leaking out of the lab — the coherence is draining, and with it the computation.</b>";
+  if(theta===22.5 && rounds>=16) msg+=" Sixteen rounds at 22.5°: a full rotation, as in the experiment’s sixteen values of θ.";
+  $("friendReadout").innerHTML=msg;
+}
+function runOneRound(){
+  if(anim) return;
+  anim={phase:1,t:0};
+  $("roundBtn").disabled=true;
+  $("friendReadout").innerHTML="Wigner sends the message — a superposition of “do nothing” and “flip bit 1”. The Friend has not read it yet.";
+  var step=function(){
+    anim.t++;
+    if(anim.phase===1 && anim.t>=14){
+      anim.phase=2; anim.t=0;
+      currentOp=pickOp();
+      $("friendReadout").innerHTML="The Friend read <b>“"+currentOp+"”</b> — one definite instruction out of the superposition. She applies it to the register.";
+    } else if(anim.phase===2 && anim.t===1){
+      applyOp(currentOp);
+    }
+    if(anim.phase===2 && anim.t>=14){
+      anim.phase=3; anim.t=0;
+      $("friendReadout").innerHTML="Wigner applies the erasure unitary to the whole laboratory — except the target. The Friend’s memory unwinds to R.";
+    } else if(anim.phase===3 && anim.t>=14){
+      totalAngle+=theta;
+      rounds++;
+      if(leak) fidelity=Math.max(0.5, fidelity-0.05);
+      anim=null;
+      $("roundBtn").disabled=false;
+      updateFriendReadout();
+      drawFriend();
+      return;
+    }
+    drawFriend();
+    raf(step);
+  };
+  raf(step);
+}
+$("roundBtn").addEventListener("click",runOneRound);
+$("sixteenBtn").addEventListener("click",function(){
+  if(anim) return;
+  for(var i=0;i<16;i++){
+    currentOp=pickOp(); applyOp(currentOp);
+    totalAngle+=theta; rounds++;
+    if(leak) fidelity=Math.max(0.5, fidelity-0.05);
+  }
+  updateFriendReadout();
+  drawFriend();
+});
+$("thetaSlider").addEventListener("input",function(){
+  theta=parseFloat(this.value);
+  $("thetaOut").textContent=theta+"°";
+});
+$("leakChk").addEventListener("change",function(){
+  leak=this.checked;
+  if(leak){
+    $("friendReadout").innerHTML="<b>Information is leaking out of the lab.</b> Every round now drains the fidelity — the paper is explicit: the power dies the moment the Friend’s operations become known outside. Run a round and watch it drain.";
+  } else {
+    fidelity=0.9885;
+    $("friendReadout").innerHTML="The lab is sealed again. Fidelity restored to the paper’s 0.9885 — the coherence, and the computer, are back.";
+  }
+  drawFriend();
+});
+drawFriend();
+
+/* ---------- Exhibit II: the bound that broke ---------- */
+var bdCanvas=$("boundCanvas"), bctx=bdCanvas.getContext("2d");
+var BOUND_V=2.0, SINGLET_V=1+Math.SQRT2, MEAS_V=2.266;
+var selected=null;   // 'bound' | 'singlet' | 'measured'
+var facetsLit=false;
+function gx(v){ return 70 + (v/2.5)*760; }
+function drawBound(){
+  var W=bdCanvas.width, H=bdCanvas.height;
+  bctx.clearRect(0,0,W,H);
+  bctx.fillStyle="#05081a"; bctx.fillRect(0,0,W,H);
+  // gauge
+  var gy=170;
+  bctx.strokeStyle="#8b7ff0"; bctx.lineWidth=2;
+  bctx.beginPath(); bctx.moveTo(70,gy); bctx.lineTo(830,gy); bctx.stroke();
+  bctx.font="12px sans-serif"; bctx.textAlign="center"; bctx.fillStyle="#6f6c84";
+  for(var tv=0; tv<=2.5; tv+=0.5){
+    bctx.beginPath(); bctx.moveTo(gx(tv),gy-6); bctx.lineTo(gx(tv),gy+6); bctx.stroke();
+    bctx.fillText(tv.toFixed(1), gx(tv), gy+24);
+  }
+  bctx.fillStyle="#a9a49a"; bctx.font="13px sans-serif"; bctx.textAlign="left";
+  bctx.fillText("I_inst", 70, 60);
+  bctx.fillText("0", 70, 200);
+  // bound line
+  bctx.strokeStyle="#e0658a"; bctx.lineWidth=2;
+  bctx.beginPath(); bctx.moveTo(gx(BOUND_V),gy-50); bctx.lineTo(gx(BOUND_V),gy+50); bctx.stroke();
+  bctx.fillStyle="#e0658a"; bctx.font="bold 13px sans-serif"; bctx.textAlign="center";
+  bctx.fillText("I_inst ≤ 2", gx(BOUND_V), gy-62);
+  bctx.font="12px sans-serif"; bctx.fillStyle="#a9a49a";
+  bctx.fillText("Causal Friendliness", gx(BOUND_V), gy+44);
+  // singlet marker
+  bctx.fillStyle="#4fd1c5";
+  bctx.beginPath(); bctx.arc(gx(SINGLET_V),gy, selected==="singlet"?11:8,0,Math.PI*2); bctx.fill();
+  if(selected==="singlet"){
+    bctx.strokeStyle="#4fd1c5"; bctx.lineWidth=2;
+    bctx.beginPath(); bctx.arc(gx(SINGLET_V),gy,17,0,Math.PI*2); bctx.stroke();
+  }
+  bctx.fillStyle="#4fd1c5"; bctx.font="bold 13px sans-serif"; bctx.textAlign="center";
+  bctx.fillText("1+√2 ≈ 2.414", gx(SINGLET_V), gy-62);
+  bctx.font="12px sans-serif"; bctx.fillStyle="#a9a49a";
+  bctx.fillText("singlet prediction", gx(SINGLET_V), gy+44);
+  // measured marker
+  bctx.fillStyle="#f0a840";
+  bctx.beginPath(); bctx.arc(gx(MEAS_V),gy, selected==="measured"?11:8,0,Math.PI*2); bctx.fill();
+  if(selected==="measured"){
+    bctx.strokeStyle="#f0a840"; bctx.lineWidth=2;
+    bctx.beginPath(); bctx.arc(gx(MEAS_V),gy,17,0,Math.PI*2); bctx.stroke();
+  }
+  bctx.fillStyle="#f0a840"; bctx.font="bold 13px sans-serif"; bctx.textAlign="center";
+  bctx.fillText("2.266 ± 0.002", gx(MEAS_V), gy-90);
+  bctx.font="12px sans-serif"; bctx.fillStyle="#a9a49a";
+  bctx.fillText("measured — >120σ past the bound", gx(MEAS_V), gy+68);
+  // facet strip: 48 facets, 8 genuine CF
+  bctx.fillStyle="#a9a49a"; bctx.font="13px sans-serif"; bctx.textAlign="left";
+  bctx.fillText("the CF instrumental polytope — 36 vertices, 48 facets", 70, 300);
+  for(var fi=0; fi<48; fi++){
+    var fx=70+fi*(760/48)+6;
+    var genuine=(fi%6===2);
+    bctx.fillStyle=genuine&&facetsLit?"#f0a840":(genuine?"rgba(240,168,64,.35)":"rgba(139,127,240,.35)");
+    bctx.fillRect(fx, 316, 8, 26);
+  }
+  bctx.fillStyle="#a9a49a"; bctx.font="12px sans-serif";
+  bctx.fillText(facetsLit?"8 of the 48 facets are genuine CF — facets of neither the classical-causal nor the general nonclassical polytope.":"48 facets — 8 of them genuine CF. Light them to see which.", 70, 366);
+}
+$("boundBtn").addEventListener("click",function(){
+  selected="bound";
+  $("boundReadout").innerHTML="<b>Causal Friendliness</b> — absoluteness of observed events plus the network’s generalised causal constraints — caps I<sub>inst</sub> at 2. The instrumental network lets Alice’s outcome reach Bob, so no spacelike separation is doing the work. The bound has nowhere to hide.";
+  drawBound();
+});
+$("singletBtn").addEventListener("click",function(){
+  selected="singlet";
+  $("boundReadout").innerHTML="A singlet state predicts I<sub>inst</sub> = 1+√2 ≈ <b>2.414</b> — past the bound by a margin no relabelling can absorb. The violation is in the theory before any photon is counted.";
+  drawBound();
+});
+$("measuredBtn").addEventListener("click",function(){
+  selected="measured";
+  $("boundReadout").innerHTML="The photonic experiment with feed-forward measured I<sub>inst</sub> = <b>2.266 ± 0.002</b> — more than 120 standard deviations above the bound. The “friend” here is a single photon’s path, and the detection loophole is open — the paper says so. A convincing test wants an observer more substantial than a path.";
+  drawBound();
+});
+$("facetsBtn").addEventListener("click",function(){
+  facetsLit=!facetsLit;
+  $("facetsBtn").classList.toggle("active",facetsLit);
+  if(facetsLit){
+    $("boundReadout").innerHTML="The polytope has <b>36 vertices and 48 facets; 8 of the facets are genuine CF</b> — not facets of the classical-causal polytope, nor of the general nonclassical one. The new inequality I<sub>inst</sub> ≤ 2 is one of them. The other 40 were already known to somebody else’s polytope.";
+  }
+  drawBound();
+});
+drawBound();
+
+/* ---------- Exhibit III: the benefit of the doubt ---------- */
+var dvCanvas=$("dissolveCanvas"), dctx=dvCanvas.getContext("2d");
+var doubt=0;
+var driveAnim=null;
+function barHeights(){
+  // Wigner's two values start apart (216, 84) and meet at 150; the Friend's definite value is 84 rising to 150.
+  // Tallest bar tops out at base-216, clear of the panel titles above.
+  var wA=216-66*doubt/100, wB=84+66*doubt/100, fB=84+66*doubt/100;
+  return {wA:wA, wB:wB, fB:fB};
+}
+function drawDissolve(){
+  var W=dvCanvas.width, H=dvCanvas.height;
+  dctx.clearRect(0,0,W,H);
+  dctx.fillStyle="#05081a"; dctx.fillRect(0,0,W,H);
+  var base=340;
+  var hs=barHeights();
+  // Wigner's panel
+  dctx.fillStyle="#e9e4d6"; dctx.font="15px sans-serif"; dctx.textAlign="center";
+  dctx.fillText("Wigner’s description", 265, 50);
+  dctx.fillStyle="#a9a49a"; dctx.font="12px sans-serif";
+  dctx.fillText("the laboratory as a coherent superposition", 265, 70);
+  // two bars: two possible outcomes, converging
+  dctx.fillStyle="rgba(139,127,240,.55)";
+  dctx.fillRect(200, base-hs.wA, 56, hs.wA);
+  dctx.fillStyle="rgba(240,168,64,.55)";
+  dctx.fillRect(274, base-hs.wB, 56, hs.wB);
+  dctx.strokeStyle="#8b7ff0"; dctx.lineWidth=1.5;
+  dctx.strokeRect(200, base-hs.wA, 56, hs.wA);
+  dctx.strokeStyle="#f0a840";
+  dctx.strokeRect(274, base-hs.wB, 56, hs.wB);
+  dctx.fillStyle="#a9a49a"; dctx.font="12px sans-serif"; dctx.textAlign="center";
+  dctx.fillText(doubt>=95?"one description":"two values at once", 265, base+22);
+  // baseline
+  dctx.strokeStyle="#8b7ff0"; dctx.lineWidth=2;
+  dctx.beginPath(); dctx.moveTo(70,base); dctx.lineTo(830,base); dctx.stroke();
+  // Friend's panel
+  dctx.fillStyle="#e9e4d6"; dctx.font="15px sans-serif";
+  dctx.fillText("the Friend’s description", 635, 50);
+  dctx.fillStyle="#a9a49a"; dctx.font="12px sans-serif";
+  dctx.fillText("one definite outcome", 635, 70);
+  dctx.fillStyle="#4fd1c5";
+  dctx.fillRect(607, base-hs.fB, 56, hs.fB);
+  dctx.strokeStyle="#4fd1c5"; dctx.lineWidth=1.5;
+  dctx.strokeRect(607, base-hs.fB, 56, hs.fB);
+  dctx.fillStyle="#a9a49a"; dctx.font="12px sans-serif";
+  dctx.fillText(doubt>=95?"agreement":"a definite outcome", 635, base+22);
+  // convergence note
+  if(doubt>=95){
+    dctx.fillStyle="#4fd1c5"; dctx.font="bold 15px sans-serif"; dctx.textAlign="center";
+    dctx.fillText("the descriptions match — no contradiction, neither classically nor quantumly", 450, 400);
+  } else if(doubt>=20){
+    dctx.fillStyle="#a9a49a"; dctx.font="13px sans-serif"; dctx.textAlign="center";
+    dctx.fillText("the descriptions are moving toward each other", 450, 400);
+  } else {
+    dctx.fillStyle="#e0658a"; dctx.font="13px sans-serif"; dctx.textAlign="center";
+    dctx.fillText("the descriptions do not agree — the paradox stands", 450, 400);
+  }
+}
+function updateDissolveReadout(){
+  var el=$("dissolveReadout");
+  if(doubt>=80){
+    el.innerHTML="Either description can be driven to match the other — <b>no contradiction, neither classically nor quantumly.</b> “An impossibility if either agent does not keep an open mind.” The paradox dissolves, not by deciding who was right, but by letting either be right.";
+  } else if(doubt>=20){
+    el.innerHTML="With some benefit of the doubt, the descriptions start to move toward each other. Compatibility is a matter of degree — and degree is a choice the agents make. Keep going: at full doubt they meet.";
+  } else {
+    el.innerHTML="Wigner describes the laboratory — Friend included — as a coherent superposition. The Friend reports a definite outcome. Two descriptions, irreconcilable: the paradox stands.";
+  }
+}
+$("doubtSlider").addEventListener("input",function(){
+  doubt=parseInt(this.value,10);
+  $("doubtOut").textContent=doubt+"%";
+  drawDissolve();
+  updateDissolveReadout();
+});
+$("driveBtn").addEventListener("click",function(){
+  if(driveAnim) return;
+  $("driveBtn").disabled=true;
+  var step=function(){
+    if(doubt>=100){
+      doubt=100;
+      driveAnim=null;
+      $("driveBtn").disabled=false;
+      $("doubtSlider").value="100";
+      $("doubtOut").textContent="100%";
+      drawDissolve();
+      updateDissolveReadout();
+      return;
+    }
+    doubt=Math.min(100, doubt+3);
+    $("doubtSlider").value=String(doubt);
+    $("doubtOut").textContent=doubt+"%";
+    drawDissolve();
+    updateDissolveReadout();
+    raf(step);
+  };
+  raf(step);
+});
+drawDissolve();
+})();
+</script>
+</body>
+</html>
