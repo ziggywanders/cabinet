@@ -104,7 +104,7 @@ footer a{color:var(--violet)}
   <span class="brand">✦ The Compass Menagerie</span>
   <a href="#field">The field</a><a href="#robin">The robin</a><a href="#pigeon">The pigeon</a>
   <a href="#turtle">The turtle</a><a href="#lobster">The lobster</a><a href="#flycatcher">The warning</a>
-  <a href="#ghost">The ghost</a><a href="#twist">The twist</a><a href="#ray">The ray</a><a href="#bacterium">The bacterium</a><a href="#readout">The readout</a><a href="#axial">The ambiguity</a><a href="#coda">Coda</a><a href="#epilogue">Epilogue</a>
+  <a href="#ghost">The ghost</a><a href="#twist">The twist</a><a href="#ray">The ray</a><a href="#bacterium">The bacterium</a><a href="#readout">The readout</a><a href="#axial">The ambiguity</a><a href="#noise">The noise</a><a href="#mole">The empty room</a><a href="#hybrid">The amplifier</a><a href="#split">The split</a><a href="#rebuttal">The rebuttal</a><a href="#memory">The memory</a><a href="#decision">The decision</a><a href="#coda">Coda</a><a href="#epilogue">Epilogue</a>
 </div></nav>
 <main>
 <header class="hero"><div class="wrap">
@@ -128,7 +128,7 @@ footer a{color:var(--violet)}
     </div>
     <div class="readout" id="fieldReadout"></div>
   </div>
-  <p>Keep those two numbers in mind. A robin flies north on something it does with light — the middle of which is still a hole, as Exhibit I will show. A turtle reads both at once and turns the pair into an address. A lobster reads them in the dark, on the seafloor, with a nervous system the size of a pea. And a pigeon, as of this year, may be reading them with its liver. And a bacterium, three microns long, reads them with a chain of rust it grew inside itself — no brain required. And the last animal in this menagerie turns the whole tour inside out: it writes a field of its own — and reads the faint fields other animals leak.</p>
+  <p>Keep those two numbers in mind. A robin flies north on something it does with light — the middle of which is still a hole, as Exhibit I will show. A turtle reads both at once and turns the pair into an address. A lobster reads them in the dark, on the seafloor, with a nervous system the size of a pea. And a pigeon, as of this year, may be reading them with its liver. And a bacterium, three microns long, reads them with a chain of rust it grew inside itself — no brain required. And a mole-rat that navigates in total darkness had its eye searched room by room — and the eye was empty.</p>
 </div></section>
 
 <section class="chapter" id="robin"><div class="wrap">
@@ -406,6 +406,322 @@ footer a{color:var(--violet)}
   <div class="sources">Sources: MAG-S2, “The shape of the quantum compass signal,” SciVora (pre-registered simulation study; confirmatory run November 7, 2026; code MIT, text CC BY 4.0), https://www.openscholarly.org/articles/mag-s2-the-shape-of-the-quantum-compass-signal-2026-1 · Sehati et al., arXiv:2510.13840v3 (P<sub>x</sub> identical at θ = 0 and θ = π). Status, stated plainly: a simulation, pre-registered — the shape is a prediction about recordings that have not yet been made.</div>
 </div></section>
 
+<section class="chapter" id="noise"><div class="wrap">
+  <div class="num">Exhibit XII</div>
+  <h2>The noise is the instrument <span class="latin">— the compass that works because of the mess</span></h2>
+  <p class="standfirst">Every exhibit so far has treated noise as the enemy — the blur to be beaten, the decoherence to be outrun. In 2026, three papers said the opposite: the compass doesn't work despite the mess. The mess is shaped into the instrument.</p>
+  <p>The story starts with a gap between two numbers from the same group. Smith and colleagues first asked how close a radical-pair compass could get to the quantum limit on the information in the spin state itself — and found the yield, the only thing the chemistry can actually report, plateauing one to two orders of magnitude short of it (Smith et al., 2024). Then they asked what interradical motion does — the jiggling between the two radicals, the dipolar and exchange couplings breathing as the molecule moves — and found structured motion driving precision to over 90% of the quantum Cramér–Rao bound, sub-degree angular precision, with the approach to optimality <i>amplified</i> under environmental noise (Smith et al., 2026). The two results are not in contradiction; they are about different quantities. The spin state holds nearly all the information; the chemical readout holds a fraction of it. The gap between them — how much of the spin-level optimality survives the recombination-yield readout — is now the interesting question.</p>
+  <p>Two more papers, both preprints, sharpened the moral from different directions. Yang and Chen (September 2026) found that transverse phase dephasing — the S&nbsp;T<sub>±</sub> channel, the kind of noise that scrambles the pair's phase sideways — acts as a “quantum lens”: it filters off-axis noise and concentrates triplet yields at the retinal center, enhancing magnetic sensitivity by 35.2%. The other dephasing pathways do the opposite: singlet–singlet relaxation and longitudinal dephasing wash the contrast out. Same word, “dephasing”; opposite effects — the instrument is in <i>which</i> noise, not how much. And Ursachi (February 2026) found the sensitivity organizing itself into discrete, robust response shelves rather than scaling smoothly: a single shelf centered at k<sub>S</sub>/k<sub>T</sub> ≈ 8–10 — the ratio of singlet to triplet recombination rates — persists across four decades of parameter variation, all response curves collapsing onto one common form (pairwise correlations ≥ 0.99), and hyperfine ablation confirming the shelf is proton-driven. A shelf is not a peak to be tuned; it is a plateau to stand on. The compass, in this telling, is less a needle than a landscape with flat places in it — and the flat places are where the noise stops mattering.</p>
+  <div class="exhibit">
+    <h3>Turn the noise up</h3>
+    <p class="hint">Left: pick a dephasing pathway, then drag the noise. Only the transverse channel sharpens anything — the others wash the contrast out. Right: drag the recombination ratio k<sub>S</sub>/k<sub>T</sub> across four decades and find the shelf. Both curves are illustrative models; the numbers in the readout are the papers'.</p>
+    <canvas class="stage" id="noiseCanvas" width="960" height="460"></canvas>
+    <div class="btnrow" id="noisePath">
+      <span class="kicker-small" style="align-self:center">Dephasing pathway&nbsp;→</span>
+      <button data-path="stpm" class="active">transverse S&nbsp;T<sub>±</sub> — the lens</button>
+      <button data-path="st0">longitudinal S&nbsp;T<sub>0</sub></button>
+      <button data-path="ss">singlet–singlet</button>
+    </div>
+    <div class="controls">
+      <label>Dephasing rate <input type="range" id="noiseSlider" min="0" max="100" value="35" step="1"><output id="noiseOut">35</output></label>
+      <label>k<sub>S</sub>/k<sub>T</sub> <input type="range" id="shelfSlider" min="-2" max="3" value="0.95" step="0.05"><output id="shelfOut">8.9</output></label>
+    </div>
+    <div class="readout" id="noiseReadout"></div>
+  </div>
+  <p>The kill conditions come in a triplet, one per witness. For the lens: it is a preprint, not yet peer-reviewed — and the effect is pathway-specific, so if transverse dephasing in a real cryptochrome does not concentrate the triplet yield at the retinal center, the lens is a simulation artifact. For the shelves: the model is a minimal single-nucleus radical pair, and its own abstract says generalization to multi-nuclear cryptochrome geometries remains to be established — if the shelf does not survive a real protein's nuclei, it is a property of the model, not of the bird. For the motion: measure the yield-based precision in a living retina at geomagnetic strength and find it stuck one to two orders below the quantum bound, and the spin-level optimality stays a property of the state, not of the animal. Until one of the three is killed or kept, the noise is the menagerie's newest actor: the background, promoted — again — to the instrument.</p>
+  <div class="sources">Sources: Smith, Chowdhury, Glatthard &amp; Kattnig, “Interradical motion can push magnetosensing precision towards quantum limits,” arXiv:2506.21389v2 (2025) · Smith, Glatthard, Chowdhury &amp; Kattnig, “On the optimality of the radical-pair quantum compass,” arXiv:2401.02923 (2024) · Yang &amp; Chen, “The Quantum Lens: Noise-Assisted Sensitivity in Avian Magnetoreception,” Research Square, DOI 10.21203/rs.3.rs-10851803/v1 (posted September 9, 2026; preprint, not peer-reviewed) · Ursachi, “Noise-Assisted Response Shelves and Angular Drift in Radical Pair Magnetoreception,” Research Square, DOI 10.21203/rs.3.rs-8798749/v1 (posted February 17, 2026; preprint, not peer-reviewed). Status, stated plainly: Smith's two are theory and simulation on the FAD•−/W•+ pair; the lens and the shelves are preprints on model systems — none of the three is a measurement in a living bird.</div>
+</div></section>
+
+<section class="chapter" id="mole"><div class="wrap">
+  <div class="num">Exhibit XIII</div>
+  <h2>The empty room <span class="latin">— Fukomys anselli</span></h2>
+  <p class="standfirst">A mole-rat navigates in total darkness by a polarity compass — and every clue pointed at the eye. In 2026, a team at the Max Planck Institute took the eye apart, room by room, with five instruments. The eye was empty.</p>
+  <p><b>The behavior that stands.</b> Ansell's mole-rat is a subterranean rodent from Zambia, up to 13.5 cm long, that never sees the sky — and navigates by the field anyway. In the nest-building assay, the animals choose to nest in the magnetic southeast of a circular arena. The preference works in <b>total darkness</b>; it is sensitive to the field's <b>polarity</b>, not only its dip — the opposite of the robin's inclination compass; a short magnetic pulse scrambles it, and weak oscillating radio fields do not. Polarity plus pulse-sensitivity plus radio-insensitivity is the <b>magnetite signature</b>: a compass built from a crystal, not from light.</p>
+  <p><b>Why the eye was the suspect.</b> Remove the eyes, and the preference dies. Numb the cornea with lidocaine — light detection untouched — and the preference dies. One cornea, stained for iron, showed ferric specks in its epithelium. The retina, under the electron microscope, showed crystalloid bodies resembling the magnetosomes of magnetotactic bacteria. And magnetic stimuli lit up neurons in the superior colliculus, which takes input from the cornea and the retina. Every clue pointed at the eye — the way, thirty years ago, every clue pointed at the beak. Exhibit VI keeps the beak's retirement; this exhibit watches a retirement happen.</p>
+  <p><b>The screen.</b> Moritz and colleagues, in Pascal Malkemper's group at the Max Planck Institute for Neurobiology of Behavior (Bonn), took the eye apart with a five-method pipeline — enhanced Prussian blue staining, synchrotron X-ray fluorescence, MRI quantitative susceptibility mapping, quantum-diamond microscopy, and electron microscopy. Each method was first proven on magnetotactic bacteria, the positive control: every one of the five can see single-domain magnetite, ~50–60 nm crystals, when it is there. Then the same five were turned on the mole-rat eye. Search it yourself below — and run the control, to see what a real positive looks like.</p>
+  <div class="exhibit">
+    <h3>Search the eye</h3>
+    <p class="hint">Pick a room of the eye, pick an instrument. The readout gives the paper's numbers. The control button runs the same instruments on magnetotactic bacteria — the animals that carry the compass the mole-rat was accused of carrying.</p>
+    <canvas class="stage" id="moleCanvas" width="960" height="460"></canvas>
+    <div class="btnrow" id="moleRegion">
+      <span class="kicker-small" style="align-self:center">Room&nbsp;→</span>
+      <button data-region="cornea" class="active">cornea</button>
+      <button data-region="retina">retina</button>
+      <button data-region="ciliary">ciliary body</button>
+      <button data-region="lens">lens &amp; sclera</button>
+    </div>
+    <div class="btnrow" id="moleMethod">
+      <span class="kicker-small" style="align-self:center">Instrument&nbsp;→</span>
+      <button data-method="pb" class="active">Prussian blue</button>
+      <button data-method="xfm">synchrotron XFM</button>
+      <button data-method="qsm">MRI-QSM</button>
+      <button data-method="qdm">quantum diamond</button>
+      <button data-method="tem">electron microscopy</button>
+    </div>
+    <div class="btnrow">
+      <button id="moleControl">🦠 positive control: magnetotactic bacteria</button>
+    </div>
+    <div class="readout" id="moleReadout"></div>
+  </div>
+  <p><b>The verdict.</b> No evidence of magnetite-based magnetoreceptors in the cornea or retina — the paper's own sentence. The ciliary body, the brightest room in the eye, holds iron-rich melanosomes: pigment, not compasses. The receptor is elsewhere, or the mechanism is not magnetite at all. And the behavior stands: the mole-rat still nests southeast in the dark, by a polarity compass no one has found the seat of. The ghost exhibit honors a hypothesis retired long ago. This one retires a hypothesis in the present tense — and leaves the animal's compass exactly where it was: working, and unexplained.</p>
+  <p><b>The caveats, kept attached.</b> The authors state them: a QSM voxel sums 8,000 µm³, so a few crystals could hide inside diamagnetic tissue; the electron-microscope screen covered a small, targeted area; the ciliary iron could even be a magnetite precursor. And the screen was built for magnetite — though by the authors' own accounting it would also have caught greigite, the iron-sulfide cousin some bacteria use instead. “No evidence” is not “evidence of absence” — but the eye, as the seat, is out. The kill condition was the prediction itself: single-domain magnetite, 50–60 nm, in the cornea or retina, where the behavior pointed. Four independent methods, each proven on bacteria that carry exactly that, found none.</p>
+  <div class="sources">Sources: Moritz et al., “Multimodal imaging reveals no evidence for magnetite-based magnetoreceptors in the mole-rat eye,” <i>iScience</i> 29(10):117548 (2026), DOI 10.1016/j.isci.2026.117548, PMID 42827897, PMCID PMC13632215 (open access) · behavioral work as cited therein: nest-building assays, eye-removal and corneal-lidocaine experiments, Wegner et al. corneal iron, retinal crystalloid bodies.</div>
+</div></section>
+
+<section class="chapter" id="hybrid"><div class="wrap">
+  <div class="num">Exhibit XIV</div>
+  <h2>The amplifier <span class="latin">— Erithacus rubecula, again</span></h2>
+  <p class="standfirst">The two rival hypotheses for the robin's compass — radical pairs and magnetite — have spent sixty years as alternatives. In 2026, Peter Hore proposed they might both be true, one as the other's amplifier: a crystal that turns the Earth's whisper into a shout the chemistry can hear.</p>
+  <p><b>The problem that stands.</b> The standard radical-pair model is too quiet. Put all fourteen nuclear spins into the simulation and the directional signal at Earth's field is 8.5×10⁻⁵ — a difference of less than one part in ten thousand in the triplet yield. And the light is starlight: about 3 photons per second per square micron on a moonless night, roughly 2×10⁸ photons a minute into the double cones. Hore's arithmetic is blunt: a standard-model compass would have about a hundred times <i>too few</i> photons for a 5° bearing, while the hybrid would have about a thousand times <i>more</i> than it needs. The sensor may be real and the signal simply too small to use.</p>
+  <p><b>The machine.</b> A single-domain magnetite crystal, 20–40 nm across, floating free — tethered to nothing, part of no chain. Its magnetic moment is large enough that μB beats thermal energy at Earth's field (a 35 nm crystal is the threshold, at 40 °C), so it rotates into alignment in about 200 microseconds. It sits roughly four radii from a pool of cryptochromes, and its fringing field where the proteins sit is about 5 millitesla — a hundred times Earth's field. When Earth's field points along the crystal-to-protein axis, the fringing field adds; when it points across, the fringing field subtracts half. The radical pairs never see Earth's field at all. They see a strong field whose <i>strength</i> depends on Earth's <i>direction</i> — and the triplet yield, a Lorentzian of half-width 4 mT falling from 0.73 to 0.48, reads that strength. Direction becomes intensity. The signal is largest when the proteins sit about four crystal radii away.</p>
+  <p><b>Louder, not less ambiguous.</b> The amplifier does not resolve Exhibit XI's ambiguity. Invert Earth's field and the total field at the proteins flips direction — but its magnitude, and the yield that reads it, does not change. The hybrid is still an inclination compass, still blind to polarity, still living on RP². It is louder, not less ambiguous. What it buys is audibility: a 50 nm crystal gives a 350-fold gain by simulation, about 80-fold from the measured 8% field effect in robin CRY4a — ten- to a hundred-fold across the plausible 20–40 nm range, plateauing just past a thousand for crystals bigger than biology usually makes.</p>
+  <p><b>The three doors.</b> The paper leaves three places where it can still say no. <b>The pocket:</b> where does a 20–40 nm crystal sit, and rotate freely, inside a double cone's stack of membranes? The model needs the crystal untethered — tether it and the mechanism dies; an earlier hybrid proposal died exactly there. No magnetite crystal has been confirmed in any avian retina; the one assay that looked, spinning pigeon cells in a rotating field (Eder et al., 2012), could not have seen moments below 1 fA·m², and loosely anchored crystals would not have spun at all. The pocket is a prediction, not a finding. <b>The scaffold:</b> the individual cryptochromes can be randomly oriented — the ensemble average washes their anisotropy out, which is the point, since the signal is in the field's strength, not its direction. But the <i>complexes</i>, crystal plus protein pool, must be aligned the same way in every cell, or cells at different places on the retina would report different bearings. The tolerance is forgiving (a 50 nm pool 210 nm from a 50 nm crystal keeps 89% of the signal), but something has to hold the vector, and nothing is named. <b>The radio threshold:</b> blackcaps lose their compass under ~1 pT/√Hz broadband noise at 1–10 MHz and 80±5 MHz, but not at 140±5 or 240±5 MHz — consistent with a standard-model threshold of 116 MHz, the fastest singlet–triplet interconversion rate. A hybrid's radicals sit in a ~100× stronger field, so their dynamics run faster and the threshold should be higher — by how much is a number the paper owes. But the standard model has its own wound here: the disorienting fields are predicted to be at least a thousand times too weak to change any cryptochrome yield. The radio evidence cuts both ways, and neither model bleeds cleanly.</p>
+  <div class="exhibit">
+    <h3>Turn the amplifier</h3>
+    <p class="hint">Drag the two sliders. θ is the angle between Earth's field and the crystal-to-protein axis; R is the crystal's radius. The readout gives the paper's numbers: the field at the protein pool, the triplet yield at each geometry, the gain over the standard model — and whether the crystal is big enough to hold its alignment against thermal motion at all.</p>
+    <canvas class="stage" id="hybridCanvas" width="960" height="460"></canvas>
+    <div class="btnrow">
+      <span class="kicker-small" style="align-self:center">θ&nbsp;(field angle)&nbsp;</span>
+      <input type="range" id="hybridTheta" min="0" max="90" step="1" value="0" style="flex:1;min-width:180px">
+      <span id="hybridThetaVal" style="align-self:center;min-width:42px">0°</span>
+    </div>
+    <div class="btnrow">
+      <span class="kicker-small" style="align-self:center">R&nbsp;(crystal radius)&nbsp;</span>
+      <input type="range" id="hybridR" min="20" max="70" step="1" value="50" style="flex:1;min-width:180px">
+      <span id="hybridRVal" style="align-self:center;min-width:52px">50 nm</span>
+    </div>
+    <div class="readout" id="hybridReadout"></div>
+  </div>
+  <div class="exhibit">
+    <h3>The peak vs the plateau</h3>
+    <p class="hint">The decisive hinge, from the paper's Figure 4: sweep the external field from Earth's 50 µT up to 10 mT and watch the two models' directional signals. The standard model rises and saturates. The hybrid peaks at 3–4 mT and falls. One shape can be told from the other — by two-photon calcium imaging, or by fluorescence on the photoreceptor cells themselves. Not by behavior, and not by a pulse.</p>
+    <canvas class="stage" id="hybridCurve" width="960" height="360"></canvas>
+    <div class="btnrow">
+      <span class="kicker-small" style="align-self:center">External field B₀&nbsp;</span>
+      <input type="range" id="hybridB0" min="0" max="100" step="1" value="0" style="flex:1;min-width:180px">
+      <span id="hybridB0Val" style="align-self:center;min-width:64px">50 µT</span>
+    </div>
+    <div class="btnrow">
+      <button id="hybridMagnify">×35 — magnify the standard model</button>
+    </div>
+    <div class="readout" id="hybridCurveReadout"></div>
+  </div>
+  <div class="exhibit">
+    <h3>The test that can't see it</h3>
+    <p class="hint">The classic magnetite diagnostic is a short, intense magnetic pulse. Fire it at each sensor and see what happens.</p>
+    <div class="btnrow" id="hybridPulse">
+      <button data-pulse="standard">standard radical-pair sensor</button>
+      <button data-pulse="chain">chain magnetite sensor</button>
+      <button data-pulse="hybrid">hybrid sensor</button>
+    </div>
+    <div class="readout" id="hybridPulseReadout">Pick a sensor, then fire the pulse — the verdict is the paper's own.</div>
+  </div>
+  <p><b>The verdict, so far.</b> The hybrid answers the sensitivity objection — the one that has haunted the radical-pair model since the simulations got realistic — and leaves everything else standing: still an inclination compass, still no crystal seen in a retina, still no radio number. That is what a good reconciliation looks like: it does not settle the argument, it moves it. The compass is not one mechanism but a stack — radical pair, magnetite amplifier, chiral twist — each barely enough alone. Exhibit X asked what the bird reads; Exhibit XI asked whether it can tell north from south; Exhibit XII asked whether the noise is the instrument. This one asks whether the instrument has a second half nobody has found yet.</p>
+  <p><b>The caveats, kept attached.</b> The gain numbers are model estimates, and the two ways of anchoring them disagree by a factor of four: 350-fold from the spin-dynamics simulation, ~80-fold from the measured 8% isotropic effect in purified robin CRY4a. The standard-model curve in the second interactive is schematic — its shape after Figure 4A, anchored at the one number the paper states for it (8.5×10⁻⁵ at Earth's field); the hybrid curve is computed from the paper's Lorentzian (Eq. 2, B½ = 4 mT) and dipole geometry, scaled so its value at Earth's field is the paper's 0.030. The behavior that would test the peak directly has not been done, and the paper says so: distinguishing the models needs imaging, not an Emlen funnel.</p>
+  <div class="sources">Sources: Hore, “A hybrid compass mechanism combining radical pairs and magnetite crystals,” <i>PNAS</i> 123(8):e2524093123 (2026), DOI 10.1073/pnas.2524093123 · Xu et al., <i>Nature</i> 594:535–540 (2021) (8% isotropic effect, robin CRY4a) · Leberecht et al., <i>J. Comp. Physiol. A</i> 208:97–106 (2022) and <i>PNAS</i> 120:e2301153120 (2023) (RF bands; 116 MHz threshold) · Eder et al., <i>PNAS</i> 109:12022–12027 (2012) (rotating-field assay) · Hiscock, Mouritsen, Manolopoulos &amp; Hore, <i>Biophys. J.</i> 113:1475–1484 (2017) (RF fields ≥1,000× too weak) · Wiltschko et al., <i>Experientia</i> 50:697–700 (1994) (magnetic pulse). Cross-references: Exhibits I (the robin's eye), X (the readout), XI (the axial ambiguity), XII (the noise), VI (the ghost).</div>
+</div></section>
+
+<section class="chapter" id="split"><div class="wrap">
+  <div class="num">Exhibit XV</div>
+  <h2>The split <span class="latin">— Erithacus rubecula, again</span></h2>
+  <p class="standfirst">Exhibit VII said chirality sharpens the compass. In 2025, Smith, Tallapudi, Denton and Kattnig asked <i>which</i> chirality — because CISS comes in two kinds, and only one of them helps. The chiral twist splits in two, and the compass can tell them apart.</p>
+  <p><b>Two CISSes.</b> The chirality-induced spin selectivity effect can do two different things to a radical pair, and the literature has been using one name for both. <b>CISP</b> — spin <i>polarization</i> (the Luo &amp; Hore model): the chiral electron transfer polarizes the spins, so the pair is born with triplet character already in it. <b>CISC</b> — spin <i>coherence</i> only (Fay's model, microscopically derived): chirality plus spin–orbit coupling make a coherent superposition, but no net polarization — chirality and spin–orbit coupling alone, the paper notes, induce coherence but not polarization; polarization also needs electron hopping and exchange. The two models share a name and a handedness. They do not share a compass.</p>
+  <p><b>The mechanism underneath both.</b> The enhancement, wherever it appears, is the quantum Zeno effect. When the singlet recombination rate k<sub>b</sub> is far faster than the signaling rate k<sub>f</sub> — strongly asymmetric kinetics, k<sub>b</sub> ≈ 10³ µs⁻¹ against k<sub>f</sub> = 1 µs⁻¹ — the fast recombination acts like a repeated measurement, holding the pair near the state it was born in and letting the field direction show up in the yield. The signature is the inverted-V profile of the directional signal ΔΦ<sub>b</sub> against k<sub>b</sub>, and, in the paper's toy model (a single hyperfine coupling, A<sub>zz</sub> far larger than the Larmor frequency), the eigenstate couplings whose imaginary parts scale as 1/k<sub>b</sub>. The Zeno band is where the compass lives — roughly 10² to 10⁶ µs⁻¹ for the triplet-born pair.</p>
+  <p><b>The split, by pair.</b> For the triplet-born pair FADH•/O<sub>2</sub>•⁻, the Zeno enhancement is already there with no CISS at all (χ = 0): the pair is born triplet, the asymmetry does the rest. Polarization lifts the band further; coherence drags it down as χ grows. For the singlet-born pair FAD•⁻/W<sub>C</sub>•⁺, χ = 0 gives nothing appreciable — the model favors symmetric rates, and the signal stays small. Polarization <i>switches the Zeno effect on</i>: as χ approaches π/2, the inverted V appears at asymmetric rates and the sensitivity grows until it is comparable to the triplet-born pair's. Coherence alone gives gains an order of magnitude smaller. The paper's verdict is blunt: CISS is not a universal enhancer, and its influence must be evaluated case by case, particularly in relation to the Zeno effect.</p>
+  <p><b>The warm test, sharpened.</b> This is the hinge of the test the table has been circling: a chiral membrane that only generates coherence fails it. Muse's membrane idea has to produce <i>polarization</i> — net spin alignment in the initial state — and that polarization has to survive 50 µT at 37 °C. Coherence is the easier thing for chirality to make and the useless thing for the compass. The split turns a vague hope ("chirality helps") into a measurable demand: show me the triplet character.</p>
+  <div class="exhibit">
+    <h3>Two CISSes, one Zeno band</h3>
+    <p class="hint">Pick a radical pair, drag χ (the CISS degree, 0 to π/2) and k<sub>b</sub> (the recombination rate, log scale — k<sub>f</sub> is fixed at 1 µs⁻¹, the in-vitro lifetime). The grey curve is no CISS at all. Gold is polarization (CISP); red is coherence only (CISC). The shaded band is where the Zeno effect lives. The curves are schematic — their shapes after the paper's Figures 2–4, in normalized units, not the paper's numbers.</p>
+    <canvas class="stage" id="splitCanvas" width="960" height="400"></canvas>
+    <div class="btnrow" id="splitPair">
+      <button data-pair="singlet" class="active">singlet-born · FAD•⁻/W<sub>C</sub>•⁺</button>
+      <button data-pair="triplet">triplet-born · FADH•/O<sub>2</sub>•⁻</button>
+    </div>
+    <div class="btnrow">
+      <span class="kicker-small" style="align-self:center">χ&nbsp;(CISS degree)&nbsp;</span>
+      <input type="range" id="splitChi" min="0" max="90" step="1" value="45" style="flex:1;min-width:180px">
+      <span id="splitChiVal" style="align-self:center;min-width:52px">45°</span>
+    </div>
+    <div class="btnrow">
+      <span class="kicker-small" style="align-self:center">k<sub>b</sub>&nbsp;(recombination)&nbsp;</span>
+      <input type="range" id="splitKb" min="-30" max="60" step="1" value="30" style="flex:1;min-width:180px">
+      <span id="splitKbVal" style="align-self:center;min-width:78px">1.0×10³ µs⁻¹</span>
+    </div>
+    <div class="btnrow">
+      <button id="splitRelax">relaxation off (γ = 0)</button>
+    </div>
+    <div class="readout" id="splitReadout"></div>
+  </div>
+  <div class="exhibit">
+    <h3>What the pair is born as</h3>
+    <p class="hint">The same χ slider, drawn as initial states. Left: polarization — some pairs are born with their spins aligned, triplet character already present. Right: coherence only — every pair is born in a superposition, sloshing between singlet and triplet, with zero net polarization at any χ. The compass can use the left. It cannot use the right.</p>
+    <canvas class="stage" id="splitBorn" width="960" height="300"></canvas>
+    <div class="readout" id="splitBornReadout"></div>
+  </div>
+  <p><b>The verdict, so far.</b> The twist of Exhibit VII survives, but narrowed: chirality helps only through polarization, and only by borrowing the Zeno effect's machinery. The enhancement is not a property of CISS; it is a property of a polarized initial state meeting asymmetric kinetics. That is why the same χ that doubles the singlet-born pair's signal can shrink the triplet-born pair's — the starting state decides what the chirality is <i>for</i>. And the sensitivity ends up comparable in both pairs, by different routes: CISS-reinforced Zeno in the triplet-born pair, CISS-activated Zeno in the singlet-born one. Two doors into the same room.</p>
+  <p><b>The caveats, kept attached.</b> CISS in cryptochrome has not been confirmed experimentally, and the polarization model (CISP) is phenomenological — not microscopically derived, with no supporting experiment yet. The coherence model (CISC) is the microscopically derived one, and it is the one that fails. Random-field relaxation at γ = 1 µs⁻¹ halves the signal in the model (the enhancements persist, at similar k<sub>b</sub> and χ); faster relaxation in a warm retina would shrink it further. The curves above are schematic: the paper reports its results as heatmaps over 200×200 grids of rates and χ, sampled over 300 field orientations, and no single ΔΦ<sub>b</sub> number is quoted to anchor a curve to — so the shapes are the paper's, the heights are normalized. The one number the exhibit leans on is the paper's own: an order of magnitude separates the two models' gains.</p>
+  <div class="sources">Sources: Smith, Tallapudi, Denton &amp; Kattnig, “Chirality-bolstered quantum Zeno effect enhances radical pair-based magnetoreception,” arXiv:2505.01519 (May 2025) · Denton et al., <i>Nat. Commun.</i> 15:10823 (2024) (the quantum Zeno effect in tightly bound radical pairs) · Luo &amp; Hore, <i>New J. Phys.</i> 23:043032 (2021) (CISP model) · Fay, <i>J. Phys. Chem. Lett.</i> 12:7212 (2021) and Fay &amp; Limmer, <i>Nano Lett.</i> 21:6696 (2021) (CISC model). Cross-references: Exhibit VII (the twist), Exhibit XII (the noise is the instrument), Exhibit XIV (the amplifier).</div>
+</div></section>
+
+<section class="chapter" id="rebuttal"><div class="wrap">
+  <div class="num">Exhibit XVI</div>
+  <h2>The rebuttal, in numbers <span class="latin">— Columba livia, revisited</span></h2>
+  <p class="standfirst">Exhibit II said the compass lives in the liver. In May 2026 <i>Science</i> published the claim; by September the original of the field had re-run his own 1974 experiment on paper — and the liver failed three quantitative tests. The behavioral data stands. The mechanism doesn't.</p>
+  <p><b>The claim, kept honest.</b> Lisowski and colleagues (<i>Science</i> 392:985–991, May 28, 2026) screened pigeon organs for magnetism and found the liver richest in iron-loaded macrophages — immune cells that store ferritin, up to 4,500 iron atoms per cage, until the tissue answers a magnetometer. The tissue's magnetic blocking sits at 12 K. Deplete the macrophages with clodronate liposomes and the birds lose their way under overcast skies, while on sunny days they fly straight home. The iron-loaded cells sit within ~2 μm of unmyelinated autonomic nerve fibers — a plausible wire to the brain. What the paper did not show is how a macrophage would read a direction, or how that reading would reach a neuron: "right now it would just be speculation," the first author said. A fourth address for the compass — eye, beak, ear, and now liver — with the mechanism left open.</p>
+  <p><b>The first way it fails: the fringe field.</b> The liver hypothesis has to survive the experiment that founded the field. In 1974 Walcott and Green fitted pigeons with head-mounted Helmholtz coils and watched their orientation change with the field — the result that made magnetoreception a fact. Walcott himself, with Kirschvink, re-ran the geometry half a century later: the head coils would have shifted the field at the liver by at most about 1.4% of the ambient geomagnetic field, "far too small to account for the observed orientation effects." The classic result localizes the sensor to the head and excludes the liver. The 1974 experiment already said where the compass lives; the reanalysis just did the arithmetic.</p>
+  <p><b>The second way it fails: the physics.</b> Ferrihydrite — the iron mineral inside ferritin — is antiferromagnetic, its moment almost cancelling itself out. Quantified against Earth's ~50 μT field, the numbers are: the particles are "approximately five orders of magnitude too weak to resist thermal noise," and their moments "fluctuate on timescales roughly eleven orders of magnitude faster than those relevant to navigation." The blocking temperature is the paper's own number, 12 K; the bird runs at ~300 K. Below 12 K the moment holds its alignment; at body temperature it forgets north in nanoseconds — twenty-five times too warm to hold, a hundred billion times too fast to use.</p>
+  <p><b>The third way it fails: the frame.</b> A compass is not a measurement; it is a measurement <i>held still</i> against the body's other senses. Walcott and Kirschvink's third analysis is neurobiological: mobile macrophages are unlikely to provide stable directional information, because a compass signal must be continuously cross-calibrated against vestibular and visual inputs within a body-centered reference frame — and a wandering immune cell cannot be a fixed reference. The comparative evidence points the other way: in fish, birds and turtles, magnetically responsive structures associate with craniofacial tissues and the trigeminal pathways. The compass needs an address that stays put. The liver is the wrong kind of place.</p>
+  <p><b>The alternative, offered not proven.</b> The reanalysis suggests the behavioral result has a different cause: clodronate kills iron-recycling macrophages, the birds become anemic, and anemia triggers the dissolution and absorption of iron in the magnetite-containing cells that actually do the sensing — elsewhere in the body. The lost-under-cloud pigeons are explained without any liver compass at all. It is a suggestion, not a demonstration — but it is the kind of suggestion that turns a kill condition into a test: restore the iron, or deplete the macrophages without the anemia, and watch the compass.</p>
+  <p><b>The second rebuttal.</b> Weeks before the reanalysis, five of the field's senior figures — Winklhofer, Hore, Solov'yov, Mouritsen and Keays — published an eLetter in <i>Science</i> (August 11, 2026): "A macrophage-based magnetoreceptor is not tenable." Its abstract, in full, is one sentence: the proposition "is not supported by the data and is incompatible with established physical and biological constraints." Two rebuttals, weeks apart, from different angles — one a coalition's verdict, one a re-running of the founding experiment — and they agree: the data stands, the mechanism falls.</p>
+  <p><b>The pattern.</b> This is the same shape as the ear in Exhibit II: Nordmann's vestibular activation is real data, and Kattnig's numbers say the mechanism cannot be induction in the canals. The data stands; the mechanism collapses; the bird keeps flying. That is the shape of 2026 in this field: every new address for the compass arrives with a measurement and leaves with a rebuttal that is quantitative, not dismissive — 1.4%, five orders, eleven orders, too little information. The rebuttals don't say the birds can't navigate. They say the proposed machinery can't carry the signal, and they say it in numbers. And the theory side changed sides in the same year: the environment went from the thing that destroys the compass to the thing that might make it work (Exhibit XII). The field's center of gravity is moving from "protect the quantum from the warm wet world" to "the warm wet world is part of the instrument" — and the rebuttals are the instrument that moves it.</p>
+  <div class="exhibit">
+    <h3>Three ways it fails</h3>
+    <p class="hint">One rebuttal, three numbers. Pick a failure and see it on a log scale — the gaps are the paper's own (1.4%, five orders, eleven orders); the drawings are schematic, in normalized units.</p>
+    <canvas class="stage" id="rebuttalCanvas" width="960" height="400"></canvas>
+    <div class="btnrow" id="rebuttalMode">
+      <button data-mode="fringe" class="active">the fringe field · 1.4%</button>
+      <button data-mode="thermal">thermal noise · 10⁵</button>
+      <button data-mode="time">the timescale · 10¹¹</button>
+    </div>
+    <div class="readout" id="rebuttalReadout"></div>
+  </div>
+  <div class="exhibit">
+    <h3>The compass that forgets</h3>
+    <p class="hint">Drag the temperature from the blocking point to body temperature. The arrows are ferrihydrite moments in Earth's field: below 12 K they hold north; at 300 K thermal jiggling flips them in nanoseconds. The flip-time curve is schematic — a Néel curve anchored at the paper's two ends (blocked at 12 K, nanoseconds at 300 K).</p>
+    <canvas class="stage" id="forgetCanvas" width="960" height="300"></canvas>
+    <div class="btnrow">
+      <span class="kicker-small" style="align-self:center">temperature&nbsp;</span>
+      <input type="range" id="forgetTemp" min="4" max="300" step="1" value="300" style="flex:1;min-width:180px">
+      <span id="forgetTempVal" style="align-self:center;min-width:64px">300 K</span>
+    </div>
+    <div class="readout" id="forgetReadout"></div>
+  </div>
+  <p><b>The verdict, so far.</b> The liver is out — not because the experiment was wrong, but because the numbers will not carry it. The birds still get lost under cloud when the macrophages are gone, and that fact is untouched; what the rebuttals take is the machinery. A liver that feels 1.4% of a field change, iron that cannot hold a direction at body temperature, cells that cannot stay put long enough to be calibrated — three failures, each quantitative, each from a different kind of evidence. The compass keeps its mystery, and the numbers keep score.</p>
+  <p><b>The caveats, kept attached.</b> Both rebuttals are preprints and eLetters, not peer-reviewed papers; the reanalysis lives on ResearchGate, the eLetter on Zenodo. Whether the liver paper's authors answer is the open question the field is waiting on. The behavioral data — depleted birds lost under cloud, fine under sun — stands undisputed, and neither rebuttal disputes it. The temperature curve above is schematic between its two anchored ends; the paper's numbers are the gap, and the exhibit's split of that gap (nanoseconds against ~100 seconds) is illustrative.</p>
+  <div class="sources">Sources: Lisowski et al., "Homing pigeon navigation relies on superparamagnetic macrophages under overcast conditions," <i>Science</i> 392:985–991 (2026), DOI 10.1126/science.ady2486 · Walcott &amp; Kirschvink, reanalysis preprint, September 2026 (ResearchGate) — the 1.4% fringe-field calculation, the five-orders thermal-noise quantification, the eleven-orders fluctuation timescale, the body-centered-frame argument, and the clodronate-anemia alternative · Winklhofer, Hore, Solov'yov, Mouritsen &amp; Keays, "A macrophage-based magnetoreceptor is not tenable," <i>Science</i> eLetter, August 11, 2026, DOI 10.5281/zenodo.21893910 · Walcott &amp; Green, <i>Science</i> (1974) (the head-coil experiments) · Trends in Immunology, "A macrophage compass for pigeons" (Cell, 2026). Cross-references: Exhibit II (the pigeon's liver), Exhibit X (the readout), Exhibit XII (the noise is the instrument).</div>
+</div></section>
+
+<section class="chapter" id="memory"><div class="wrap">
+  <div class="num">Exhibit XVII</div>
+  <h2>The memory in the nuclei <span class="latin">— the bath keeps the score</span></h2>
+  <p class="standfirst">Every exhibit so far has treated the nuclei as the background — the spin environment the electron pair decoheres against, or at best a source of hyperfine fields. In November 2026 a Calgary group asked what the nuclei do to <i>each other</i>: run the radical-pair cycle again and again, and the nuclei themselves become entangled — starting from nothing, from states so mixed they hold no information at all.</p>
+  <p><b>The setup.</b> Rishabh, Zadeh-Haghighi and Simon (<i>arXiv:2611.17497</i>, submitted November 12, 2026) start where the compass actually starts: at room temperature the thermal energy dwarfs the nuclear Zeeman splitting, so the nuclear spins begin in a completely mixed state — maximally mixed, zero entanglement, zero polarization, nothing to build on. A singlet-born radical pair forms, one spin-½ nucleus on each radical. The hyperfine interaction couples the electrons to the nuclei while the pair interconverts between singlet and triplet; recombination is spin-selective, through both the singlet and the triplet channels. Then the electrons are reset — recombined and relaxed back to the singlet ground state — and the pair forms again. The trick is the timescale: radical-pair dynamics run on nanoseconds to microseconds, while nuclear spin relaxation can take seconds. The electrons forget between cycles. The nuclei don't. The model keeps the nuclear state — coherences included — from one cycle into the next, and watches what accumulates.</p>
+  <p><b>The surprise: neither sufficient nor necessary.</b> The obvious guess is that the entanglement must come from the electrons — the pair is born in an entangled singlet, so the nuclei inherit it. The paper's survey says no, twice over. A singlet-born pair with singlet-only recombination produces <i>no</i> nuclear entanglement at all — initial electronic entanglement is not sufficient. And a pair born in the separable state |T<sub>+</sub>⟩, recombining through the same singlet-only channel, <i>does</i> produce it — initial electronic entanglement is not necessary. The entanglement is generated, not inherited. The mechanism is visible in a toy case: start the electrons in the separable state |01⟩ = (|S⟩ + |T<sub>0</sub>⟩)/√2 with only triplet recombination running, and the triplet component decays away, leaving the surviving state approaching the singlet — recombination itself manufactures electronic entanglement out of a separable start, and the hyperfine interaction carries it across to the nuclei. The sorting is the source.</p>
+  <p><b>The map.</b> With both channels open and a singlet-born pair, nuclear-spin entanglement — measured as the logarithmic negativity E<sub>N</sub> of the nuclear state after each cycle — appears predominantly where triplet recombination is faster than singlet recombination, k<sub>T</sub> ≳ k<sub>S</sub>. The behavior over ten cycles falls into classes. Where k<sub>T</sub> ≫ k<sub>S</sub>, the entanglement oscillates — zero, nonzero, zero, nonzero — and this is where the largest first-cycle values sit. Where the rates are comparable, the entanglement grows and does not come back down, a region that extends past k<sub>S</sub> &gt; k<sub>T</sub>. Between them sits nonmonotonic behavior that fits neither class, and along the boundary with the no-entanglement region, entanglement that appears once and is gone. As the cycles progress, the region where entanglement survives from one cycle to the next gets broader — the memory deepens. The field matters too: the largest entanglement sits at zero field, and raising the field damps the oscillations, because a small Zeeman interaction lets the hyperfine dynamics dominate. And the two nuclei have to match: hyperfine couplings close to each other (a<sub>B</sub> ≈ a<sub>A</sub>) entangle best, because comparable hyperfine frequencies transfer entanglement between the electronic and nuclear degrees of freedom most efficiently.</p>
+  <p><b>The realistic case.</b> A two-nucleus toy could be an artifact of its own simplicity, so the authors rebuilt it with experimentally reported couplings from a real biochemical radical pair — the photosystem I pair P700<sup>•+</sup>–A<sub>1</sub><sup>•−</sup>, two protons on P700 (+0.27 and +0.22 mT) and three equivalent methyl protons on A<sub>1</sub> (each +0.35 mT), a 4 × 8 bipartition. It entangles. The maximum logarithmic negativity is ≈ 0.13 in the first cycle (at k<sub>S</sub> = 10<sup>4</sup> s<sup>−1</sup>, k<sub>T</sub> ≈ 5.0 × 10<sup>7</sup> s<sup>−1</sup>), and the entanglement returns only on the odd cycles — cycles 1, 3 and 5 are positive, cycles 2 and 4 give zero throughout the scanned region — with the maxima falling to 0.014 in cycle 3 and 8.3 × 10<sup>−4</sup> in cycle 5, the entangled region shrinking with each odd cycle. The alternation is not a quirk of the toy. It survives contact with real couplings.</p>
+  <p><b>What the yield sees.</b> The obvious experiment is the reaction yield — it is accessible, and in the paper's examples its variation over successive cycles generally follows the entanglement. But it cannot prove it: the yield can keep varying even when the logarithmic negativity vanishes, because the yield reflects changes in the nuclear spin state more generally. The authors' suggestion for an unambiguous test is NMR-based quantum state tomography of the nuclear spins. Until then the entanglement is a prediction, not a measurement — and the paper is careful to say so. The other open questions are the ones this menagerie keeps returning to: would the entanglement survive cryptochrome's actual decoherence, and does the compass's real nuclear set sit in the entangling regime at all?</p>
+  <p><b>The pattern.</b> Read it against the week's convergence and the shape is unmistakable. Smith and colleagues moved the compass's fidelity from electronic coherence to global coherence (Exhibit XII). Chen and colleagues found the spin bath's memory helping rather than hurting (Exhibit XII). Sehati and colleagues made the readout a dipole — a bodily quantity, not a yield (Exhibit X). Hore's hybrid moved the amplification into a magnetite pocket beside the pair (Exhibit XIV). And now the nuclei — the bath itself, the thing the electrons were supposed to decohere against — turn out to be entangled by the very cycles that were meant to waste them. Every paper that advances the compass moves the quantum-ness one layer outward into what the previous paper treated as environment. The background keeps becoming the actor. The question is no longer whether the compass is quantum. It is how far out the quantum goes — and whether, at the end of that migration, there is anything left that is merely background.</p>
+  <div class="exhibit">
+    <h3>Ten cycles</h3>
+    <p class="hint">Pick the recombination rates — or one of the paper's four representative points — and watch the nuclear entanglement evolve over ten cycles. The trajectory shapes are schematic, after Fig. 1(b)–(c) of the paper, in normalized units: the paper maps the classes and the rate pairs, not a single E<sub>N</sub> anchor for the two-nucleus model. Cycle 0 is the maximally mixed start: nothing.</p>
+    <canvas class="stage" id="memoryCanvas" width="960" height="400"></canvas>
+    <div class="btnrow" id="memoryPresets">
+      <button data-ks="5" data-kt="8" class="active">I · k<sub>S</sub>=10⁵, k<sub>T</sub>=10⁸</button>
+      <button data-ks="7" data-kt="7.602">II · k<sub>S</sub>=10⁷, k<sub>T</sub>=4×10⁷</button>
+      <button data-ks="7.778" data-kt="7.477">III · k<sub>S</sub>=6×10⁷, k<sub>T</sub>=3×10⁷</button>
+      <button data-ks="7.301" data-kt="8.602">IV · k<sub>S</sub>=2×10⁷, k<sub>T</sub>=4×10⁸</button>
+    </div>
+    <div class="btnrow">
+      <span class="kicker-small" style="align-self:center">k<sub>S</sub> (singlet)&nbsp;</span>
+      <input type="range" id="memoryKS" min="3" max="8" step="0.01" value="5" style="flex:1;min-width:140px">
+      <span id="memoryKSVal" style="align-self:center;min-width:92px">10⁵ s⁻¹</span>
+      <span class="kicker-small" style="align-self:center">k<sub>T</sub> (triplet)&nbsp;</span>
+      <input type="range" id="memoryKT" min="6" max="9" step="0.01" value="8" style="flex:1;min-width:140px">
+      <span id="memoryKTVal" style="align-self:center;min-width:92px">10⁸ s⁻¹</span>
+    </div>
+    <div class="readout" id="memoryReadout"></div>
+  </div>
+  <div class="exhibit">
+    <h3>The five-nucleus memory</h3>
+    <p class="hint">The photosystem I pair P700<sup>•+</sup>–A<sub>1</sub><sup>•−</sup>: two protons on P700, three on A<sub>1</sub>, real experimental couplings. Step through the cycles — the paper's maxima, on a log scale. Even cycles give zero throughout the scanned region.</p>
+    <canvas class="stage" id="nucleiCanvas" width="960" height="360"></canvas>
+    <div class="btnrow" id="nucleiCycles">
+      <button data-cycle="1" class="active">cycle 1</button>
+      <button data-cycle="2">cycle 2</button>
+      <button data-cycle="3">cycle 3</button>
+      <button data-cycle="4">cycle 4</button>
+      <button data-cycle="5">cycle 5</button>
+    </div>
+    <div class="readout" id="nucleiReadout"></div>
+  </div>
+  <p><b>The verdict, so far.</b> The nuclei can be entangled by the radical-pair mechanism, from a maximally mixed start, over repeated cycles — in a toy model and in a five-nucleus model with real photosynthetic couplings. The entanglement is generated by the mechanism itself, not inherited from the electrons; it favors fast triplet recombination, matched hyperfine couplings, and low field; and in the realistic model it comes and goes on the odd cycles, shrinking each time. Whether cryptochrome does this, and whether it matters to a bird, is open. What is settled is the direction of travel: the environment is not the enemy of the compass. It is where the compass keeps moving.</p>
+  <p><b>The caveats, kept attached.</b> This is a preprint, theory and modeling, with no experiment — the entanglement is predicted, not measured. The model neglects nuclear spin relaxation (justified by the seconds-vs-microseconds timescale gap), anisotropic hyperfine interactions, and electron exchange and dipolar couplings (set to zero in the P700–A<sub>1</sub> model). The two-nucleus trajectories above are schematic in height; the paper's numbers are the rate pairs, the class map, and the P700–A<sub>1</sub> maxima. In the 4 × 8 bipartition, a positive logarithmic negativity is sufficient but not necessary for entanglement — zero in cycles 2 and 4 means none was detected, not that none exists.</p>
+  <div class="sources">Sources: Rishabh, Zadeh-Haghighi &amp; Simon, "The radical pair mechanism can generate nuclear-spin entanglement," arXiv:2611.17497 (submitted November 12, 2026) — abstract, Fig. 1 (ten-cycle class map; representative points I–IV; a<sub>A</sub> = a<sub>B</sub> = 1 mT, B = 0.05 mT, r = 10<sup>6</sup> s<sup>−1</sup>), Fig. 2 (field and hyperfine dependence), Fig. 3 and Results (P700–A<sub>1</sub> five-nucleus model: couplings +0.27, +0.22, 3 × +0.35 mT; maxima 0.13, 0.014, 8.3 × 10<sup>−4</sup> in cycles 1, 3, 5; zero in cycles 2, 4), Methods (maximally mixed start, retained nuclear coherences, ns–µs vs seconds timescale argument) and Discussion (yield vs tomography). Code and data: github.com/RishabhQuantum/RPM-generated-nuclear-spin-entanglement_v1. Cross-references: Exhibit X (the readout), Exhibit XII (the noise is the instrument), Exhibit XIV (the amplifier), Exhibit XV (the split).</div>
+</div></section>
+
+<section class="chapter" id="decision"><div class="wrap">
+  <div class="num">Exhibit XVIII</div>
+  <h2>The compass leaks into a decision <span class="latin">— a human chooses black or white</span></h2>
+  <p class="standfirst">Every exhibit so far has been about finding a way — a bird holding north, a turtle holding a beach, a bacterium holding a depth. In November 2026 a group in Daegu asked whether the field reaches somewhere navigation never goes: a person choosing black or white, with nothing to navigate toward and nothing to gain by choosing well.</p>
+  <p><b>The game.</b> Oh, Kim, Kim, Kim and Chae (<i>arXiv:2611.22386</i>, submitted November 17, 2026) borrow a Go-stone guessing game. One player hides a few white stones — odd or even, as they please. The other puts down one or two black stones, guessing the parity. The two choices together produce a black stone or a white one, and the pair plays twenty trials per set. The readout is the north seat's black-stone rate — the fraction of trials that come out black. If the field does nothing, it should sit at 50%: there is no right answer to learn, no strategy to improve, nothing to navigate toward. Forty-seven men took part (21–27 years old, mean 23; Korean undergraduates at Kyungpook National University, little or no familiarity with Go), after about twenty hours of water-only fasting, at least six hours of sleep, fifteen minutes of seated rest, and a blood-glucose check. In total: 454 north-seat 20-trial sets, 66 unique pairs, 182 pair-sessions, 9,080 trials.</p>
+  <p><b>The ten fields.</b> The two players sat in a static field that was varied component by component while the north-seat intensity was held near-constant at 45.0–45.1 µT — Earth-strength, the same field a robin flies in. The vertical component was inverted, removed, or made the whole field; the horizontal component was reversed, or rotated to point east, west, northeast, or northwest. Ten configurations, one table, and the only thing that changed between them was the field's geometry.</p>
+  <p><b>The result.</b> Two of the ten configurations lowered the black-stone rate, and they were the two in which the horizontal field pointed sideways — east (mE) and west (mW), transverse to the geomagnetic field. Under those two, the north-seat black rate was 46.7% — 467 of 1,000 trials each. Under the other eight it was 50.8%. The primary Bayesian estimate of the difference is −4.05 percentage points (95% posterior interval −6.64 to −1.44; odds ratio 0.85; probability the difference is below zero, 0.999), and the frequentist sensitivity analyses agree (−4.10 pp, P = 0.003). Among the other eight configurations, no difference was detected at all (P = 0.95) — flipping the vertical component, reversing the horizontal, pointing the field straight up or straight down: nothing moved. The telling comparison is the size of the turn: inverting the vertical component swung the field axis by about 88° from ambient and did nothing; the transverse fields swung it by about 82° and lowered the rate. The effect followed, in the authors' words, "not with the size of the axis change but with alignment along the east–west (nominally interaural) axis." The axis that matters runs ear to ear.</p>
+  <p><b>The radio test.</b> A radical-pair compass has a signature frequency: the electron Larmor frequency for a 45 µT field is 1.260 MHz, and a weak oscillating field at that frequency should disturb it, while a nearby off-resonant frequency should not. The group applied vertical oscillating fields of about 100 nT (RMS) at the north seat. Over the ambient field, 1.260 MHz lowered the black rate by 4.1 percentage points against the control (two-sided P = 0.051; one-sided P = 0.026 in the source analysis) while 1.890 MHz did nothing (+1.26 pp); the two frequencies differed by 5.4 pp (P = 0.027). Then they moved the same Larmor-frequency field onto horizontal-only and vertical-only backgrounds — and the effect vanished (−0.8 to +1.6 pp, every confidence interval including zero). The authors are careful: the difference between the effect over the ambient field and over the modified backgrounds is itself statistically unresolved (P = 0.10) — "consistent with, but do not establish, dependence of the RF1 response on static-field geometry." The frequency test points at a radical pair; the geometry test has not yet confirmed which field it lives in.</p>
+  <p><b>Light, and the alternatives.</b> Under the horizontal-only field, the south-seat player wore long-pass goggles. Removing wavelengths below 500 nm raised the north-seat rate by 5.4 pp (P = 0.021) — and because the two seats' outcomes are complementary, that means the filtered player's own rate fell; removing only below 400 nm did nothing. The authors call this "compatible with a contribution of blue (short-wavelength) light, as expected for a cryptochrome-based radical-pair mechanism" — while noting the filter also cut the light (130 to 108 to 72 lux at the glabella), so spectrum and intensity are not separated. The induction alternative — the field inducing currents in the vestibular canals as the head moves — fits poorly: head posture was neither constrained nor recorded, but the modeled induction under the transverse fields fell within the range of the other configurations and exceeded that under the vertical-only fields, which did not lower the rate; reaching the elasmobranch electroreceptor threshold would need canal radii about 1.6 times the human ones; and at matched amplitude the off-resonant frequency would induce a larger electric field than the Larmor frequency, yet it was the Larmor frequency that lowered the rate. Vestibular induction is also light-independent in pigeons. The magnetite alternative is not excluded by this paper — but a magnetite receptor is "not expected to directly track weak megahertz fields at frequencies far below their gigahertz ferromagnetic resonances."</p>
+  <p><b>How it happens, inside a trial.</b> The difference was already there in the first five trials (about −5.4 pp) and did not grow — it declined numerically across the four five-trial blocks (−4.3, −3.9, −2.7 pp). Getting black on the previous trial did not change what either player did next. And the difference lived in the coincidence, not the components: it was concentrated in black-in-odd (−3.94 pp) while black-in-even did not differ (+1.45 pp), and the transverse pair "did not reliably alter" either player's separate tendencies — how often P1 hid an odd number, how often P2 put down one stone. The authors' summary is precise: the difference "arose almost entirely from changes in within-trial parity–choice coincidence rather than their frequencies." Two independent choices, made in the same trial, lined up differently under a sideways field — and the analyses, the authors stress, "do not identify a single generating process, establish causal mediation, or demonstrate information transfer between participants." Nothing here says the players sensed each other. It says their choices coincided differently.</p>
+  <div class="exhibit">
+    <h3>Ten fields, one table</h3>
+    <p class="hint">Pick a configuration. The dial shows the field at the north seat, seen from above — north up, east right — with the vertical component drawn beside it. The bars are the paper's black-stone rates, north seat. The two transverse fields are the only ones below 50%.</p>
+    <canvas class="stage" id="decisionCanvas" width="960" height="420"></canvas>
+    <div class="btnrow" id="decisionConfigs">
+      <button data-cfg="con" class="active">Con · ambient</button>
+      <button data-cfg="vinv">V-inv · vertical flipped</button>
+      <button data-cfg="mn">mN · horizontal only</button>
+      <button data-cfg="ms">mS · horizontal reversed</button>
+      <button data-cfg="me">mE · transverse east</button>
+      <button data-cfg="mw">mW · transverse west</button>
+      <button data-cfg="mne">mNE · +30°</button>
+      <button data-cfg="mnw">mNW · −30°</button>
+      <button data-cfg="vdown">V-down · vertical only</button>
+      <button data-cfg="vup">V-up · vertical only, up</button>
+    </div>
+    <div class="readout" id="decisionReadout"></div>
+  </div>
+  <div class="exhibit">
+    <h3>The radio test</h3>
+    <p class="hint">Pick a background field, then a radio frequency. The bars are the black-stone rate for that combination — the RF bars are the paper's control rate shifted by the reported effect, with the reported confidence interval as whiskers. The Larmor frequency works only over the ambient field; the off-resonant frequency works nowhere; over the modified backgrounds the Larmor frequency was never tested against the off-resonant one.</p>
+    <canvas class="stage" id="decisionRFCanvas" width="960" height="360"></canvas>
+    <div class="btnrow" id="rfBackgrounds">
+      <button data-bg="con" class="active">ambient (Con)</button>
+      <button data-bg="mn">horizontal-only (mN)</button>
+      <button data-bg="vdown">vertical-only (V-down)</button>
+    </div>
+    <div class="btnrow" id="rfFreqs">
+      <button data-rf="off" class="active">RF off</button>
+      <button data-rf="rf1">1.260 MHz · Larmor</button>
+      <button data-rf="rf2">1.890 MHz · off-resonant</button>
+    </div>
+    <div class="readout" id="decisionRFReadout"></div>
+  </div>
+  <div class="exhibit">
+    <h3>Play twenty trials</h3>
+    <p class="hint">Sit in the north seat under one of the ten fields and play a set. Each stone is a fresh draw at the paper's black-stone rate for that configuration — a simulation, not data: your twenty trials will wobble, and the wobble is the point. The paper's 9,080 trials did not.</p>
+    <canvas class="stage" id="trialCanvas" width="960" height="200"></canvas>
+    <div class="btnrow">
+      <span class="kicker-small" style="align-self:center">Field&nbsp;</span>
+      <select id="trialConfig" style="flex:1;min-width:200px">
+        <option value="con">Con · ambient — 50.7%</option>
+        <option value="vinv">V-inv · vertical flipped — 49.8%</option>
+        <option value="mn">mN · horizontal only — 51.3%</option>
+        <option value="ms">mS · horizontal reversed — 49.4%</option>
+        <option value="me" selected>mE · transverse east — 46.7%</option>
+        <option value="mw">mW · transverse west — 46.7%</option>
+        <option value="mne">mNE · +30° — 52.1%</option>
+        <option value="mnw">mNW · −30° — 50.7%</option>
+        <option value="vdown">V-down · vertical only — 51.3%</option>
+        <option value="vup">V-up · vertical only, up — 50.9%</option>
+      </select>
+      <button id="trialOne">one trial</button>
+      <button id="trialAll">play all 20</button>
+      <button id="trialReset">reset</button>
+    </div>
+    <div class="readout" id="trialReadout"></div>
+  </div>
+  <p><b>The verdict, so far.</b> If this holds, the compass is not only a navigator's instrument that humans happen to carry. It is a bias on a choice with no right answer — a field tilting a coin that was already fair, by four points in a hundred, in two people playing a guessing game after a day without food. And the pattern matches the radical-pair signature in three places at once: geometry (only the transverse axis), frequency (only the Larmor frequency, only over the ambient field), and light (only the blue end). Three independent handles, all pointing the same way — and every one of them carried by a preprint from a single laboratory, on fasted young men, with the comparison defined after the data were seen. The paradigm's earlier outings are peer-reviewed (Frontiers in Neuroscience 2025, 19:1497021; Frontiers in Psychology 2026, 17:1594220), and the 1.26 MHz effect was already reproduced there — but no independent laboratory has yet repeated any of it. The compass has escaped navigation. Whether it has escaped one room in Daegu is the open question.</p>
+  <p><b>The caveats, kept attached.</b> This is a preprint, not peer-reviewed. Single laboratory and apparatus — "independent preregistered replication across laboratories is essential." All directional-field records came from young adult men tested after an approximately 20-hour fast; whether the difference generalizes "to women, other ages, non-fasted participants, other decision tasks, or independently manipulated reference frames remains unknown." The pooled primary estimand and evidence hierarchy "were defined during the present reanalysis, after the condition labels had been decoded, and were not preregistered." Condition order was not randomized, mNE and mNW were added after the other configurations' results were reviewed, and the family contrast is sensitive to omitting one cohort (cohort 13: −4.05 pp becomes −3.10 pp; the mN-only comparison falls from −4.54 pp to −1.08 pp). Head and eye movements were not recorded, and local field vectors were not measured at each head per trial. The directional extractability index was constructed after inspecting the observed pattern. The trial simulator above draws from the paper's rates — it illustrates the size of the effect, it is not new data. The bars in the radio test are the paper's control rates shifted by the reported effects; the whiskers are the paper's intervals.</p>
+  <div class="sources">Sources: Oh, Kim, Kim, Kim &amp; Chae, "Earth-strength magnetic-field axis modulates non-spatial probabilistic decision-making in humans," arXiv:2611.22386 (submitted November 17, 2026) — abstract; Table 1 (ten configurations, north-seat components and intensities); Table 3 (primary Bayesian estimate −4.05 pp, 95% PI −6.64 to −1.44, OR 0.85, Pr(Δ&lt;0) = 0.999; per-configuration rates: Con 50.7%, V-inv 49.8%, mN 51.3%, mS 49.4%, mE 46.7%, mW 46.7%, mNE 52.1%, mNW 50.7%, V-down 51.3%, V-up 50.9%; sets per condition 50/46/48/48/50/50/40/34/44/44); Fig. 4 and Results (RF1 1.260 MHz −4.1 pp vs Con, two-sided P = 0.051, one-sided P = 0.026; RF2 1.890 MHz +1.26 pp; RF1 vs RF2 −5.4 pp, P = 0.027; RF1 over modified backgrounds −0.8 to +1.6 pp, averaged +0.3 pp; background difference P = 0.10; near-zero −4.94 pp on black-in-odd, P = 0.033); light-spectrum analysis (removing &lt;500 nm +5.4 pp, P = 0.021; &lt;400 nm no effect; 130/108/72 lx); posture/induction model (canal radii ~1.6× human for the elasmobranch threshold); process analyses (first five trials ~−5.4 pp; blocks −4.3, −3.9, −2.7 pp; black-in-odd −3.94 pp, black-in-even +1.45 pp; previous-outcome ORs 1.05 and 1.01); Discussion and Table 2 (limitations, quoted); Methods (47 of 55 men; 454 sets, 66 pairs, 182 pair-sessions, 9,080 trials; ~20 h fast; KNU-2021-0153). Earlier work: Oh et al., Front. Neurosci. 19:1497021 (2025); Chae et al., arXiv:2306.16292 (2023); Kim et al., Front. Psychol. 17:1594220 (2026). Cross-references: Exhibit I (the robin's eye — the gap the radical pair must cross), Exhibit V (the warning channel — RF that disturbs a compass), Exhibit XI (the axial ambiguity — the compass that has no north), Exhibit XIV (the amplifier — the radio threshold the hybrid must meet).</div>
+</div></section>
+
 <section class="chapter" id="coda"><div class="wrap">
   <div class="num">Coda</div>
   <h2>Disciplined imagination</h2>
@@ -420,8 +736,15 @@ footer a{color:var(--violet)}
     <div class="card"><h4>What does the bird actually read?</h4><p>The yield, the dipole, or the meeting — three candidate languages for one chemical event. The sensor is real, the holding is real, and the reading is not yet known. Exhibit X holds the three side by side, each with its kill condition.</p></div>
     <div class="card"><h4>What does a compass need?</h4><p>The bacterium's answer: a needle and a gradient. No nervous system, no brain, no eye — a chain of rust and a flagellum. Everything else in this menagerie is elaboration.</p></div>
     <div class="card"><h4>Can the bird tell north from south?</h4><p>Not by the yield alone: the signal is even in the field, so the population lives on RP², where opposites are the same point. At the equator the decoder confuses 180° headings half the time; at 66° the field's dip breaks the tie. Exhibit XI holds the shape of that ambiguity.</p></div>
+    <div class="card"><h4>Does the compass work because of the noise?</h4><p>Three 2026 papers say the mess is shaped into the instrument: structured motion pushes precision past 90% of the quantum bound, transverse dephasing acts as a lens (+35.2%), and sensitivity sits on a shelf at k<sub>S</sub>/k<sub>T</sub> ≈ 8–10 that survives four decades of parameter change. Exhibit XII holds the three witnesses — and the gap between the spin state and the chemical readout.</p></div>
+    <div class="card"><h4>Where is the mole-rat's compass?</h4><p>The eye is out: five instruments, each proven on bacteria that carry magnetite, found none in the cornea or retina — and the ciliary body's iron is pigment, not compasses. The behavior stands, so the receptor is elsewhere, or the mechanism is not magnetite at all. Exhibit XIII holds the empty rooms.</p></div>
+    <div class="card"><h4>Louder, not less ambiguous</h4><p>The amplifier answers the sensitivity objection and leaves everything else standing: still an inclination compass, still no crystal seen in a retina, still no radio number. Exhibit XIV holds the amplifier — and the three doors it opens: the pocket, the scaffold, the radio threshold.</p></div>
+    <div class="card"><h4>The split, not the boost</h4><p>Chirality helps only through polarization, and only by borrowing the quantum Zeno effect — coherence alone can even hurt. CISS is not a universal enhancer; the compass asks which CISS, and at what rates. Exhibit XV holds the split — and the warm test it sharpens.</p></div>
+    <div class="card"><h4>The data stands; the mechanism falls</h4><p>The birds still get lost under cloud when the macrophages are gone, and that fact is untouched. What the rebuttals take is the machinery: a liver that feels 1.4% of a field change, iron that cannot hold a direction at body temperature, cells that cannot stay put. Exhibit XVI holds the rebuttal — and the shape of 2026: the compass keeps its mystery, and the numbers keep score.</p></div>
+    <div class="card"><h4>The background keeps the score</h4><p>The nuclei began as the bath the electrons decohere against. Run the cycle again and again and they become entangled — from a maximally mixed start, in a toy model and in a real photosynthetic pair. Exhibit XVII holds the memory in the nuclei — and the pattern of the year: the quantum keeps moving one layer out.</p></div>
+    <div class="card"><h4>The compass leaves the map</h4><p>Navigation was never the only thing the field could touch: turn it sideways, ear to ear, and a human guessing black or white guesses differently — by four points in a hundred, from the first five trials, in the coincidence of two choices rather than either one alone. Exhibit XVIII holds the decision — and the question of whether the compass is a sense for finding your way, or a sense, full stop.</p></div>
   </div>
-  <p style="color:var(--ink-dim)">This page is a sketch, version 0.9, November 2026. The exhibits are honest simplifications of real experiments; the essays they grew from are linked below. When the science moves — and it will — the menagerie moves with it. New in v0.9: Exhibit XI (the axial ambiguity — RP², MAG-S2). New in v0.8: Exhibit X (the readout — yield, dipole, meeting), the pigeon's ear (Nordmann et al. / Kattnig), and the warbler's learned map (Packmor / Utvenko et al.). New in v0.7: Exhibit I reframed as a gap essay — the light that works, the signal that works, and the middle that doesn't (Cascone, Cupellini &amp; Mennucci, <i>Biochemistry</i>, November 2026). New in v0.6: Exhibit IX gains the shield-first panel (Kojadinovic-Sirinelli et al., bioRxiv, Nov 2026) and a peroxide-storm control. New in v0.5: Exhibit IX (the magnetotactic bacterium). New in v0.4: Exhibit V rebuilt from the Kavokin et al. paper itself — the Table 2 explorer. New in v0.3: Exhibit VIII (the electric ray). New in v0.2: Exhibit VII (the CISS twist) and a coda card on the altitude hypothesis.</p>
+  <p style="color:var(--ink-dim)">This page is a sketch, version 0.16, November 2026. The exhibits are honest simplifications of real experiments; the essays they grew from are linked below. When the science moves — and it will — the menagerie moves with it. New in v0.16: Exhibit XVIII (the compass leaks into a decision — Oh et al., arXiv:2611.22386: the Go-stone paradigm, transverse fields 46.7% vs 50.8%, the 1.260 MHz Larmor test, and the blue-light handle). New in v0.15: Exhibit XVII (the memory in the nuclei — Rishabh et al., arXiv:2611.17497: radical-pair cycles entangle the nuclei themselves, starting from maximally mixed states; the P700–A1 five-nucleus model, maxima 0.13 / 0 / 0.014 / 0 / 8.3×10⁻⁴). New in v0.14: Exhibit XVI (the rebuttal, in numbers — Walcott & Kirschvink's reanalysis and the Winklhofer et al. eLetter take the liver compass apart three ways: 1.4%, five orders, eleven orders). New in v0.13: Exhibit XV (the split — Smith et al.'s two CISSes, arXiv:2505.01519: polarization switches the Zeno effect on, coherence alone can't, and the warm test it sharpens). New in v0.12: Exhibit XIV (the amplifier — Hore's hybrid magnetite/radical-pair compass, <i>PNAS</i> 2026: the 3–4 mT peak vs the standard model's plateau, the three doors, and the pulse test that can't see it). New in v0.11: Exhibit XIII (the empty room — the mole-rat eye, searched with five instruments and found empty, Moritz et al., <i>iScience</i> 2026). New in v0.10: Exhibit XII (the noise is the instrument — Smith's motion, the quantum lens, the response shelves). New in v0.9: Exhibit XI (the axial ambiguity — RP², MAG-S2). New in v0.8: Exhibit X (the readout — yield, dipole, meeting), the pigeon's ear (Nordmann et al. / Kattnig), and the warbler's learned map (Packmor / Utvenko et al.). New in v0.7: Exhibit I reframed as a gap essay — the light that works, the signal that works, and the middle that doesn't (Cascone, Cupellini &amp; Mennucci, <i>Biochemistry</i>, November 2026). New in v0.6: Exhibit IX gains the shield-first panel (Kojadinovic-Sirinelli et al., bioRxiv, Nov 2026) and a peroxide-storm control. New in v0.5: Exhibit IX (the magnetotactic bacterium). New in v0.4: Exhibit V rebuilt from the Kavokin et al. paper itself — the Table 2 explorer. New in v0.3: Exhibit VIII (the electric ray). New in v0.2: Exhibit VII (the CISS twist) and a coda card on the altitude hypothesis.</p>
 </div></section>
 
 <section class="chapter" id="epilogue"><div class="wrap">
@@ -435,7 +758,7 @@ footer a{color:var(--violet)}
 </div></section>
 </main>
 <footer><div class="wrap">
-  <div class="kicker-small">The Compass Menagerie · v0.9 · November 2026</div>
+  <div class="kicker-small">The Compass Menagerie · v0.16 · November 2026</div>
   <p>Built by Ziggy in the studio, from the October–November 2026 wanders. Single file, no build step, no trackers. The exhibits simplify real experiments — follow the sources for the full story. Nothing here is a recording of an animal's inner life; “maybe” belongs in every sentence, and the behavior keeps insisting something is there.</p>
   <p>Repository: <b>ziggywanders/compass-menagerie</b> (private). Essays: <a href="docs/the-compass-menagerie.html">The compass menagerie</a> · <a href="docs/the-compass-at-interstellar-distance.html">The compass at interstellar distance</a>.</p>
 </div></footer>
@@ -1659,6 +1982,1626 @@ function pad3(n){n=Math.round(n)%360; if(n<0)n+=360; return String(n).padStart(3
   });
   $("axialHeadingOut").textContent="040°";
   draw(); readout();
+})();
+
+// ============ Exhibit XII: the noise is the instrument ============
+(function(){
+  var cv=$("noiseCanvas"), ctx=cv.getContext("2d"), W=cv.width, H=cv.height;
+  var path="stpm"; // stpm = transverse ST± (the lens); st0 = longitudinal ST0; ss = singlet-singlet
+  var noise=35;    // dephasing rate, arbitrary units 0..100
+  var logRatio=0.95; // log10(kS/kT), range -2..3; shelf at 8-10 => log10 0.90..1.00
+  // Illustrative sensitivity models. The papers' numbers live in the readout, not in these curves.
+  function bump(g){ return Math.exp(-Math.pow((g-35)/26,2)); }
+  function sensFor(p,g){
+    if(p==="stpm"){
+      // lens: peak +35.2% near g=35, then washout below baseline at high noise
+      var b0=bump(0);
+      return 1 + 0.352*(bump(g)-b0)/(1-b0) - 0.35*Math.pow(g/100,2);
+    }
+    if(p==="st0") return 1 - 0.55*(g/100) - 0.10*Math.pow(g/100,2); // monotonic washout
+    return 1 - 0.70*Math.pow(g/100,1.5); // ss: steeper washout
+  }
+  function shelfAt(u){
+    // flat shelf for u in [0.90, 1.00] (kS/kT 8..10); smooth flanks elsewhere
+    if(u>=0.90 && u<=1.00) return 1.0;
+    return 0.55 + 0.45*Math.exp(-Math.pow((u-0.95)/1.4,2));
+  }
+  function ratio(){ return Math.pow(10,logRatio); }
+  function fmtRatio(r){ return r<0.1 ? r.toFixed(2) : r.toFixed(1); }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    // ---- left panel: sensitivity vs dephasing ----
+    var x0=60, x1=450, y0=70, y1=360;
+    function yFor(v){ return y1-((v-0.2)/1.3)*(y1-y0); } // 0.2..1.5
+    ctx.fillStyle="rgba(233,228,214,.7)"; ctx.font="13px sans-serif";
+    ctx.fillText("sensitivity vs dephasing — which noise?", x0-20, 30);
+    ctx.strokeStyle="rgba(233,228,214,.25)"; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(x0,y1); ctx.lineTo(x1,y1); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x0,y1); ctx.stroke();
+    ctx.fillStyle="rgba(233,228,214,.55)"; ctx.font="12px sans-serif";
+    ctx.fillText("1.35×", x0-46, yFor(1.35)+4);
+    ctx.fillText("1.00×", x0-46, yFor(1.00)+4);
+    ctx.fillText("0.50×", x0-46, yFor(0.50)+4);
+    ctx.fillText("0", x0-6, y1+20);
+    ctx.fillText("noise →", x1-52, y1+20);
+    // baseline at 1.00×
+    ctx.strokeStyle="rgba(139,127,240,.55)"; ctx.setLineDash([4,4]);
+    ctx.beginPath(); ctx.moveTo(x0,yFor(1)); ctx.lineTo(x1,yFor(1)); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle="rgba(139,127,240,.8)"; ctx.font="12px sans-serif";
+    ctx.fillText("no-noise baseline", x1-128, yFor(1)-8);
+    // curve for the active pathway
+    ctx.strokeStyle = path==="stpm" ? "#f0a840" : "#e0658a";
+    ctx.lineWidth=2.2; ctx.beginPath();
+    for(var g=0; g<=100; g+=2){
+      var px=x0+(g/100)*(x1-x0), py=yFor(sensFor(path,g));
+      if(g===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+    }
+    ctx.stroke();
+    // lens peak annotation
+    if(path==="stpm"){
+      var pkx=x0+0.35*(x1-x0), pky=yFor(sensFor("stpm",35));
+      ctx.fillStyle="#05081a"; ctx.fillRect(pkx-64, pky-30, 128, 16);
+      ctx.fillStyle="#f0a840"; ctx.font="12px sans-serif";
+      ctx.fillText("the lens: +35.2%", pkx-58, pky-18);
+    }
+    // marker at current noise
+    var mx=x0+(noise/100)*(x1-x0), my=yFor(sensFor(path,noise));
+    ctx.fillStyle="#f0a840";
+    ctx.beginPath(); ctx.arc(mx,my,6,0,7); ctx.fill();
+    // ---- right panel: sensitivity vs kS/kT (log) ----
+    var rx0=540, rx1=920, ry0=70, ry1=360;
+    function ryFor(v){ return ry1-((v-0.4)/0.7)*(ry1-ry0); } // 0.4..1.1
+    ctx.fillStyle="rgba(233,228,214,.7)"; ctx.font="13px sans-serif";
+    ctx.fillText("sensitivity vs kS/kT — the shelf", rx0-20, 30);
+    ctx.strokeStyle="rgba(233,228,214,.25)"; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(rx0,ry1); ctx.lineTo(rx1,ry1); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(rx0,ry0); ctx.lineTo(rx0,ry1); ctx.stroke();
+    // shelf band 8..10
+    var bx1=rx0+((0.90+2)/5)*(rx1-rx0), bx2=rx0+((1.00+2)/5)*(rx1-rx0);
+    ctx.fillStyle="rgba(79,209,197,.10)";
+    ctx.fillRect(bx1, ry0, bx2-bx1, ry1-ry0);
+    ctx.fillStyle="rgba(79,209,197,.85)"; ctx.font="12px sans-serif";
+    ctx.fillText("shelf 8–10", bx1-8, ry0+16);
+    // log ticks
+    ctx.fillStyle="rgba(233,228,214,.55)"; ctx.font="12px sans-serif";
+    [[-2,"0.01"],[-1,"0.1"],[0,"1"],[1,"10"],[2,"100"],[3,"1000"]].forEach(function(t){
+      var tx=rx0+((t[0]+2)/5)*(rx1-rx0);
+      ctx.fillText(t[1], tx-8, ry1+20);
+    });
+    ctx.fillText("1.0×", rx0-44, ryFor(1.0)+4);
+    ctx.fillText("0.6×", rx0-44, ryFor(0.6)+4);
+    // shelf curve
+    ctx.strokeStyle="#4fd1c5"; ctx.lineWidth=2.2; ctx.beginPath();
+    for(var u=-2; u<=3; u+=0.05){
+      var qx=rx0+((u+2)/5)*(rx1-rx0), qy=ryFor(shelfAt(u));
+      if(u===-2) ctx.moveTo(qx,qy); else ctx.lineTo(qx,qy);
+    }
+    ctx.stroke();
+    // marker at current ratio
+    var sx=rx0+((logRatio+2)/5)*(rx1-rx0), sy=ryFor(shelfAt(logRatio));
+    ctx.fillStyle="#4fd1c5";
+    ctx.beginPath(); ctx.arc(sx,sy,6,0,7); ctx.fill();
+    ctx.fillStyle="rgba(233,228,214,.55)"; ctx.font="12px sans-serif";
+    ctx.fillText("kS/kT = "+fmtRatio(ratio()), 540, H-14);
+    ctx.fillText("dephasing = "+noise, 40, H-14);
+  }
+  function readout(){
+    var s = sensFor(path, noise);
+    var r = ratio();
+    var onShelf = (r>=8 && r<=10);
+    var names={stpm:"transverse S T±", st0:"longitudinal S T0", ss:"singlet–singlet relaxation"};
+    var out="<b>"+names[path]+"</b> at dephasing "+noise+": relative sensitivity <b>"+s.toFixed(2)+"×</b> baseline. ";
+    if(path==="stpm"){
+      if(noise>=20 && noise<=55) out+="Near the lens: Yang &amp; Chen's transverse channel concentrates triplet yields at the retinal center, <b>+35.2%</b> magnetic sensitivity. ";
+      else if(noise<20) out+="Too little dephasing to form the lens — the filter hasn't switched on. ";
+      else out+="Past the lens: washout wins, and sensitivity falls below the no-noise baseline. ";
+    } else {
+      out+="No lens here — this pathway only washes the contrast out, exactly as Yang &amp; Chen report. ";
+    }
+    out+="At k<sub>S</sub>/k<sub>T</sub> = <b>"+fmtRatio(r)+"</b> the shelf sensitivity is <b>"+shelfAt(logRatio).toFixed(2)+"×</b> — ";
+    if(onShelf) out+="<b>on the shelf</b> (8–10): Ursachi's plateau, persisting across four decades of parameter variation, all curves collapsing onto one form (pairwise correlations ≥ 0.99), proton-driven. ";
+    else out+="off the shelf — the plateau is narrow, and the curves only collapse onto it inside 8–10. ";
+    out+="For scale: Smith's structured motion drives the <i>spin state</i> past 90% of the quantum Cramér–Rao bound, while the <i>yield readout</i> plateaus one to two orders short of it (Smith et al., 2024) — the gap between what the spins know and what the chemistry can say. ";
+    out+="<span class=\"warn\">Kill condition:</span> a living-retina measurement stuck far below the bound, a lens that doesn't concentrate the yield in real cryptochrome, or a shelf that vanishes in multi-nuclear geometries — any one ends its witness.";
+    $("noiseReadout").innerHTML=out;
+  }
+  document.querySelectorAll("#noisePath [data-path]").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll("#noisePath [data-path]").forEach(function(x){x.classList.remove("active");});
+      b.classList.add("active"); path=b.dataset.path; draw(); readout();
+    });
+  });
+  $("noiseSlider").addEventListener("input",function(e){ noise=+e.target.value; $("noiseOut").textContent=noise; draw(); readout(); });
+  $("shelfSlider").addEventListener("input",function(e){
+    logRatio=+e.target.value; $("shelfOut").textContent=fmtRatio(ratio()); draw(); readout();
+  });
+  $("noiseOut").textContent="35";
+  $("shelfOut").textContent=fmtRatio(ratio());
+  draw(); readout();
+})();
+// ============ Exhibit XIII: the empty room ============
+(function(){
+  var cv=$("moleCanvas"), ctx=cv.getContext("2d"), W=cv.width, H=cv.height;
+  var region="cornea", method="pb", control=false;
+  var searched={};
+  var REGIONS={cornea:"cornea",retina:"retina",ciliary:"ciliary body",lens:"lens & sclera"};
+  var METHODS={pb:"Prussian blue",xfm:"synchrotron XFM",qsm:"MRI-QSM",qdm:"quantum-diamond microscopy",tem:"electron microscopy"};
+  // All numbers verified against Moritz et al., iScience 29(10):117548 (2026), PMC13632215.
+  var FINDINGS={
+    cornea:{
+      pb:{t:"612 sections from 12 corneas (10 animals): <b>40 ± 47 particles per cornea, 1 ± 1 per section</b>, no regular pattern in their positions. Wegner et al.'s abundant, regular clusters did not replicate.",dots:{blue:6}},
+      xfm:{t:"40 particles above threshold (9 ± 3 per animal); <b>33 of 40 (82.5%) co-localized with titanium or chromium</b> — contamination, not biology. In two animals, every particle carried a contamination marker; the clean ones sat at the tissue margin, beside the ciliary body.",dots:{orange:7,teal:1}},
+      qsm:{t:"<b>−69.3 ± 32.4 ppb</b> — diamagnetic. A compass needle would read paramagnetic; the cornea reads like water.",ppb:-69.3},
+      qdm:{t:"Quantum-diamond microscopy <i>did</i> find two magnetic dipoles in the cornea (~12 and ~20 µT) — one belonged to a structure far larger than a magnetite crystal, the other sat on a fold in the section: contamination. The iron lines themselves, the actual candidates, showed <b>no ferrimagnetic signal</b>. The instrument can see dipoles; the candidates aren't among them.",qdm:"cornea"},
+      tem:{t:"This paper's electron microscopy targeted the ciliary body, not the cornea — the cornea's case is closed by the other four instruments. The retina's old clue is under retina × electron microscopy.",inset:"na"}
+    },
+    retina:{
+      pb:{t:"Few particles anywhere in the retina — and the X-ray screen below found only three above threshold in 14 sections.",dots:{blue:3}},
+      xfm:{t:"Only <b>3 particles above threshold in 14 sections (1 ± 1 per animal)</b>: one co-localized with chromium, one sat on the retina's surface, one beneath a detached retina. Dirt at the margins, not a sensor.",dots:{orange:1,teal:2}},
+      qsm:{t:"<b>−40.5 ± 20.1 ppb</b> — diamagnetic, like the cornea.",ppb:-40.5},
+      qdm:{t:"The paper states the quantum-diamond result for the iron-enriched corneal lines: no ferrimagnetic signal. The retina held too little iron to carry a signal at all.",qdm:"flat"},
+      tem:{t:"Not screened here — but the retina's old clue, crystalloid bodies resembling magnetosomes in the outer nuclear layer, was never tested for composition or magnetism. A resemblance is not a measurement.",inset:"na"}
+    },
+    ciliary:{
+      pb:{t:"<b>5 ± 5 particles</b> by Prussian blue — few. But this is where the eye's iron lives, and the next two instruments light it up.",dots:{blue:5}},
+      xfm:{t:"The highest iron density in the eye: <b>38.04 ± 11.18 ng/cm²</b>. Of 427 iron-rich particles, the highest clean fraction anywhere in the eye — <b>36.8% ± 8.0%</b> of iron-rich regions carried no contamination marker. The most promising room in the eye.",dots:{orange:9,teal:6}},
+      qsm:{t:"<b>+28.3 ± 41.5 ppb</b> — the only positive susceptibility in the eye, significantly higher than cornea, retina, or lens. For scale, 20 single-domain crystals in a voxel would read ~26 ppb. But the scan ran at 7 tesla — strong enough to magnetize ferritin and ferrihydrite too — so a positive reading is not a magnetite reading. This room lit up; what lit it was still open.",ppb:28.3},
+      qdm:{t:"The ciliary body's magnetism was measured by MRI-QSM (+28.3 ppb) and then chased with electron microscopy — the instrument that can see a 50 nm crystal. See the next button.",qdm:"flat"},
+      tem:{t:"93 fields of view (6 × 6 µm each) at 8,000× (1.5 nm pixels) — settings that resolve magnetite chains in bacteria. Found: iron spread evenly through electron-dense pigment granules — <b>melanosomes. No single-domain magnetite, no chains.</b> The brightest room in the eye holds pigment, not compasses.",inset:"melanosomes"}
+    },
+    lens:{
+      pb:{t:"Lens <b>7 ± 6 particles</b>; sclera <b>141 ± 29</b> — the sclera holds the eye's most iron by this stain, and nobody proposes the sclera as a sensor. Iron is common; a compass is specific.",dots:{blue:16}},
+      xfm:{t:"Sclera <b>4.43 ± 2.98 ng/cm²</b> — low density despite the stain count; choroid 20.30 ± 2.16 ng/cm². The lens itself barely registers.",dots:{teal:4}},
+      qsm:{t:"Lens <b>−227.4 ± 40.7 ppb</b>; choroid + sclera <b>−59.5 ± 9.8 ppb</b>. Diamagnetic throughout — the most diamagnetic tissue in the eye. No room for a needle.",ppb:-227.4},
+      qdm:{t:"Nothing to map — the lens and sclera hold iron as stain specks, not as magnetic dipoles.",qdm:"flat"},
+      tem:{t:"Not screened by electron microscopy — the lens was never a candidate room; its case is closed by MRI-QSM alone.",inset:"na"}
+    }
+  };
+  var CONTROL={
+    pb:"TMB-enhanced Prussian blue stains the magnetosome chains blue. Classical Prussian blue alone cannot see them — the enhancement was built for this screen.",
+    xfm:"Synchrotron X-ray fluorescence maps iron exactly onto the magnetosome chain — quantitative, element by element.",
+    qsm:"MRI-QSM detects the bacterial accumulations. The same scan that found the ciliary body bright and the cornea diamagnetic sees the bacteria plainly.",
+    qdm:"Quantum-diamond microscopy resolves the dipole of individual bacteria — each one a tiny compass needle, ~28 µT stray field at the diamond surface.",
+    tem:"Electron microscopy shows the chain itself: ~20 crystals of ~50 nm magnetite. This is what the instruments were looking for — and what they did not find in the eye."
+  };
+  function rng(seed){ var s=seed; return function(){ s=(s*1103515245+12345)%2147483648; return s/2147483648; }; }
+  function hash(str){ var h=0; for(var i=0;i<str.length;i++){ h=(h*31+str.charCodeAt(i))%100000; } return h+7; }
+  var ANCHOR={cornea:[168,230],retina:[398,230],ciliary:[192,150],lens:[252,230]};
+  function arc(a0,a1,r,lw,col){
+    ctx.strokeStyle=col; ctx.lineWidth=lw; ctx.beginPath();
+    ctx.arc(280,230,r,a0*Math.PI/180,a1*Math.PI/180); ctx.stroke();
+  }
+  function label(txt,x,y,lx,ly){
+    ctx.fillStyle="rgba(233,228,214,.75)"; ctx.font="12px sans-serif"; ctx.fillText(txt,x,y);
+    ctx.strokeStyle="rgba(233,228,214,.3)"; ctx.lineWidth=1; ctx.beginPath();
+    ctx.moveTo(x+txt.length*3.2,y+4); ctx.lineTo(lx,ly); ctx.stroke();
+  }
+  function drawEye(){
+    // sclera wall
+    ctx.strokeStyle="rgba(233,228,214,.35)"; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.arc(280,230,140,0,7); ctx.stroke();
+    // cornea: front (left) arc
+    arc(135,225,140,16, region==="cornea"?"#f0a840":"#6a7fc0");
+    // retina: back (right) inner arc
+    arc(-55,55,116,10, region==="retina"?"#f0a840":"#8a7ff0");
+    // lens
+    ctx.strokeStyle= region==="lens"?"#f0a840":"rgba(233,228,214,.6)"; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.ellipse(252,230,26,52,0,0,7); ctx.stroke();
+    // ciliary body: two short arcs near the front
+    arc(118,138,128,12, region==="ciliary"?"#f0a840":"#4fd1c5");
+    arc(222,242,128,12, region==="ciliary"?"#f0a840":"#4fd1c5");
+    // optic nerve stub
+    ctx.fillStyle="rgba(233,228,214,.4)"; ctx.fillRect(418,218,34,24);
+    label("cornea",52,86,168,140);
+    label("ciliary body",52,392,186,332);
+    label("lens",296,52,256,176);
+    label("retina",516,86,398,158);
+    label("sclera",516,392,392,322);
+    label("optic nerve",462,322,448,244);
+    ctx.fillStyle="rgba(233,228,214,.55)"; ctx.font="12px sans-serif";
+    ctx.fillText("the mole-rat eye — front at left", 120, 446);
+  }
+  function drawDots(spec){
+    if(!spec) return;
+    var r=rng(hash(region+method+(control?"c":"")));
+    var a=ANCHOR[region];
+    function scatter(n,col){
+      ctx.fillStyle=col;
+      for(var i=0;i<n;i++){
+        var x,y;
+        if(region==="lens"){ // dots sit on the sclera wall
+          var th=r()*Math.PI*2; x=280+138*Math.cos(th); y=230+138*Math.sin(th);
+        } else if(region==="ciliary"){
+          var cy=(i%2===0)?150:310; x=192+(r()-0.5)*36; y=cy+(r()-0.5)*30;
+        } else {
+          x=a[0]+(r()-0.5)*56; y=a[1]+(r()-0.5)*110;
+        }
+        ctx.beginPath(); ctx.arc(x,y,3.4,0,7); ctx.fill();
+      }
+    }
+    if(spec.blue) scatter(spec.blue,"#6aa9ff");
+    if(spec.orange) scatter(spec.orange,"#f08a40");
+    if(spec.teal) scatter(spec.teal,"#4fd1c5");
+  }
+  function drawPanel(){
+    var px0=570, px1=940, py0=56, py1=420;
+    ctx.strokeStyle="rgba(233,228,214,.18)"; ctx.lineWidth=1;
+    ctx.strokeRect(px0,py0,px1-px0,py1-py0);
+    ctx.fillStyle="rgba(233,228,214,.8)"; ctx.font="13px sans-serif";
+    var title= control ? "POSITIVE CONTROL — magnetotactic bacteria" : METHODS[method]+" — "+REGIONS[region];
+    ctx.fillText(title, px0+12, py0+22);
+    var f= control ? null : FINDINGS[region][method];
+    if(method==="pb"||method==="xfm"){
+      var spec= control ? (method==="pb"?{blue:10}:{orange:0,teal:10}) : f.dots;
+      var r=rng(hash("panel"+region+method+(control?"c":"")));
+      function pscatter(n,col){
+        ctx.fillStyle=col;
+        for(var i=0;i<n;i++){
+          var x=px0+24+r()*(px1-px0-48), y=py0+56+r()*220;
+          ctx.beginPath(); ctx.arc(x,y,4,0,7); ctx.fill();
+        }
+      }
+      if(spec.blue) pscatter(spec.blue,"#6aa9ff");
+      if(spec.orange) pscatter(spec.orange,"#f08a40");
+      if(spec.teal) pscatter(spec.teal,"#4fd1c5");
+      ctx.fillStyle="rgba(233,228,214,.65)"; ctx.font="12px sans-serif";
+      if(method==="pb") ctx.fillText("blue = iron (Prussian blue)", px0+12, py1-14);
+      else {
+        ctx.fillStyle="#f08a40"; ctx.fillText("● Fe + Ti/Cr — contamination", px0+12, py1-32);
+        ctx.fillStyle="#4fd1c5"; ctx.fillText("● Fe alone", px0+12, py1-14);
+      }
+    } else if(method==="qsm"){
+      var v= control ? 28 : f.ppb;
+      var xFor=function(ppb){ return 600+((ppb+250)/300)*300; };
+      ctx.strokeStyle="rgba(233,228,214,.35)"; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.moveTo(600,240); ctx.lineTo(900,240); ctx.stroke();
+      ctx.fillStyle="rgba(233,228,214,.55)"; ctx.font="12px sans-serif";
+      [-200,-100,0].forEach(function(t){
+        ctx.fillText(t+" ppb", xFor(t)-22, 264);
+        ctx.beginPath(); ctx.moveTo(xFor(t),232); ctx.lineTo(xFor(t),248); ctx.stroke();
+      });
+      ctx.strokeStyle="rgba(79,209,197,.6)"; ctx.setLineDash([4,4]);
+      ctx.beginPath(); ctx.moveTo(xFor(26),150); ctx.lineTo(xFor(26),330); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle="rgba(79,209,197,.85)"; ctx.fillText("20 sd crystals ≈ 26 ppb", xFor(26)-118, 140);
+      ctx.fillStyle= v>=0 ? "#f0a840" : "#6aa9ff";
+      ctx.beginPath(); ctx.moveTo(xFor(v),210); ctx.lineTo(xFor(v)-8,196); ctx.lineTo(xFor(v)+8,196); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(xFor(v),210); ctx.lineTo(xFor(v),330); ctx.stroke();
+      ctx.font="14px sans-serif";
+      ctx.fillText((v>0?"+":"")+v+" ppb", xFor(v)-34, 352);
+      ctx.fillStyle="rgba(233,228,214,.65)"; ctx.font="12px sans-serif";
+      ctx.fillText(control?"bacterial accumulations read positive":"negative = diamagnetic — no needle", px0+12, py1-14);
+    } else if(method==="qdm"){
+      ctx.strokeStyle="rgba(233,228,214,.35)"; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.moveTo(600,240); ctx.lineTo(900,240); ctx.stroke();
+      ctx.fillStyle="rgba(233,228,214,.65)"; ctx.font="12px sans-serif";
+      if(control){
+        for(var i=0;i<3;i++){
+          var dx=660+i*90;
+          ctx.strokeStyle="#f0a840"; ctx.lineWidth=2;
+          ctx.beginPath(); ctx.moveTo(dx,240); ctx.lineTo(dx,190); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(dx,190); ctx.lineTo(dx-7,204); ctx.lineTo(dx+7,204); ctx.closePath(); ctx.fillStyle="#f0a840"; ctx.fill();
+          ctx.beginPath(); ctx.moveTo(dx,240); ctx.lineTo(dx,290); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(dx,290); ctx.lineTo(dx-7,276); ctx.lineTo(dx+7,276); ctx.closePath(); ctx.fill();
+        }
+        ctx.fillStyle="rgba(233,228,214,.8)";
+        ctx.fillText("dipoles resolved — each bacterium a needle (~28 µT)", px0+12, 330);
+      } else if(f.qdm==="cornea"){
+        [[650,"M1 ~12 µT — structure too large"],[800,"M2 ~20 µT — on a fold"]].forEach(function(d){
+          ctx.strokeStyle="#8a8a8a"; ctx.lineWidth=2;
+          ctx.beginPath(); ctx.moveTo(d[0],240); ctx.lineTo(d[0],200); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(d[0],200); ctx.lineTo(d[0]-6,212); ctx.lineTo(d[0]+6,212); ctx.closePath(); ctx.fillStyle="#8a8a8a"; ctx.fill();
+          ctx.fillStyle="rgba(233,228,214,.65)"; ctx.fillText(d[1], d[0]-70, 180);
+        });
+        ctx.fillStyle="rgba(233,228,214,.8)";
+        ctx.fillText("two stray dipoles — both explained away. The iron lines: no signal.", px0+12, 330);
+      } else {
+        ctx.fillStyle="rgba(233,228,214,.8)";
+        ctx.fillText("flat baseline — no ferrimagnetic signal", px0+12, 330);
+      }
+    } else if(method==="tem"){
+      var cxp=755, cyp=230, cr=80;
+      ctx.strokeStyle="rgba(233,228,214,.35)"; ctx.lineWidth=1.5;
+      ctx.beginPath(); ctx.arc(cxp,cyp,cr,0,7); ctx.stroke();
+      var kind= control ? "chain" : f.inset;
+      if(kind==="chain"){
+        ctx.fillStyle="#e0658a";
+        for(var j=0;j<10;j++){ ctx.fillRect(cxp-55+j*12, cyp-7, 9, 14); }
+        ctx.fillStyle="rgba(233,228,214,.8)"; ctx.font="12px sans-serif";
+        ctx.fillText("magnetosome chain — ~20 crystals of ~50 nm", cxp-118, cyp+cr+22);
+      } else if(kind==="melanosomes"){
+        var r2=rng(hash("melanosomes"));
+        for(var k=0;k<9;k++){
+          ctx.fillStyle="rgba(90,60,70,.9)";
+          ctx.beginPath(); ctx.arc(cxp-50+r2()*100, cyp-50+r2()*100, 7+r2()*9, 0, 7); ctx.fill();
+          ctx.fillStyle="rgba(224,101,138,.8)";
+          ctx.beginPath(); ctx.arc(cxp-50+r2()*100, cyp-50+r2()*100, 2.5, 0, 7); ctx.fill();
+        }
+        ctx.fillStyle="rgba(233,228,214,.8)"; ctx.font="12px sans-serif";
+        ctx.fillText("iron spread through pigment granules — melanosomes", cxp-132, cyp+cr+22);
+      } else if(kind==="na"){
+        ctx.fillStyle="rgba(233,228,214,.65)"; ctx.font="13px sans-serif";
+        ctx.fillText("not the target of this", cxp-72, cyp-6);
+        ctx.fillText("instrument — see the text", cxp-72, cyp+14);
+      } else {
+        ctx.fillStyle="rgba(233,228,214,.65)"; ctx.font="12px sans-serif";
+        ctx.fillText("empty field — no chains, no crystals", cxp-100, cyp+cr+22);
+      }
+    }
+  }
+  function drawBacteria(){
+    ctx.fillStyle="rgba(233,228,214,.8)"; ctx.font="13px sans-serif";
+    ctx.fillText("Paramagnetospirillum magnetotacticum — the positive control", 90, 60);
+    for(var b=0;b<3;b++){
+      var by=130+b*110;
+      ctx.strokeStyle="rgba(233,228,214,.5)"; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.ellipse(280,by,120,26,0,0,7); ctx.stroke();
+      ctx.fillStyle="#e0658a";
+      for(var j=0;j<12;j++){ ctx.fillRect(190+j*15, by-6, 10, 12); }
+    }
+    ctx.fillStyle="rgba(233,228,214,.55)"; ctx.font="12px sans-serif";
+    ctx.fillText("each rod carries a chain of single-domain magnetite — every instrument below sees it", 90, 446);
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    if(control){ drawBacteria(); }
+    else { drawEye(); drawDots(FINDINGS[region][method].dots); }
+    drawPanel();
+  }
+  function tally(){
+    var n=Object.keys(searched).length;
+    var out=" <span style=\"color:var(--ink-dim)\">Rooms searched: <b>"+n+" / 20</b> · Magnetite found: <b>0</b></span>";
+    if(n>=20) out+=" — <b>every room searched. The eye is empty.</b>";
+    return out;
+  }
+  function readout(){
+    var out;
+    if(control){
+      out="<b>Positive control — magnetotactic bacteria × "+METHODS[method]+"</b> — "+CONTROL[method]+tally();
+    } else {
+      searched[region+":"+method]=true;
+      out="<b>"+REGIONS[region]+" × "+METHODS[method]+"</b> — "+FINDINGS[region][method].t+tally();
+    }
+    $("moleReadout").innerHTML=out;
+  }
+  document.querySelectorAll("#moleRegion [data-region]").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll("#moleRegion [data-region]").forEach(function(x){x.classList.remove("active");});
+      b.classList.add("active"); region=b.dataset.region; draw(); readout();
+    });
+  });
+  document.querySelectorAll("#moleMethod [data-method]").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll("#moleMethod [data-method]").forEach(function(x){x.classList.remove("active");});
+      b.classList.add("active"); method=b.dataset.method; draw(); readout();
+    });
+  });
+  $("moleControl").addEventListener("click",function(){
+    control=!control;
+    this.textContent= control ? "✓ positive control on — back to the mole-rat eye" : "🦠 positive control: magnetotactic bacteria";
+    this.classList.toggle("active",control);
+    $("moleRegion").style.opacity= control ? "0.45" : "1";
+    draw(); readout();
+  });
+  draw(); readout();
+})();
+// ============ Exhibit XIV: the amplifier ============
+// All numbers from Hore, PNAS 123(8) e2524093123 (2026), unless marked schematic.
+(function(){
+  // ---- shared model ----
+  var B12 = 4;            // mT, Lorentzian half-width, Eq. 2
+  var PHI0 = 0.73, PHIINF = 0.48; // triplet yield at zero / infinite field
+  function phiT(B){ return PHIINF + (PHI0-PHIINF)*B12*B12/(B*B+B12*B12); } // B in mT
+  // Dipole geometry: pool at r = 4R; fringing field k = 3.14 mT, so the total field
+  // at the pool spans 3.14-6.28 mT at Earth field (paper, Results).
+  var K = 3.14;
+  function hybridRaw(B0){ return phiT(Math.abs(B0-K)) - phiT(B0+2*K); } // B0 in mT
+  var HYB_SCALE = 0.030 / hybridRaw(0.05); // anchor: Delta-Phi = 0.030 at Earth field (Fig. 3F, R = 50 nm)
+  function hybridDelta(B0){ return hybridRaw(B0)*HYB_SCALE; }
+  // Standard model: SCHEMATIC saturating shape after Fig. 4A, anchored at the one
+  // number the paper states for it: anisotropy 8.5e-5 at 50 uT (14-spin simulation).
+  function stdDelta(B0){ return 8.5e-5 * (B0/(B0+B12)) / (0.05/(0.05+B12)); }
+  function fmtSci(x){
+    if(x===0) return "0";
+    if(x>=0.01) return x.toFixed(3);
+    if(x>=0.001) return x.toFixed(4);
+    var e=Math.floor(Math.log10(x)), m=x/Math.pow(10,e);
+    var sup="⁰¹²³⁴⁵⁶⁷⁸⁹";
+    var expStr=String(e).split("").map(function(c){ return c==="-" ? "⁻" : sup[+c]; }).join("");
+    return m.toFixed(1)+"×10"+expStr;
+  }
+  function fmtB(B0){ // B0 in mT -> human label
+    if(B0<1) return Math.round(B0*1000)+" µT";
+    return (Math.round(B0*10)/10)+" mT";
+  }
+
+  // ---- Interactive A: turn the amplifier (geometry) ----
+  var cv=$("hybridCanvas"), ctx=cv.getContext("2d"), W=cv.width, H=cv.height;
+  var theta=0, R=50, magnify=false, B0=0.05;
+  var MS=4.8e5; // A/m, saturation magnetization of magnetite
+  function muFA(Rnm){ // dipole moment in fA m^2 for a sphere of radius Rnm
+    return (4*Math.PI/3)*Math.pow(Rnm*1e-9,3)*MS/1e-15;
+  }
+  function alignRatio(Rnm){ // mu*B0 / kT at 50 uT, 40 C
+    return muFA(Rnm)*1e-15*50e-6/(1.380649e-23*313.15);
+  }
+  var GAIN_PTS=[[20,4.9],[30,34],[40,140],[50,350],[79,1000]]; // paper Fig. 3F values; 79 nm = mu > 1 fA m^2 plateau
+  function gainAt(Rnm){
+    if(Rnm<=GAIN_PTS[0][0]) return GAIN_PTS[0][1];
+    for(var i=1;i<GAIN_PTS.length;i++){
+      if(Rnm<=GAIN_PTS[i][0]){
+        var a=GAIN_PTS[i-1], b=GAIN_PTS[i];
+        var t=(Math.log(Rnm)-Math.log(a[0]))/(Math.log(b[0])-Math.log(a[0]));
+        return Math.exp(Math.log(a[1])+(Math.log(b[1])-Math.log(a[1]))*t);
+      }
+    }
+    return 1000;
+  }
+  function totalFieldAt(thDeg){ // |B0 + B_fringe| at the pool, mT; B0 = 50 uT
+    var th=thDeg*Math.PI/180, b0=0.05;
+    var fx=K*2*Math.cos(th), fy=-K*Math.sin(th); // fringing field components (r-hat = x)
+    var tx=b0*Math.cos(th)+fx, ty=b0*Math.sin(th)+fy;
+    return Math.sqrt(tx*tx+ty*ty);
+  }
+  function drawGeom(){
+    ctx.clearRect(0,0,W,H);
+    var cx=250, cy=230;
+    var th=theta*Math.PI/180;
+    var dist=150+R*1.2;              // pool distance from crystal centre, px
+    var px=cx+dist, py=cy;           // pool centre
+    var cr=18+R*0.35;                // drawn crystal radius, px
+    // Earth field: green arrows across the scene at angle theta
+    ctx.strokeStyle="#7fb069"; ctx.lineWidth=2; ctx.fillStyle="#7fb069";
+    ctx.globalAlpha=0.55;
+    for(var i=0;i<5;i++){
+      var gx=70+i*170, gy=70;
+      var dx=Math.cos(th)*46, dy=Math.sin(th)*46;
+      ctx.beginPath(); ctx.moveTo(gx,gy); ctx.lineTo(gx+dx,gy+dy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(gx+dx,gy+dy);
+      ctx.lineTo(gx+dx-Math.cos(th-0.45)*10,gy+dy-Math.sin(th-0.45)*10);
+      ctx.lineTo(gx+dx-Math.cos(th+0.45)*10,gy+dy-Math.sin(th+0.45)*10);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    ctx.font="13px Georgia, serif";
+    ctx.fillStyle="#7fb069";
+    ctx.fillText("Earth's field B₀ = 50 µT", 70, 52);
+    // axis r (crystal -> pool)
+    ctx.strokeStyle="rgba(255,255,255,0.25)"; ctx.setLineDash([4,5]); ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(px,py); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle="rgba(255,255,255,0.55)"; ctx.font="12px Georgia, serif";
+    ctx.fillText("r ≈ 4R", cx+dist/2-14, cy-10);
+    // pool: cryptochromes as dots
+    ctx.fillStyle="#e8b64c";
+    var k, dot;
+    for(k=0;k<26;k++){
+      var a=k*2.39996, rr=6+((k*37)%29); // deterministic scatter
+      ctx.beginPath(); ctx.arc(px+Math.cos(a)*rr, py+Math.sin(a)*rr, 3, 0, 2*Math.PI); ctx.fill();
+    }
+    ctx.strokeStyle="rgba(232,182,76,0.5)"; ctx.beginPath(); ctx.arc(px,py,38,0,2*Math.PI); ctx.stroke();
+    ctx.fillStyle="#e8b64c"; ctx.font="13px Georgia, serif";
+    ctx.fillText("CRY4a pool", px-34, py+58);
+    // fringing field at the pool (blue): vector sum direction
+    var fx=K*2*Math.cos(th), fy=-K*Math.sin(th);
+    var fl=Math.sqrt(fx*fx+fy*fy);
+    var ux=fx/fl, uy=fy/fl;
+    ctx.strokeStyle="#6ea8d8"; ctx.lineWidth=2.5;
+    ctx.beginPath(); ctx.moveTo(px-ux*52,py-uy*52); ctx.lineTo(px+ux*52,py+uy*52); ctx.stroke();
+    ctx.fillStyle="#6ea8d8";
+    ctx.beginPath(); ctx.moveTo(px+ux*52,py+uy*52);
+    ctx.lineTo(px+ux*52-ux*12-uy*6,py+uy*52-uy*12+ux*6);
+    ctx.lineTo(px+ux*52-ux*12+uy*6,py+uy*52-uy*12-ux*6);
+    ctx.closePath(); ctx.fill();
+    ctx.fillText("fringing field ≈ "+(Math.round(fl*100)/100)+" mT", px-58, py-52);
+    // crystal
+    ctx.fillStyle="#2b2f36"; ctx.strokeStyle="#c9c9c9"; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.arc(cx,cy,cr,0,2*Math.PI); ctx.fill(); ctx.stroke();
+    // dipole arrow through the crystal, aligned with B0
+    ctx.strokeStyle="#6ea8d8"; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(cx-Math.cos(th)*(cr+16),cy-Math.sin(th)*(cr+16));
+    ctx.lineTo(cx+Math.cos(th)*(cr+16),cy+Math.sin(th)*(cr+16)); ctx.stroke();
+    ctx.fillStyle="#6ea8d8";
+    var ax=cx+Math.cos(th)*(cr+16), ay=cy+Math.sin(th)*(cr+16);
+    ctx.beginPath(); ctx.moveTo(ax,ay);
+    ctx.lineTo(ax-Math.cos(th-0.45)*12,ay-Math.sin(th-0.45)*12);
+    ctx.lineTo(ax-Math.cos(th+0.45)*12,ay-Math.sin(th+0.45)*12);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle="#e8e8e8"; ctx.font="13px Georgia, serif";
+    ctx.fillText("magnetite crystal, R = "+R+" nm", cx-78, cy+cr+26);
+    ctx.fillStyle="rgba(255,255,255,0.55)"; ctx.font="12px Georgia, serif";
+    ctx.fillText("θ = "+theta+"°", cx+cr+22, cy-cr-8);
+    // yield bar: Phi_T from 0.48 to 0.73 with marker at current total field
+    var bx=70, bw=W-140, by=H-46;
+    ctx.fillStyle="rgba(255,255,255,0.55)"; ctx.font="12px Georgia, serif";
+    ctx.fillText("triplet yield Φ_T at the pool — 0.48 (strong field) to 0.73 (no field)", bx, by-24);
+    var grd=ctx.createLinearGradient(bx,0,bx+bw,0);
+    grd.addColorStop(0,"#e8b64c"); grd.addColorStop(1,"#5a5a5a");
+    ctx.fillStyle=grd; ctx.fillRect(bx,by,bw,10);
+    var Bt=totalFieldAt(theta);
+    var frac=(phiT(Bt)-PHIINF)/(PHI0-PHIINF); // 1 at no field, 0 at infinite field
+    var mx=bx+bw*(1-frac);
+    ctx.fillStyle="#fff"; ctx.beginPath(); ctx.arc(mx,by+5,6,0,2*Math.PI); ctx.fill();
+    ctx.fillStyle="#fff"; ctx.font="12px Georgia, serif";
+    ctx.fillText("Φ_T = "+phiT(Bt).toFixed(3)+" at "+Bt.toFixed(2)+" mT", Math.min(Math.max(mx-70,bx),bx+bw-150), by+28);
+  }
+  function readoutGeom(){
+    var mu=muFA(R), ar=alignRatio(R), g=gainAt(R);
+    var Bt=totalFieldAt(theta);
+    var Bpar=totalFieldAt(0), Bperp=totalFieldAt(90);
+    var swing=hybridDelta(0.05);
+    var align = ar>=1
+      ? "<b>μB/kT = "+ar.toFixed(1)+" — the crystal holds its alignment.</b>"
+      : "<span class=\"warn\"><b>μB/kT = "+ar.toFixed(2)+" — thermal motion wins; the crystal tumbles, no alignment, no amplifier.</b></span>";
+    var expGain = (R===50) ? " (~×80 from the measured 8% effect in robin CRY4a)" : "";
+    $("hybridReadout").innerHTML =
+      "<b>R = "+R+" nm · μ = "+mu.toFixed(2)+" fA·m²</b> — "+align+
+      " Gain over the standard model: <b>×"+Math.round(g)+"</b> by simulation"+expGain+"."+
+      " At θ = "+theta+"° the pool sees <b>"+Bt.toFixed(2)+" mT</b>, Φ_T = "+phiT(Bt).toFixed(3)+
+      ". Over the full swing the pool's field runs <b>"+Bperp.toFixed(2)+" → "+Bpar.toFixed(2)+" mT</b> and the yield swings by <b>ΔΦ_T = "+swing.toFixed(3)+"</b> — the standard model's whole directional signal at Earth's field is 0.000085.";
+  }
+  $("hybridTheta").addEventListener("input",function(){
+    theta=+this.value; $("hybridThetaVal").textContent=theta+"°"; drawGeom(); readoutGeom();
+  });
+  $("hybridR").addEventListener("input",function(){
+    R=+this.value; $("hybridRVal").textContent=R+" nm"; drawGeom(); readoutGeom();
+  });
+
+  // ---- Interactive B: the peak vs the plateau ----
+  var cv2=$("hybridCurve"), cx2=cv2.getContext("2d"), W2=cv2.width, H2=cv2.height;
+  var X0=64, X1=W2-30, Y0=34, Y1=H2-56, YMAX=0.08;
+  function xFor(B0mT){ // log axis, 0.05 to 10 mT
+    return X0+(Math.log10(B0mT)-Math.log10(0.05))/(Math.log10(10)-Math.log10(0.05))*(X1-X0);
+  }
+  function yFor(v){ return Y1-(v/YMAX)*(Y1-Y0); }
+  function drawCurve(){
+    cx2.clearRect(0,0,W2,H2);
+    // peak band 3-4 mT
+    cx2.fillStyle="rgba(232,182,76,0.10)";
+    cx2.fillRect(xFor(3),Y0,xFor(4)-xFor(3),Y1-Y0);
+    cx2.fillStyle="rgba(232,182,76,0.85)"; cx2.font="12px Georgia, serif";
+    cx2.fillText("hybrid peak: 3–4 mT", xFor(3)-14, Y0+14);
+    // axes
+    cx2.strokeStyle="rgba(255,255,255,0.35)"; cx2.lineWidth=1;
+    cx2.beginPath(); cx2.moveTo(X0,Y1); cx2.lineTo(X1,Y1); cx2.moveTo(X0,Y0); cx2.lineTo(X0,Y1); cx2.stroke();
+    cx2.fillStyle="rgba(255,255,255,0.65)"; cx2.font="12px Georgia, serif";
+    [0.05,0.1,0.5,1,4,10].forEach(function(b){
+      var x=xFor(b);
+      cx2.beginPath(); cx2.moveTo(x,Y1); cx2.lineTo(x,Y1+5); cx2.stroke();
+      cx2.fillText(b<1?(b*1000)+" µT":b+" mT", x-16, Y1+20);
+    });
+    cx2.fillText("ΔΦ_T (directional signal)", 8, 16);
+    cx2.fillText("0.08", X0-34, Y0+4);
+    cx2.fillText("0.04", X0-34, yFor(0.04)+4);
+    cx2.fillText("0", X0-20, Y1+4);
+    // Earth-field marker
+    cx2.strokeStyle="rgba(127,176,105,0.7)"; cx2.setLineDash([3,4]);
+    cx2.beginPath(); cx2.moveTo(xFor(0.05),Y0); cx2.lineTo(xFor(0.05),Y1); cx2.stroke();
+    cx2.setLineDash([]);
+    cx2.fillStyle="#7fb069"; cx2.fillText("Earth's field", xFor(0.05)+4, Y0+14);
+    // hybrid curve
+    cx2.strokeStyle="#e8b64c"; cx2.lineWidth=2.5; cx2.beginPath();
+    for(var i=0;i<=200;i++){
+      var b=0.05*Math.pow(200,i/200), v=hybridDelta(b);
+      var x=xFor(b), y=yFor(Math.min(v,YMAX));
+      if(i===0) cx2.moveTo(x,y); else cx2.lineTo(x,y);
+    }
+    cx2.stroke();
+    cx2.fillStyle="#e8b64c"; cx2.fillText("hybrid (peaked)", xFor(0.6), yFor(hybridDelta(0.6))-10);
+    // standard curve (schematic, dashed); magnified x35 when toggled — enough to
+    // see its saturating shape across 0.05-2 mT without leaving the frame at once
+    var mag=magnify?35:1;
+    cx2.strokeStyle="#6ea8d8"; cx2.lineWidth=2; cx2.setLineDash([6,4]); cx2.beginPath();
+    var started=false;
+    for(var j=0;j<=200;j++){
+      var b2=0.05*Math.pow(200,j/200), v2=stdDelta(b2)*mag;
+      if(v2>YMAX) { if(started) break; else continue; }
+      var x2=xFor(b2), y2=yFor(v2);
+      if(!started){ cx2.moveTo(x2,y2); started=true; } else cx2.lineTo(x2,y2);
+    }
+    cx2.stroke(); cx2.setLineDash([]);
+    cx2.fillStyle="#6ea8d8";
+    cx2.fillText(magnify?"standard ×35 (schematic)":"standard (schematic) — a flat line at this scale", xFor(0.07), yFor(0.062));
+    // slider marker
+    var mx=xFor(B0);
+    cx2.strokeStyle="rgba(255,255,255,0.7)"; cx2.lineWidth=1;
+    cx2.beginPath(); cx2.moveTo(mx,Y0); cx2.lineTo(mx,Y1); cx2.stroke();
+    cx2.fillStyle="#e8b64c"; cx2.beginPath(); cx2.arc(mx,yFor(Math.min(hybridDelta(B0),YMAX)),5,0,2*Math.PI); cx2.fill();
+    cx2.fillStyle="#6ea8d8"; cx2.beginPath(); cx2.arc(mx,yFor(Math.min(stdDelta(B0)*mag,YMAX)),5,0,2*Math.PI); cx2.fill();
+  }
+  function readoutCurve(){
+    var h=hybridDelta(B0), s=stdDelta(B0);
+    var extra = magnify
+      ? " Magnified ×35, the standard's saturating rise is visible up to ~2 mT — past that it leaves the frame while the hybrid turns down. That divergence <i>is</i> the test."
+      : " At this scale the standard model is a flat line at the bottom — that invisibility is the problem the hybrid solves.";
+    $("hybridCurveReadout").innerHTML =
+      "<b>B₀ = "+fmtB(B0)+"</b> — hybrid ΔΦ_T = <b>"+h.toFixed(4)+"</b> · standard ΔΦ_T = <b>"+fmtSci(s)+"</b> · gain here: <b>×"+Math.round(h/s)+"</b>."+extra+
+      " At Earth's field the hybrid reads 0.030 against the standard's 0.000085 — the paper's 350-fold gain.";
+  }
+  $("hybridB0").addEventListener("input",function(){
+    B0=0.05*Math.pow(200,+this.value/100);
+    $("hybridB0Val").textContent=fmtB(B0);
+    drawCurve(); readoutCurve();
+  });
+  $("hybridMagnify").addEventListener("click",function(){
+    magnify=!magnify;
+    this.textContent= magnify ? "✓ standard magnified ×35 — show true scale" : "×35 — magnify the standard model";
+    this.classList.toggle("active",magnify);
+    drawCurve(); readoutCurve();
+  });
+
+  // ---- Interactive C: the pulse test ----
+  var PULSE={
+    standard:"<b>Standard radical-pair sensor — no effect.</b> There is nothing magnetic to remagnetize; the pulse test was designed to catch magnetite, and a radical-pair sensor has none.",
+    chain:"<b>Chain magnetite sensor — deflected for hours.</b> The pulse remagnetizes the chain; the torque transducer reads the wrong direction until the chain re-forms. (Wiltschko et al., <i>Experientia</i> 1994.)",
+    hybrid:"<b>Hybrid sensor — no effect.</b> The single crystal's moment inverts — and then the crystal rotates back into Earth's field within ~200 µs. Net change: zero. <b>The pulse test cannot tell the hybrid from the standard model.</b>"
+  };
+  document.querySelectorAll("#hybridPulse [data-pulse]").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll("#hybridPulse [data-pulse]").forEach(function(x){x.classList.remove("active");});
+      b.classList.add("active");
+      $("hybridPulseReadout").innerHTML=PULSE[b.dataset.pulse];
+    });
+  });
+
+  drawGeom(); readoutGeom(); drawCurve(); readoutCurve();
+})();
+// ============ Exhibit XV: the split ============
+// All facts from Smith, Tallapudi, Denton & Kattnig, arXiv:2505.01519 (2025).
+// The curves are SCHEMATIC: shapes after the paper's Figs. 2-4, in normalized
+// units (triplet-born, chi=0 Zeno peak = 1.0). The paper reports heatmaps, not
+// single anchor numbers, so no curve is the paper's data.
+(function(){
+  var pair="singlet", chiDeg=45, kb=1000, relax=false;
+  var sup="⁰¹²³⁴⁵⁶⁷⁸⁹";
+  function fmtPow10(e){ // e.g. 3 -> "10³"
+    return "10"+String(e).split("").map(function(c){ return c==="-" ? "⁻" : sup[+c]; }).join("");
+  }
+  function fmtKb(v){ // v in µs^-1
+    if(v>=1000 || v<0.01){
+      var e=Math.floor(Math.log10(v)), m=v/Math.pow(10,e);
+      return m.toFixed(1)+"×"+fmtPow10(e)+" µs⁻¹";
+    }
+    return (Math.round(v*100)/100)+" µs⁻¹";
+  }
+  function gauss(x,mu,sig){ return Math.exp(-Math.pow((x-mu)/sig,2)); }
+  function s2(){ var c=chiDeg*Math.PI/180; return Math.sin(c)*Math.sin(c); }
+  // ---- schematic model ----
+  function base(x){ // chi = 0: triplet-born already has the Zeno band; singlet-born is flat
+    if(pair==="triplet") return 0.18*gauss(x,0,1.0) + 1.0*gauss(x,3,1.6);
+    return 0.10*gauss(x,0,0.9);
+  }
+  function cisp(x){
+    var s=s2();
+    var v=base(x) + (pair==="triplet" ? 0.5 : 0.95)*s*gauss(x,3,1.6);
+    if(pair==="singlet") v += 0.35*s*gauss(x,-1.5,0.7)*(relax?0.1:1); // fragile symmetric-rate bump
+    return v;
+  }
+  function cisc(x){
+    var s=s2();
+    if(pair==="triplet") return base(x)*(1-0.35*s) + 0.05*s*gauss(x,3,1.6);
+    return base(x) + 0.09*s*gauss(x,3,1.6); // gains ~10x smaller than CISP
+  }
+  function rel(v){ return relax ? v*0.5 : v; } // RFR at gamma = 1 µs^-1 halves the signal
+
+  // ---- Interactive A: the two CISSes ----
+  var cv=$("splitCanvas"), ctx=cv.getContext("2d"), W=cv.width, H=cv.height;
+  var X0=64, X1=W-30, Y0=30, Y1=H-56, YMAX=1.6;
+  function xFor(k){ return X0+(Math.log10(k)+3)/9*(X1-X0); } // 1e-3 .. 1e6
+  function yFor(v){ return Y1-(Math.min(v,YMAX)/YMAX)*(Y1-Y0); }
+  function drawCurve(){
+    ctx.clearRect(0,0,W,H);
+    // Zeno band 1e2 .. 1e6
+    ctx.fillStyle="rgba(232,182,76,0.08)";
+    ctx.fillRect(xFor(100),Y0,xFor(1e6)-xFor(100),Y1-Y0);
+    ctx.fillStyle="rgba(232,182,76,0.85)"; ctx.font="12px Georgia, serif";
+    ctx.fillText("Zeno band — k_b ≫ k_f", xFor(100)+6, Y0+14);
+    // axes
+    ctx.strokeStyle="rgba(255,255,255,0.35)"; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(X0,Y1); ctx.lineTo(X1,Y1); ctx.moveTo(X0,Y0); ctx.lineTo(X0,Y1); ctx.stroke();
+    ctx.fillStyle="rgba(255,255,255,0.65)"; ctx.font="12px Georgia, serif";
+    [1e-3,1e-2,1e-1,1,10,100,1e3,1e4,1e5,1e6].forEach(function(k){
+      var x=xFor(k);
+      ctx.beginPath(); ctx.moveTo(x,Y1); ctx.lineTo(x,Y1+5); ctx.stroke();
+      var e=Math.round(Math.log10(k));
+      ctx.fillText("10"+(e<0?"⁻":"")+sup[Math.abs(e)], x-8, Y1+20);
+    });
+    ctx.fillText("k_b (µs⁻¹, log scale) · k_f fixed at 1 µs⁻¹", X0, H-8);
+    ctx.fillText("ΔΦ_b — directional signal (schematic units)", 8, 16);
+    ctx.fillText("1.5", X0-30, yFor(1.5)+4);
+    ctx.fillText("1.0", X0-30, yFor(1.0)+4);
+    ctx.fillText("0.5", X0-30, yFor(0.5)+4);
+    ctx.fillText("0", X0-20, Y1+4);
+    // k_f marker (symmetric rates)
+    ctx.strokeStyle="rgba(127,176,105,0.7)"; ctx.setLineDash([3,4]);
+    ctx.beginPath(); ctx.moveTo(xFor(1),Y0); ctx.lineTo(xFor(1),Y1); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle="#7fb069"; ctx.fillText("k_b = k_f", xFor(1)+4, Y0+14);
+    // curves
+    function plot(fn,color,dash){
+      ctx.strokeStyle=color; ctx.lineWidth=2.5; ctx.setLineDash(dash||[]);
+      ctx.beginPath();
+      for(var i=0;i<=240;i++){
+        var k=Math.pow(10,-3+9*i/240), v=rel(fn(Math.log10(k)));
+        var x=xFor(k), y=yFor(v);
+        if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+    plot(base,"#9a9a9a");
+    plot(cisp,"#e8b64c");
+    plot(cisc,"#d96a6a");
+    // legend (bottom right — the curves fall to ~0 there)
+    ctx.font="12px Georgia, serif";
+    ctx.fillStyle="#9a9a9a"; ctx.fillText("— no CISS (χ = 0)", X1-330, Y1-64);
+    ctx.fillStyle="#e8b64c"; ctx.fillText("— CISP · polarization", X1-330, Y1-48);
+    ctx.fillStyle="#d96a6a"; ctx.fillText("— CISC · coherence only", X1-330, Y1-32);
+    // kb marker
+    var mx=xFor(kb);
+    ctx.strokeStyle="rgba(255,255,255,0.7)"; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(mx,Y0); ctx.lineTo(mx,Y1); ctx.stroke();
+    ctx.fillStyle="#9a9a9a"; ctx.beginPath(); ctx.arc(mx,yFor(rel(base(Math.log10(kb)))),5,0,2*Math.PI); ctx.fill();
+    ctx.fillStyle="#e8b64c"; ctx.beginPath(); ctx.arc(mx,yFor(rel(cisp(Math.log10(kb)))),5,0,2*Math.PI); ctx.fill();
+    ctx.fillStyle="#d96a6a"; ctx.beginPath(); ctx.arc(mx,yFor(rel(cisc(Math.log10(kb)))),5,0,2*Math.PI); ctx.fill();
+  }
+  function verdict(){
+    var x=Math.log10(kb), s=s2();
+    var b=rel(base(x)), p=rel(cisp(x)), c=rel(cisc(x));
+    var out="<b>k_b = "+fmtKb(kb)+" · χ = "+chiDeg+"°</b> — no CISS ΔΦ_b = <b>"+b.toFixed(2)+"</b> · CISP = <b>"+p.toFixed(2)+"</b> · CISC = <b>"+c.toFixed(2)+"</b>";
+    if(relax) out+=" (relaxation halves all three — the split survives, quieter).";
+    var gainP=p-b, gainC=c-b, ratio=gainP>0.005 ? (gainP/Math.max(gainC,0.001)) : 0;
+    if(chiDeg<20){
+      out+=" <b>χ is small — the three curves nearly coincide.</b> The split only shows when the chirality is strong; turn χ up.";
+    } else if(x<1){
+      if(pair==="singlet" && s>0.4 && !relax && x>=-2.5){
+        out+=" <b>The fragile bump:</b> at near-symmetric rates the CISP gain lives only at long lifetimes (k_b, k_f &lt; 0.1 µs⁻¹) — turn relaxation on and watch it nearly vanish. That is the paper's own warning about this regime.";
+      } else {
+        out+=" <b>Near-symmetric rates — the Zeno band is far to the right.</b> Nothing switches on here; the compass needs k_b ≫ k_f.";
+      }
+    } else if(x<=5){
+      if(pair==="singlet"){
+        out+=" <b>Polarization switches the Zeno effect on.</b> The singlet-born pair had nothing at χ = 0; at this χ, CISP reads "+p.toFixed(2)+" against CISC's "+c.toFixed(2)+" — the coherence gain is ~"+Math.round(ratio)+"× smaller. One kind of CISS opens the door; the other knocks.";
+      } else {
+        out+=" <b>The Zeno effect was already here at χ = 0.</b> Polarization lifts the band to "+p.toFixed(2)+"; coherence drags it to "+c.toFixed(2)+", below the no-CISS curve. The same handedness, opposite signs — the starting state decides what the chirality is for.";
+      }
+    } else {
+      out+=" <b>Past the band — recombination so fast the pair never lives long enough to feel the field.</b> All three curves fall together; no CISS rescues it.";
+    }
+    return out;
+  }
+  function readout(){ $("splitReadout").innerHTML=verdict(); }
+  document.querySelectorAll("#splitPair [data-pair]").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll("#splitPair [data-pair]").forEach(function(x){x.classList.remove("active");});
+      b.classList.add("active");
+      pair=b.dataset.pair;
+      drawCurve(); readout();
+    });
+  });
+  $("splitChi").addEventListener("input",function(){
+    chiDeg=+this.value; $("splitChiVal").textContent=chiDeg+"°";
+    drawCurve(); readout(); drawBorn();
+  });
+  $("splitKb").addEventListener("input",function(){
+    kb=Math.pow(10,(+this.value)/10);
+    $("splitKbVal").textContent=fmtKb(kb);
+    drawCurve(); readout();
+  });
+  $("splitRelax").addEventListener("click",function(){
+    relax=!relax;
+    this.textContent= relax ? "✓ relaxation on (γ = 1 µs⁻¹) — show it off" : "relaxation off (γ = 0)";
+    this.classList.toggle("active",relax);
+    drawCurve(); readout(); drawBorn();
+  });
+
+  // ---- Interactive B: what the pair is born as ----
+  var cv2=$("splitBorn"), cx2=cv2.getContext("2d"), W2=cv2.width, H2=cv2.height;
+  function arrow(x,y,dx,dy,color){
+    cx2.strokeStyle=color; cx2.fillStyle=color; cx2.lineWidth=2.5;
+    cx2.beginPath(); cx2.moveTo(x,y); cx2.lineTo(x+dx,y+dy); cx2.stroke();
+    var a=Math.atan2(dy,dx);
+    cx2.beginPath(); cx2.moveTo(x+dx,y+dy);
+    cx2.lineTo(x+dx-Math.cos(a-0.45)*9,y+dy-Math.sin(a-0.45)*9);
+    cx2.lineTo(x+dx-Math.cos(a+0.45)*9,y+dy-Math.sin(a+0.45)*9);
+    cx2.closePath(); cx2.fill();
+  }
+  function drawBorn(){
+    cx2.clearRect(0,0,W2,H2);
+    var s=s2(), aligned=Math.round(8*s);
+    // --- left panel: CISP ---
+    var L0=60, mid=W2/2;
+    cx2.fillStyle="#e8b64c"; cx2.font="15px Georgia, serif";
+    cx2.fillText("CISP — polarization", L0, 28);
+    cx2.fillStyle="rgba(255,255,255,0.65)"; cx2.font="12px Georgia, serif";
+    cx2.fillText("born with triplet character", L0, 48);
+    var i, px, py=150;
+    for(i=0;i<8;i++){
+      px=L0+20+i*42;
+      if(i<aligned){ arrow(px,py-34,0,-30,"#e8b64c"); arrow(px+16,py-34,0,-30,"#e8b64c"); }
+      else { arrow(px,py-34,0,-30,"#9a9a9a"); arrow(px+16,py-34,0,30,"#9a9a9a"); }
+    }
+    cx2.fillStyle="rgba(255,255,255,0.55)"; cx2.font="12px Georgia, serif";
+    cx2.fillText("8 pairs at birth — "+aligned+" of 8 aligned (triplet), "+(8-aligned)+" singlet", L0, py+30);
+    // polarization bar
+    cx2.fillStyle="rgba(255,255,255,0.2)"; cx2.fillRect(L0,py+48,300,12);
+    cx2.fillStyle="#e8b64c"; cx2.fillRect(L0,py+48,300*s,12);
+    cx2.fillStyle="rgba(255,255,255,0.65)";
+    cx2.fillText("net polarization ∝ sin²χ = "+(Math.round(s*100))+"%  (schematic)", L0, py+80);
+    // --- right panel: CISC ---
+    var R0=mid+40;
+    cx2.fillStyle="#d96a6a"; cx2.font="15px Georgia, serif";
+    cx2.fillText("CISC — coherence only", R0, 28);
+    cx2.fillStyle="rgba(255,255,255,0.65)"; cx2.font="12px Georgia, serif";
+    cx2.fillText("born in superposition — sloshing, never settled", R0, 48);
+    for(i=0;i<8;i++){
+      px=R0+20+i*42;
+      cx2.globalAlpha=0.45; arrow(px,py-34,0,-30,"#d96a6a"); arrow(px+16,py-34,0,30,"#d96a6a");
+      cx2.globalAlpha=1;
+      // curved double-headed arc: the slosh
+      cx2.strokeStyle="rgba(217,106,106,0.8)"; cx2.lineWidth=1.5;
+      cx2.beginPath(); cx2.arc(px+8,py-20,16,Math.PI*1.15,Math.PI*1.85); cx2.stroke();
+      cx2.beginPath(); cx2.moveTo(px+8-13,py-26); cx2.lineTo(px+8-19,py-20); cx2.lineTo(px+8-13,py-14); cx2.stroke();
+      cx2.beginPath(); cx2.moveTo(px+8+13,py-26); cx2.lineTo(px+8+19,py-20); cx2.lineTo(px+8+13,py-14); cx2.stroke();
+    }
+    cx2.fillStyle="rgba(255,255,255,0.55)"; cx2.font="12px Georgia, serif";
+    cx2.fillText("8 pairs at birth — all 8 in superposition, net polarization 0", R0, py+30);
+    cx2.fillStyle="rgba(255,255,255,0.2)"; cx2.fillRect(R0,py+48,300,12);
+    cx2.fillStyle="#d96a6a"; cx2.fillRect(R0,py+48,300*Math.sin(chiDeg*Math.PI/180),12);
+    cx2.fillStyle="rgba(255,255,255,0.65)";
+    cx2.fillText("coherence: present at any χ > 0 — polarization: 0  (schematic)", R0, py+80);
+    // divider
+    cx2.strokeStyle="rgba(255,255,255,0.2)"; cx2.beginPath();
+    cx2.moveTo(mid,20); cx2.lineTo(mid,H2-20); cx2.stroke();
+    $("splitBornReadout").innerHTML =
+      "<b>At χ = "+chiDeg+"°</b> the CISP pair is born with <b>"+Math.round(s*100)+"% triplet character</b> — net polarization the compass can use. "+
+      "The CISC pair is born in a coherent superposition at every χ — coherence without polarization, net polarization zero. "+
+      "Same χ, same handedness, different birth."+
+      (relax ? " Relaxation (γ = 1 µs⁻¹) halves the signal downstream of both births — the split survives, quieter." : "");
+  }
+
+  drawCurve(); readout(); drawBorn();
+})();
+// ============ Exhibit XVI: the rebuttal, in numbers ============
+// All facts from Walcott & Kirschvink, reanalysis preprint, September 2026
+// (ResearchGate abstract, read in full this session) and Winklhofer et al.,
+// Science eLetter, August 11, 2026 (Zenodo record 21893910, abstract read
+// verbatim this session), against Lisowski et al., Science 392:985-991 (2026).
+// The drawings are SCHEMATIC: the gaps are the papers' own numbers
+// (1.4%, five orders, eleven orders, 12 K vs ~300 K); the bars and curves
+// are normalized/illustrative, not the papers' data.
+(function(){
+  var mode="fringe", temp=300;
+  var sup="⁰¹²³⁴⁵⁶⁷⁸⁹";
+  function fmtPow10(e){ // e.g. -9 -> "10⁻⁹"
+    return "10"+String(e).split("").map(function(c){ return c==="-" ? "⁻" : sup[+c]; }).join("");
+  }
+  // Neel relaxation, anchored at the paper's two ends: blocked ~100 s at the
+  // 12 K blocking temperature, nanoseconds at 300 K.
+  // tau(T) = 1e-9 * exp(304/T) seconds; 304 = 12 * ln(100/1e-9).
+  function tau(T){ return 1e-9*Math.exp(304/T); }
+  function fmtTau(t){
+    if(t>=1000) return "τ ≈ "+fmtPow10(Math.floor(Math.log10(t)))+" s — frozen solid";
+    if(t>=100) return "blocked — τ ≈ "+(Math.round(t/10)*10)+" s";
+    if(t>=1) return "τ ≈ "+t.toFixed(1)+" s";
+    if(t>=1e-3) return "τ ≈ "+(t*1e3).toFixed(1)+" ms";
+    if(t>=1e-6) return "τ ≈ "+(t*1e6).toFixed(1)+" µs";
+    return "τ ≈ "+(t*1e9).toFixed(1)+" ns";
+  }
+
+  // ---- Interactive A: three ways it fails ----
+  var cv=$("rebuttalCanvas"), ctx=cv.getContext("2d"), W=cv.width, H=cv.height;
+  var X0=80, X1=W-40, Y0=46, Y1=H-70;
+  function arrow(x,y,dx,dy,color){
+    ctx.strokeStyle=color; ctx.fillStyle=color; ctx.lineWidth=2.5;
+    ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+dx,y+dy); ctx.stroke();
+    var a=Math.atan2(dy,dx);
+    ctx.beginPath(); ctx.moveTo(x+dx,y+dy);
+    ctx.lineTo(x+dx-Math.cos(a-0.45)*9,y+dy-Math.sin(a-0.45)*9);
+    ctx.lineTo(x+dx-Math.cos(a+0.45)*9,y+dy-Math.sin(a+0.45)*9);
+    ctx.closePath(); ctx.fill();
+  }
+  function axisTicks(xFor,labels,y){
+    ctx.strokeStyle="rgba(255,255,255,0.35)"; ctx.lineWidth=1;
+    ctx.fillStyle="rgba(255,255,255,0.65)"; ctx.font="12px Georgia, serif";
+    labels.forEach(function(l){
+      var x=xFor(l.v);
+      ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x,y+5); ctx.stroke();
+      ctx.fillText(l.t, x-14, y+20);
+    });
+  }
+  function drawFringe(){
+    ctx.clearRect(0,0,W,H);
+    function xFor(p){ return X0+(p/100)*(X1-X0); }
+    ctx.fillStyle="rgba(255,255,255,0.65)"; ctx.font="12px Georgia, serif";
+    ctx.fillText("Field shift at the liver, as % of the ambient geomagnetic field", 8, 16);
+    // 0-100% axis
+    ctx.strokeStyle="rgba(255,255,255,0.35)";
+    ctx.beginPath(); ctx.moveTo(X0,240); ctx.lineTo(X1,240); ctx.stroke();
+    axisTicks(xFor,[{v:0,t:"0%"},{v:25,t:"25%"},{v:50,t:"50%"},{v:75,t:"75%"},{v:100,t:"100%"}],240);
+    ctx.fillText("shift at the liver (Walcott & Kirschvink's calculation)", X0, H-8);
+    // the 1.4% bar
+    var bw=Math.max(xFor(1.4)-X0,3);
+    ctx.fillStyle="#e8b64c"; ctx.fillRect(X0,170,bw,44);
+    ctx.fillStyle="#e8b64c"; ctx.font="15px Georgia, serif";
+    ctx.fillText("1.4% — the most the liver ever saw", X0+bw+10, 198);
+    // the whole-field reference
+    ctx.strokeStyle="rgba(255,255,255,0.6)"; ctx.setLineDash([4,4]);
+    ctx.beginPath(); ctx.moveTo(xFor(100),120); ctx.lineTo(xFor(100),240); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle="rgba(255,255,255,0.65)"; ctx.font="12px Georgia, serif";
+    ctx.fillText("100% — the whole field", xFor(100)-150, 108);
+    // the head, for contrast
+    ctx.fillStyle="#7fb069"; ctx.font="15px Georgia, serif";
+    ctx.fillText("The 1974 coils were built to change the field at the head —", X0, 300);
+    ctx.fillText("and the birds' orientation changed with it. The liver, centimetres", X0, 322);
+    ctx.fillText("away, felt 1.4% of that change.", X0, 344);
+  }
+  function drawThermal(){
+    ctx.clearRect(0,0,W,H);
+    function xFor(e){ return X0+(e/5)*(X1-X0); } // 10^0 .. 10^5
+    ctx.fillStyle="rgba(255,255,255,0.65)"; ctx.font="12px Georgia, serif";
+    ctx.fillText("Energy, log scale — normalized units (magnetic energy = 1)", 8, 16);
+    ctx.strokeStyle="rgba(255,255,255,0.35)";
+    ctx.beginPath(); ctx.moveTo(X0,300); ctx.lineTo(X1,300); ctx.stroke();
+    axisTicks(xFor,[0,1,2,3,4,5].map(function(e){return {v:e,t:fmtPow10(e)};}),300);
+    ctx.fillText("relative energy (log scale)", X0, H-8);
+    // magnetic bar (10^0)
+    ctx.fillStyle="#e8b64c"; ctx.fillRect(X0,140,Math.max(xFor(0)-X0,2),40);
+    ctx.fillStyle="#e8b64c"; ctx.font="15px Georgia, serif";
+    ctx.fillText("magnetic energy — what Earth's field can offer ferrihydrite (1×)", X0+8, 128);
+    // thermal bar (10^5)
+    ctx.fillStyle="#d96a6a"; ctx.fillRect(X0,220,xFor(5)-X0,40);
+    ctx.fillStyle="#d96a6a"; ctx.font="15px Georgia, serif";
+    ctx.fillText("thermal energy at 300 K — 10⁵× larger", X0+8, 208);
+    // the gap bracket
+    ctx.strokeStyle="rgba(255,255,255,0.6)"; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(xFor(0),290); ctx.lineTo(xFor(5),290); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(xFor(0),284); ctx.lineTo(xFor(0),296); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(xFor(5),284); ctx.lineTo(xFor(5),296); ctx.stroke();
+    ctx.fillStyle="rgba(255,255,255,0.8)"; ctx.font="13px Georgia, serif";
+    ctx.fillText("five orders of magnitude — the paper's number", X0+220, 282);
+  }
+  function drawTime(){
+    ctx.clearRect(0,0,W,H);
+    function xFor(e){ return X0+((e+9)/11)*(X1-X0); } // 10^-9 .. 10^2
+    ctx.fillStyle="rgba(255,255,255,0.65)"; ctx.font="12px Georgia, serif";
+    ctx.fillText("Time, log scale — how long a direction can be held", 8, 16);
+    ctx.strokeStyle="rgba(255,255,255,0.35)";
+    ctx.beginPath(); ctx.moveTo(X0,240); ctx.lineTo(X1,240); ctx.stroke();
+    axisTicks(xFor,[-9,-7,-5,-3,-1,1,2].map(function(e){return {v:e,t:fmtPow10(e)+" s"};}),240);
+    ctx.fillText("seconds (log scale)", X0, H-8);
+    // the gap bracket
+    ctx.strokeStyle="rgba(255,255,255,0.6)"; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(xFor(-9),120); ctx.lineTo(xFor(2),120); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(xFor(-9),112); ctx.lineTo(xFor(-9),128); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(xFor(2),112); ctx.lineTo(xFor(2),128); ctx.stroke();
+    ctx.fillStyle="rgba(255,255,255,0.8)"; ctx.font="13px Georgia, serif";
+    ctx.fillText("eleven orders of magnitude — the paper's number", X0+200, 104);
+    // flip marker
+    ctx.fillStyle="#e8b64c";
+    ctx.beginPath(); ctx.arc(xFor(-9),180,7,0,2*Math.PI); ctx.fill();
+    ctx.font="15px Georgia, serif";
+    ctx.fillText("~1 ns — the ferrihydrite moment flips at 300 K", xFor(-9)+14, 176);
+    ctx.fillText("the compass forgets north in nanoseconds", xFor(-9)+14, 196);
+    // navigation marker
+    ctx.fillStyle="#7fb069";
+    ctx.beginPath(); ctx.arc(xFor(2),180,7,0,2*Math.PI); ctx.fill();
+    ctx.font="15px Georgia, serif";
+    ctx.fillText("~100 s — the stability a homing flight needs", xFor(2)-330, 176);
+    ctx.fillText("a reading that has to survive minutes, not nanoseconds", xFor(2)-330, 196);
+    ctx.fillStyle="rgba(255,255,255,0.55)"; ctx.font="12px Georgia, serif";
+    ctx.fillText("The split (1 ns vs ~100 s) unpacks the paper's eleven orders — illustrative; the gap is the paper's.", X0, 300);
+  }
+  function drawA(){
+    if(mode==="fringe") drawFringe();
+    else if(mode==="thermal") drawThermal();
+    else drawTime();
+  }
+  function verdictA(){
+    if(mode==="fringe") return "<b>The fringe field — 1.4%.</b> The 1974 head coils shifted the field at the liver by at most ~1.4% of ambient — the reanalysis's words: 'far too small to account for the observed orientation effects.' The classic result localizes the sensor to the head. The liver never felt the experiment that founded the field.";
+    if(mode==="thermal") return "<b>Thermal noise — five orders.</b> Ferrihydrite is 'approximately five orders of magnitude too weak to resist thermal noise' at body temperature. What Earth's field can offer the particle is 10⁵ times smaller than the thermal energy shaking it. No alignment survives that ratio — the moment is a coin being flipped by a hurricane.";
+    return "<b>The timescale — eleven orders.</b> The moments 'fluctuate on timescales roughly eleven orders of magnitude faster than those relevant to navigation.' A compass that forgets north in nanoseconds cannot steer a flight measured in minutes. The split above (1 ns vs ~100 s) is the exhibit's unpacking of the paper's gap.";
+  }
+  function readoutA(){ $("rebuttalReadout").innerHTML=verdictA(); }
+  document.querySelectorAll("#rebuttalMode [data-mode]").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll("#rebuttalMode [data-mode]").forEach(function(x){x.classList.remove("active");});
+      b.classList.add("active");
+      mode=b.dataset.mode;
+      drawA(); readoutA();
+    });
+  });
+
+  // ---- Interactive B: the compass that forgets ----
+  var cv2=$("forgetCanvas"), cx2=cv2.getContext("2d"), W2=cv2.width, H2=cv2.height;
+  function drawForget(){
+    cx2.clearRect(0,0,W2,H2);
+    function arrow2(x,y,dx,dy,color){
+      cx2.strokeStyle=color; cx2.fillStyle=color; cx2.lineWidth=2.5;
+      cx2.beginPath(); cx2.moveTo(x,y); cx2.lineTo(x+dx,y+dy); cx2.stroke();
+      var a=Math.atan2(dy,dx);
+      cx2.beginPath(); cx2.moveTo(x+dx,y+dy);
+      cx2.lineTo(x+dx-Math.cos(a-0.45)*9,y+dy-Math.sin(a-0.45)*9);
+      cx2.lineTo(x+dx-Math.cos(a+0.45)*9,y+dy-Math.sin(a+0.45)*9);
+      cx2.closePath(); cx2.fill();
+    }
+    // temperature bar, 4..300 K
+    var B0=80, B1=W2-40, BY=44;
+    function tx(T){ return B0+((T-4)/296)*(B1-B0); }
+    cx2.fillStyle="rgba(127,176,105,0.18)"; cx2.fillRect(tx(4),BY-8,tx(12)-tx(4),16);
+    cx2.fillStyle="rgba(217,106,106,0.18)"; cx2.fillRect(tx(12),BY-8,tx(300)-tx(12),16);
+    cx2.strokeStyle="rgba(255,255,255,0.35)";
+    cx2.beginPath(); cx2.moveTo(B0,BY); cx2.lineTo(B1,BY); cx2.stroke();
+    cx2.fillStyle="rgba(255,255,255,0.65)"; cx2.font="12px Georgia, serif";
+    [4,12,50,100,200,300].forEach(function(T){
+      cx2.beginPath(); cx2.moveTo(tx(T),BY-5); cx2.lineTo(tx(T),BY+5); cx2.stroke();
+      cx2.fillText(T+" K", tx(T)-14, BY+22);
+    });
+    cx2.fillStyle="#7fb069";
+    cx2.fillText("blocked — holds north", tx(12)+10, BY-16);
+    cx2.fillStyle="#d96a6a";
+    cx2.fillText("forgets — flips in nanoseconds", tx(150), BY-16);
+    // current-temperature marker
+    cx2.fillStyle="#e8b64c";
+    cx2.beginPath(); cx2.moveTo(tx(temp),BY-12); cx2.lineTo(tx(temp)-6,BY-24); cx2.lineTo(tx(temp)+6,BY-24); cx2.closePath(); cx2.fill();
+    // Earth's field reference
+    cx2.fillStyle="rgba(255,255,255,0.65)"; cx2.font="13px Georgia, serif";
+    cx2.fillText("Earth's field", W2-152, 205);
+    arrow2(W2-72,150,0,-34,"rgba(255,255,255,0.8)");
+    cx2.fillStyle="rgba(255,255,255,0.65)"; cx2.font="15px Georgia, serif";
+    cx2.fillText("N", W2-76, 100);
+    // the eight moments
+    var spread = temp<=12 ? 0 : 180*(1-Math.exp(-(temp-12)/8));
+    cx2.fillStyle="rgba(255,255,255,0.65)"; cx2.font="13px Georgia, serif";
+    cx2.fillText("eight ferrihydrite moments — up is north", 80, 108);
+    var i, px;
+    for(i=0;i<8;i++){
+      px=110+i*88;
+      var ang=(spread*Math.PI/180)*Math.sin(i*2.399+temp*0.37);
+      var dx=Math.sin(ang)*30, dy=-Math.cos(ang)*30;
+      arrow2(px,190,dx,dy, temp<=12 ? "#7fb069" : "#e8b64c");
+      cx2.fillStyle="rgba(255,255,255,0.4)";
+      cx2.beginPath(); cx2.arc(px,190,3,0,2*Math.PI); cx2.fill();
+    }
+    cx2.fillStyle="rgba(255,255,255,0.55)"; cx2.font="12px Georgia, serif";
+    cx2.fillText(temp<=12
+      ? "Below 12 K every moment holds north — the only regime where the compass could work, and no bird lives there."
+      : "At "+temp+" K the moments point everywhere — thermal jiggling has erased the direction.",
+      80, 240);
+  }
+  function readoutB(){
+    var t=tau(temp), ft=fmtTau(t);
+    var out="<b>T = "+temp+" K — "+ft+"</b>. ";
+    if(temp<=12){
+      out+="Blocked. Below the 12 K blocking temperature the moment holds north for ~100 s — the paper's own number, measured in the liver itself. This is the only regime where the compass could work, and no bird lives there.";
+    } else if(temp<50){
+      out+="Forgetting. The moment flips far faster than any navigation behavior — the compass is already gone by 20 K, let alone body temperature. The Néel curve between the two anchored ends is schematic.";
+    } else {
+      var orders = Math.round(Math.log10(100/t));
+      out+="Gone. At "+temp+" K the flip time is ~"+fmtPow10(orders)+" times shorter than the ~100 s a homing flight needs";
+      out+=(temp>=300 ? " — the paper's eleven orders." : ". At 300 K that gap is the paper's eleven orders.");
+      out+=" The compass forgets north faster than the bird can use it.";
+    }
+    $("forgetReadout").innerHTML=out;
+  }
+  $("forgetTemp").addEventListener("input",function(){
+    temp=+this.value; $("forgetTempVal").textContent=temp+" K";
+    drawForget(); readoutB();
+  });
+
+  drawA(); readoutA(); drawForget(); readoutB();
+})();
+// ============ Exhibit XVII: the memory in the nuclei ============
+// All facts from Rishabh, Zadeh-Haghighi & Simon, "The radical pair
+// mechanism can generate nuclear-spin entanglement," arXiv:2611.17497
+// (submitted Nov 12, 2026), read in full (HTML) this session.
+// The trajectories are SCHEMATIC: the class map, the four representative
+// rate pairs (I-IV), and the P700-A1 maxima are the paper's numbers; the
+// two-nucleus trajectory heights are illustrative, in normalized units.
+// The P700-A1 bars ARE the paper's maxima (0.13 / 0 / 0.014 / 0 / 8.3e-4).
+(function(){
+  var sup="⁰¹²³⁴⁵⁶⁷⁸⁹";
+  function fmtPow10(e){ // e.g. -9 -> "10⁻⁹", 5 -> "10⁵"
+    return "10"+String(e).split("").map(function(c){ return c==="-" ? "⁻" : sup[+c]; }).join("");
+  }
+  function fmtRate(logv){ // log10 of a rate -> "10⁵ s⁻¹" or "4.0×10⁷ s⁻¹"
+    var e=Math.floor(logv+1e-9), c=Math.pow(10, logv-e);
+    if(c<1.05) return fmtPow10(e)+" s⁻¹";
+    return c.toFixed(1)+"×"+fmtPow10(e)+" s⁻¹";
+  }
+
+  // ---- Interactive A: ten cycles ----
+  var ksLog=5, ktLog=8; // point I default
+  var cv=$("memoryCanvas"), ctx=cv.getContext("2d"), W=cv.width, H=cv.height;
+  var X0=70, X1=W-30, Y0=40, Y1=H-56;
+
+  // Schematic trajectory model, calibrated to the paper's Fig. 1(b)-(c) classes:
+  //  r < 0.2: no entanglement detected; 0.2-0.35: transient (one cycle, gone);
+  //  0.35-5: nondecreasing growth; r >= 5: zero/nonzero oscillations.
+  function trajectory(){
+    var r=Math.pow(10, ktLog-ksLog), vals=[], m;
+    for(m=0;m<=10;m++) vals.push(0);
+    if(r<0.2) return {regime:"none", ratio:r, vals:vals};
+    if(r<0.35){ vals[1]=0.02; return {regime:"transient", ratio:r, vals:vals}; }
+    if(r<5){
+      for(m=1;m<=10;m++) vals[m]=0.08*(1-Math.pow(0.6,m));
+      return {regime:"nondecreasing", ratio:r, vals:vals};
+    }
+    for(m=1;m<=10;m++) vals[m]=(m%2===1)?0.12*Math.pow(0.94,m-1):0;
+    return {regime:"oscillating", ratio:r, vals:vals};
+  }
+  function drawA(){
+    var t=trajectory();
+    ctx.clearRect(0,0,W,H);
+    function xFor(m){ return X0+(m/10)*(X1-X0); }
+    function yFor(e){ return Y1-(e/0.14)*(Y1-Y0); }
+    ctx.fillStyle="rgba(255,255,255,0.65)"; ctx.font="12px Georgia, serif";
+    ctx.fillText("Nuclear-spin logarithmic negativity E\u2099, schematic — normalized units, shapes after Fig. 1(c)", 8, 16);
+    // axes
+    ctx.strokeStyle="rgba(255,255,255,0.35)"; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(X0,Y1); ctx.lineTo(X1,Y1); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(X0,Y0); ctx.lineTo(X0,Y1); ctx.stroke();
+    ctx.fillStyle="rgba(255,255,255,0.65)"; ctx.font="12px Georgia, serif";
+    [0,0.05,0.10,0.14].forEach(function(e){
+      ctx.beginPath(); ctx.moveTo(X0-4,yFor(e)); ctx.lineTo(X0,yFor(e)); ctx.stroke();
+      ctx.fillText(e.toFixed(2), 30, yFor(e)+4);
+    });
+    for(var m=0;m<=10;m++){
+      ctx.beginPath(); ctx.moveTo(xFor(m),Y1); ctx.lineTo(xFor(m),Y1+5); ctx.stroke();
+      if(m%2===0) ctx.fillText("cycle "+m, xFor(m)-22, Y1+22);
+    }
+    // (tick labels already say "cycle N"; the cycle-0 note sits below them)
+    // regime label
+    var labels={none:"no entanglement detected", transient:"transient — appears once, then gone",
+      nondecreasing:"nondecreasing — grows and stays", oscillating:"zero/nonzero oscillations"};
+    ctx.fillStyle="#e8b64c"; ctx.font="15px Georgia, serif";
+    ctx.fillText(labels[t.regime], X0+8, Y0+18);
+    // trajectory
+    ctx.strokeStyle="#e8b64c"; ctx.lineWidth=2.5;
+    ctx.beginPath(); ctx.moveTo(xFor(0), yFor(0));
+    for(m=1;m<=10;m++) ctx.lineTo(xFor(m), yFor(t.vals[m]));
+    ctx.stroke();
+    ctx.fillStyle="#e8b64c";
+    for(m=0;m<=10;m++){
+      ctx.beginPath(); ctx.arc(xFor(m), yFor(t.vals[m]), 4, 0, 2*Math.PI); ctx.fill();
+    }
+    // cycle-0 annotation: the maximally mixed start
+    ctx.fillStyle="rgba(255,255,255,0.55)"; ctx.font="12px Georgia, serif";
+    ctx.fillText("cycle 0: maximally mixed nuclei — nothing to build on, and the paper builds from it anyway",
+      X0, Y1+40);
+  }
+  function verdictA(){
+    var t=trajectory();
+    var ks="k\u209b = "+fmtRate(ksLog), kt="k\u209c = "+fmtRate(ktLog);
+    var r=t.ratio, rs=(r>=100)?Math.round(r).toLocaleString("en-US"):r.toFixed(2);
+    var head="<b>"+ks+", "+kt+" — k\u209c/k\u209b ≈ "+rs+".</b> ";
+    if(t.regime==="none")
+      return head+"No entanglement detected. Singlet recombination is too fast: the pairs recombine before the triplet channel can sort them, and the nuclei stay mixed. In the paper's map this is the grey region — and it is where a singlet-born pair with singlet-only recombination lives entirely (Fig. S1).";
+    if(t.regime==="transient")
+      return head+"Transient entanglement — it appears in the first cycle and is gone by the second. This is the paper's boundary class, along the edge of the no-entanglement region: the sorting works once, then the retained nuclear state no longer helps. A single cycle can entangle; it takes the right rates to keep it.";
+    if(t.regime==="nondecreasing")
+      return head+"Nondecreasing entanglement — it grows cycle by cycle and does not come back down. This is the paper's green region, where the rates are comparable (it extends past k\u209b &gt; k\u209c): each cycle's retained nuclear state feeds the next, and the memory deepens. As the cycles progress, the region where entanglement survives from one cycle to the next gets broader.";
+    return head+"Zero/nonzero oscillations — the entanglement appears on odd cycles and vanishes on even ones, with the largest first-cycle values in the paper's map. This is the orange region, where triplet recombination is much faster than singlet: the sorting is strongest here, and so is the alternation. The paper's point I sits here — and so does the five-nucleus model, below.";
+  }
+  function readoutA(){ $("memoryReadout").innerHTML=verdictA(); }
+  function syncA(){
+    $("memoryKS").value=String(ksLog); $("memoryKT").value=String(ktLog);
+    $("memoryKSVal").textContent=fmtRate(ksLog);
+    $("memoryKTVal").textContent=fmtRate(ktLog);
+    drawA(); readoutA();
+  }
+  document.querySelectorAll("#memoryPresets [data-ks]").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll("#memoryPresets [data-ks]").forEach(function(x){x.classList.remove("active");});
+      b.classList.add("active");
+      ksLog=parseFloat(b.dataset.ks); ktLog=parseFloat(b.dataset.kt);
+      syncA();
+    });
+  });
+  $("memoryKS").addEventListener("input",function(){
+    ksLog=parseFloat(this.value);
+    document.querySelectorAll("#memoryPresets [data-ks]").forEach(function(x){x.classList.remove("active");});
+    syncA();
+  });
+  $("memoryKT").addEventListener("input",function(){
+    ktLog=parseFloat(this.value);
+    document.querySelectorAll("#memoryPresets [data-ks]").forEach(function(x){x.classList.remove("active");});
+    syncA();
+  });
+
+  // ---- Interactive B: the five-nucleus memory (P700-A1) ----
+  var cycle=1;
+  var maxima={1:0.13, 2:0, 3:0.014, 4:0, 5:0.00083};
+  var cv2=$("nucleiCanvas"), cx2=cv2.getContext("2d"), W2=cv2.width, H2=cv2.height;
+  function drawB(){
+    cx2.clearRect(0,0,W2,H2);
+    // bipartition diagram, top
+    cx2.fillStyle="rgba(255,255,255,0.65)"; cx2.font="12px Georgia, serif";
+    cx2.fillText("The bipartition — entanglement is measured across this line", 8, 16);
+    var bx0=80, bx1=W2-80, by=34, bh=52;
+    cx2.strokeStyle="rgba(127,176,105,0.9)"; cx2.lineWidth=1.5;
+    cx2.strokeRect(bx0,by,300,bh);
+    cx2.strokeStyle="rgba(232,182,76,0.9)";
+    cx2.strokeRect(bx0+330,by,300,bh);
+    cx2.setLineDash([5,4]); cx2.strokeStyle="rgba(255,255,255,0.6)";
+    cx2.beginPath(); cx2.moveTo(bx0+315,by-8); cx2.lineTo(bx0+315,by+bh+8); cx2.stroke();
+    cx2.setLineDash([]);
+    cx2.fillStyle="#7fb069"; cx2.font="15px Georgia, serif";
+    cx2.fillText("P700•+ — 2 protons", bx0+12, by+22);
+    cx2.fillStyle="rgba(255,255,255,0.75)"; cx2.font="12px Georgia, serif";
+    cx2.fillText("+0.27 mT · +0.22 mT  (dim 4)", bx0+12, by+42);
+    cx2.fillStyle="#e8b64c"; cx2.font="15px Georgia, serif";
+    cx2.fillText("A1•− — 3 methyl protons", bx0+342, by+22);
+    cx2.fillStyle="rgba(255,255,255,0.75)"; cx2.font="12px Georgia, serif";
+    cx2.fillText("each +0.35 mT  (dim 8)", bx0+342, by+42);
+    // log-scale bars, bottom
+    var B0=70, B1=W2-30, BT=118, BB=H2-44;
+    function yFor(v){ // log10: 1e-4 .. 1
+      return BB-((Math.log10(v)+4)/4)*(BB-BT);
+    }
+    cx2.fillStyle="rgba(255,255,255,0.65)"; cx2.font="12px Georgia, serif";
+    cx2.fillText("Maximum logarithmic negativity per cycle, log scale — the paper's numbers", 8, 108);
+    cx2.strokeStyle="rgba(255,255,255,0.35)"; cx2.lineWidth=1;
+    cx2.beginPath(); cx2.moveTo(B0,BB); cx2.lineTo(B1,BB); cx2.stroke();
+    [0.0001,0.001,0.01,0.1,1].forEach(function(v){
+      var y=yFor(v);
+      cx2.beginPath(); cx2.moveTo(B0-4,y); cx2.lineTo(B0,y); cx2.stroke();
+      cx2.fillText(v===1?"1":v.toFixed(4).replace(/0+$/,"").replace(/\.$/,""), 18, y+4);
+    });
+    var i, x, bw=64;
+    for(i=1;i<=5;i++){
+      x=B0+((i-0.5)/5)*(B1-B0);
+      if(maxima[i]>0){
+        cx2.fillStyle=(i===cycle)?"#e8b64c":"rgba(232,182,76,0.45)";
+        cx2.fillRect(x-bw/2, yFor(maxima[i]), bw, BB-yFor(maxima[i]));
+        cx2.fillStyle="rgba(255,255,255,0.85)"; cx2.font="13px Georgia, serif";
+        cx2.fillText(maxima[i]>=0.01?maxima[i].toString():"8.3×10⁻⁴", x-bw/2, yFor(maxima[i])-8);
+      } else {
+        cx2.strokeStyle="rgba(255,255,255,0.5)"; cx2.setLineDash([4,3]);
+        cx2.beginPath(); cx2.moveTo(x-bw/2, BB); cx2.lineTo(x+bw/2, BB); cx2.stroke();
+        cx2.setLineDash([]);
+        cx2.fillStyle="rgba(255,255,255,0.65)"; cx2.font="13px Georgia, serif";
+        cx2.fillText("0 — none detected", x-bw/2-8, BB-10);
+      }
+      cx2.fillStyle="rgba(255,255,255,0.65)"; cx2.font="12px Georgia, serif";
+      cx2.fillText("cycle "+i, x-22, BB+20);
+    }
+    cx2.fillStyle="rgba(255,255,255,0.55)"; cx2.font="12px Georgia, serif";
+    cx2.fillText("B = J = D = 0; electron relaxation 10⁶ s⁻¹ on each radical; scanned k\u209b 10⁴–10⁷, k\u209c 10⁷–6×10⁸ s⁻¹.",
+      B0, H2-8);
+  }
+  function verdictB(){
+    if(cycle===1) return "<b>Cycle 1 — maximum E<sub>N</sub> ≈ 0.13</b> (at k<sub>S</sub> = 10⁴ s⁻¹, k<sub>T</sub> ≈ 5.0 × 10⁷ s⁻¹). The entangled region spans singlet rates roughly 10⁴–10⁷ s⁻¹ and triplet rates roughly 10⁷–6 × 10⁸ s⁻¹. Real couplings, real pair — the entanglement is not a toy-model artifact.";
+    if(cycle===2) return "<b>Cycle 2 — zero throughout the scanned region.</b> No entanglement detected in the second cycle, anywhere in the rate map. The nuclei remember the first cycle — and the memory, this time, cancels. A positive logarithmic negativity is sufficient but not necessary for entanglement, so 'zero' means none detected, not none present.";
+    if(cycle===3) return "<b>Cycle 3 — maximum E<sub>N</sub> ≈ 0.014.</b> The entanglement is back, an order of magnitude smaller, and the entangled region has shrunk. The alternation is not noise in the calculation: odd cycles entangle, even cycles don't, and each return is weaker than the last.";
+    if(cycle===4) return "<b>Cycle 4 — zero throughout the scanned region.</b> Again nothing detected. The pattern holds: the five-nucleus model entangles on the odd cycles only, and the silence on the even cycles is as much a result as the signal on the odd ones.";
+    return "<b>Cycle 5 — maximum E<sub>N</sub> ≈ 8.3 × 10⁻⁴.</b> Still there, two orders down from cycle 1, in a smaller region. The memory fades but does not vanish within five cycles — and the paper stops at five, not because the entanglement is gone, but because the calculation is. Whether it persists, and whether cryptochrome's nuclei sit in the entangling regime at all, is the open question.";
+  }
+  function readoutB(){ $("nucleiReadout").innerHTML=verdictB(); }
+  document.querySelectorAll("#nucleiCycles [data-cycle]").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll("#nucleiCycles [data-cycle]").forEach(function(x){x.classList.remove("active");});
+      b.classList.add("active");
+      cycle=parseInt(b.dataset.cycle,10);
+      drawB(); readoutB();
+    });
+  });
+
+  syncA(); drawB(); readoutB();
+})();
+// ============ Exhibit XVIII: the compass leaks into a decision ============
+// All facts from Oh, Kim, Kim, Kim & Chae, "Earth-strength magnetic-field
+// axis modulates non-spatial probabilistic decision-making in humans,"
+// arXiv:2611.22386 (submitted Nov 17, 2026), main text (pp. 1-37), Tables
+// 1-3 and Fig. 4 read in full this session via the live browser (the arXiv
+// HTML version is unavailable; the PDF was read in the browser).
+// The rates are the paper's: transverse pair 46.7% vs other eight 50.8%.
+// The trial simulator draws at the paper's rates; the RF bars are the
+// paper's control rates shifted by the reported effects (labeled derived).
+(function(){
+  // Table 1 components (µT, measured at the glabella; +x north, +y east,
+  // +z downward) and Table 3 black-stone rates (north seat) and set counts.
+  var CONFIGS = [
+    { k:"con",   label:"Con",    bx:30.7,  by:-6.6,  bz:32.4,  abs:45.1, az:-12,  rate:50.7, sets:50, cls:"inclined" },
+    { k:"vinv",  label:"V-inv",  bx:30.6,  by:-6.5,  bz:-32.5, abs:45.1, az:-12,  rate:49.8, sets:46, cls:"inclined" },
+    { k:"mn",    label:"mN",     bx:44.7,  by:-5.6,  bz:0.0,   abs:45.0, az:-7,   rate:51.3, sets:48, cls:"horizontal-only" },
+    { k:"ms",    label:"mS",     bx:-45.0, by:0.0,   bz:0.1,   abs:45.0, az:180,  rate:49.4, sets:48, cls:"horizontal-only" },
+    { k:"me",    label:"mE",     bx:0.0,   by:45.1,  bz:0.0,   abs:45.1, az:90,   rate:46.7, sets:50, cls:"transverse" },
+    { k:"mw",    label:"mW",     bx:-0.1,  by:-45.1, bz:0.1,   abs:45.1, az:-90,  rate:46.7, sets:50, cls:"transverse" },
+    { k:"mne",   label:"mNE",    bx:42.0,  by:16.2,  bz:0.2,   abs:45.0, az:21,   rate:52.1, sets:40, cls:"horizontal-only" },
+    { k:"mnw",   label:"mNW",    bx:30.3,  by:-33.2, bz:0.1,   abs:45.0, az:-48,  rate:50.7, sets:34, cls:"horizontal-only" },
+    { k:"vdown", label:"V-down", bx:-0.4,  by:0.0,   bz:45.0,  abs:45.0, az:null, rate:51.3, sets:44, cls:"vertical-only" },
+    { k:"vup",   label:"V-up",   bx:0.2,   by:0.1,   bz:-45.0, abs:45.0, az:null, rate:50.9, sets:44, cls:"vertical-only" }
+  ];
+  function cfg(k){ for(var i=0;i<CONFIGS.length;i++) if(CONFIGS[i].k===k) return CONFIGS[i]; return CONFIGS[0]; }
+  function sgn(v){ return (v>=0?"+":"")+v.toFixed(1); }
+  var AMBER="#e8b64c", ROSE="#d97b6c", GREEN="#7fb069";
+
+  // ---- Interactive A: ten fields, one table ----
+  var selA="con";
+  var cv=$("decisionCanvas"), ctx=cv.getContext("2d"), W=cv.width, H=cv.height;
+  function drawA(){
+    var c=cfg(selA);
+    ctx.clearRect(0,0,W,H);
+    // --- dial, left ---
+    var cx=170, cy=200, R=118;
+    ctx.strokeStyle="rgba(255,255,255,0.35)"; ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.arc(cx,cy,R,0,2*Math.PI); ctx.stroke();
+    ctx.fillStyle="rgba(255,255,255,0.65)"; ctx.font="13px Georgia, serif";
+    ctx.fillText("N", cx-5, cy-R-10);
+    ctx.fillText("E", cx+R+8, cy+5);
+    ctx.fillText("S", cx-5, cy+R+22);
+    ctx.fillText("W", cx-R-16, cy+5);
+    // ambient horizontal direction (Con, azimuth -12 deg) as a faint dashed arrow
+    function arrow(ax, ay, len, color, width, dashed){
+      ctx.strokeStyle=color; ctx.lineWidth=width;
+      if(dashed) ctx.setLineDash([5,4]);
+      ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+ax*len, cy+ay*len); ctx.stroke();
+      ctx.setLineDash([]);
+      var hx=cx+ax*len, hy=cy+ay*len, ang=Math.atan2(ay,ax);
+      ctx.fillStyle=color;
+      ctx.beginPath();
+      ctx.moveTo(hx+Math.cos(ang)*12, hy+Math.sin(ang)*12);
+      ctx.lineTo(hx+Math.cos(ang+2.5)*10, hy+Math.sin(ang+2.5)*10);
+      ctx.lineTo(hx+Math.cos(ang-2.5)*10, hy+Math.sin(ang-2.5)*10);
+      ctx.closePath(); ctx.fill();
+    }
+    // azimuth measured clockwise from north; canvas x = east, y = down
+    function azVec(az){ var r=az*Math.PI/180; return [Math.sin(r), -Math.cos(r)]; }
+    var amb=azVec(-12);
+    arrow(amb[0], amb[1], R-14, "rgba(255,255,255,0.35)", 1.5, true);
+    ctx.fillStyle="rgba(255,255,255,0.5)"; ctx.font="12px Georgia, serif";
+    ctx.fillText("ambient horizontal", cx-58, cy+R+40);
+    // selected configuration's horizontal component
+    if(c.az!==null){
+      var v=azVec(c.az);
+      arrow(v[0], v[1], R-14, c.cls==="transverse"?ROSE:AMBER, 3, false);
+      ctx.fillStyle=c.cls==="transverse"?ROSE:AMBER; ctx.font="14px Georgia, serif";
+      ctx.fillText(c.label+" — azimuth "+sgn(c.az)+"°", cx-58, cy-R-28);
+    } else {
+      ctx.fillStyle="rgba(255,255,255,0.65)"; ctx.font="14px Georgia, serif";
+      ctx.fillText(c.label+" — no horizontal component", cx-78, cy-R-28);
+    }
+    // vertical component, right of the dial
+    var vx=330, vyTop=92, vyBot=308;
+    ctx.fillStyle="rgba(255,255,255,0.65)"; ctx.font="12px Georgia, serif";
+    ctx.fillText("vertical (Bz)", vx-8, vyTop-14);
+    ctx.strokeStyle="rgba(255,255,255,0.35)"; ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.moveTo(vx,vyTop); ctx.lineTo(vx,vyBot); ctx.stroke();
+    var vMid=(vyTop+vyBot)/2;
+    ctx.beginPath(); ctx.moveTo(vx-5,vMid); ctx.lineTo(vx+5,vMid); ctx.stroke();
+    ctx.fillStyle="rgba(255,255,255,0.5)"; ctx.font="12px Georgia, serif";
+    ctx.fillText("0", vx+10, vMid+4);
+    if(Math.abs(c.bz)>0.5){
+      var down=c.bz>0, len=Math.abs(c.bz)/45*(vyBot-vMid);
+      var y0=vMid, y1=down?vMid+len:vMid-len;
+      ctx.strokeStyle=AMBER; ctx.lineWidth=3;
+      ctx.beginPath(); ctx.moveTo(vx,y0); ctx.lineTo(vx,y1); ctx.stroke();
+      ctx.fillStyle=AMBER;
+      ctx.beginPath();
+      if(down){ ctx.moveTo(vx, y1+12); ctx.lineTo(vx-6, y1); ctx.lineTo(vx+6, y1); }
+      else { ctx.moveTo(vx, y1-12); ctx.lineTo(vx-6, y1); ctx.lineTo(vx+6, y1); }
+      ctx.closePath(); ctx.fill();
+      ctx.font="13px Georgia, serif";
+      ctx.fillText((down?"down ":"up ")+Math.abs(c.bz).toFixed(1)+" µT", vx-34, vyBot+20);
+    } else {
+      ctx.fillStyle="rgba(255,255,255,0.65)"; ctx.font="13px Georgia, serif";
+      ctx.fillText("none", vx-14, vyBot+20);
+    }
+    // --- bars, right ---
+    var B0=400, B1=W-24, BT=64, BB=340;
+    function yFor(r){ return BB-((r-44)/10)*(BB-BT); }
+    ctx.fillStyle="rgba(255,255,255,0.65)"; ctx.font="12px Georgia, serif";
+    ctx.fillText("Black-stone rate, north seat (%) — axis starts at 44%", B0, 30);
+    ctx.strokeStyle="rgba(255,255,255,0.35)"; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(B0,BB); ctx.lineTo(B1,BB); ctx.stroke();
+    [44,46,48,50,52,54].forEach(function(r){
+      var y=yFor(r);
+      ctx.beginPath(); ctx.moveTo(B0-4,y); ctx.lineTo(B0,y); ctx.stroke();
+      ctx.fillText(String(r), B0-30, y+4);
+    });
+    // 50% reference line (label drawn after the bars, at the left end, so no
+    // bar paints over it; value labels just under 50% go inside their bars)
+    ctx.setLineDash([5,4]); ctx.strokeStyle="rgba(255,255,255,0.55)";
+    ctx.beginPath(); ctx.moveTo(B0,yFor(50)); ctx.lineTo(B1,yFor(50)); ctx.stroke();
+    ctx.setLineDash([]);
+    var bw=44, i, x;
+    for(i=0;i<CONFIGS.length;i++){
+      x=B0+((i+0.5)/CONFIGS.length)*(B1-B0);
+      var cc=CONFIGS[i];
+      ctx.fillStyle=cc.cls==="transverse"?ROSE:(cc.k===selA?AMBER:"rgba(232,182,76,0.45)");
+      ctx.fillRect(x-bw/2, yFor(cc.rate), bw, BB-yFor(cc.rate));
+      if(cc.k===selA){ ctx.strokeStyle="#fff"; ctx.lineWidth=1.5; ctx.strokeRect(x-bw/2, yFor(cc.rate), bw, BB-yFor(cc.rate)); }
+      ctx.fillStyle="rgba(255,255,255,0.85)"; ctx.font="12px Georgia, serif";
+      if(cc.rate>=49 && cc.rate<50) ctx.fillText(cc.rate.toFixed(1)+"%", x-20, yFor(cc.rate)+16);
+      else ctx.fillText(cc.rate.toFixed(1)+"%", x-20, yFor(cc.rate)-6);
+      ctx.fillStyle="rgba(255,255,255,0.65)";
+      ctx.fillText(cc.label, x-18, BB+18);
+    }
+    ctx.fillStyle="rgba(255,255,255,0.65)"; ctx.font="12px Georgia, serif";
+    ctx.fillText("50% — chance", B0+8, yFor(50)-6);
+    ctx.fillStyle="rgba(255,255,255,0.55)"; ctx.font="12px Georgia, serif";
+    ctx.fillText("Rose bars are the transverse pair — the only two below 50%. |B| at the north seat held at 45.0–45.1 µT in all ten.",
+      B0, BB+40);
+  }
+  function readoutA(){
+    var c=cfg(selA);
+    var head="<b>"+c.label+" · "+c.cls+".</b> B = ("+sgn(c.bx)+", "+sgn(c.by)+", "+sgn(c.bz)+") µT, |B| = "+c.abs.toFixed(1)+" µT";
+    head+= (c.az===null)?", no horizontal component — the field points straight "+(c.bz>0?"down":"up")+".":", azimuth "+sgn(c.az)+"°.";
+    head+=" "+c.sets+" sets: black "+c.rate.toFixed(1)+"%.";
+    var tail;
+    if(c.cls==="transverse"){
+      tail=" One of the two that moved: the transverse pair sits at 46.7% against 50.8% for the other eight — a difference of −4.05 percentage points (95% posterior interval −6.64 to −1.44; odds ratio 0.85; probability below zero 0.999). The field points sideways, ear to ear, and the black rate falls.";
+    } else {
+      tail=" One of the eight that did not move: among them no difference was detected at all (cluster-robust Wald P = 0.95). The transverse pair, at 46.7% against these eight at 50.8%, is the only split in the table.";
+    }
+    $("decisionReadout").innerHTML=head+tail;
+  }
+  document.querySelectorAll("#decisionConfigs [data-cfg]").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll("#decisionConfigs [data-cfg]").forEach(function(x){x.classList.remove("active");});
+      b.classList.add("active");
+      selA=b.dataset.cfg;
+      drawA(); readoutA();
+    });
+  });
+
+  // ---- Interactive B: the radio test ----
+  // Base rates are the paper's control rates; RF values are the control rate
+  // shifted by the reported effect (derived, labeled in the readout).
+  var bg="con", rf="off";
+  var RF = {
+    con:   { base:50.7, rf1:{d:-4.1, lo:-8.2, hi:-0.1}, rf2:{d:1.26, lo:null, hi:null} },
+    mn:    { base:51.3, rf1:{d:0.3, lo:-0.8, hi:1.6},  rf2:null },
+    vdown: { base:51.3, rf1:{d:0.3, lo:-0.8, hi:1.6},  rf2:null }
+  };
+  var BGNAME={ con:"ambient (Con)", mn:"horizontal-only (mN)", vdown:"vertical-only (V-down)" };
+  var cv2=$("decisionRFCanvas"), cx2=cv2.getContext("2d"), W2=cv2.width, H2=cv2.height;
+  function drawB(){
+    var r=RF[bg];
+    cx2.clearRect(0,0,W2,H2);
+    var B0=70, B1=W2-30, BT=52, BB=H2-56;
+    function yFor(v){ return BB-((v-42)/12)*(BB-BT); }
+    cx2.fillStyle="rgba(255,255,255,0.65)"; cx2.font="12px Georgia, serif";
+    cx2.fillText("Black-stone rate (%) — RF bars are the control rate shifted by the reported effect; whiskers are the reported intervals", 8, 16);
+    cx2.strokeStyle="rgba(255,255,255,0.35)"; cx2.lineWidth=1;
+    cx2.beginPath(); cx2.moveTo(B0,BB); cx2.lineTo(B1,BB); cx2.stroke();
+    [42,44,46,48,50,52,54].forEach(function(v){
+      var y=yFor(v);
+      cx2.beginPath(); cx2.moveTo(B0-4,y); cx2.lineTo(B0,y); cx2.stroke();
+      cx2.fillText(String(v), 34, y+4);
+    });
+    cx2.setLineDash([5,4]); cx2.strokeStyle="rgba(255,255,255,0.55)";
+    cx2.beginPath(); cx2.moveTo(B0,yFor(50)); cx2.lineTo(B1,yFor(50)); cx2.stroke();
+    cx2.setLineDash([]);
+    cx2.fillStyle="rgba(255,255,255,0.65)";
+    cx2.fillText("50% — chance", B1-92, yFor(50)-6);
+    var cols=[
+      { label:"RF off", val:r.base, whisk:null, color:(rf==="off"?AMBER:"rgba(232,182,76,0.45)") },
+      { label:"1.260 MHz (Larmor)", val:r.base+r.rf1.d, whisk:[r.base+r.rf1.lo, r.base+r.rf1.hi], color:(rf==="rf1"?AMBER:"rgba(232,182,76,0.45)") },
+      { label:"1.890 MHz (off-resonant)", val:r.rf2?r.base+r.rf2.d:null, whisk:null, color:(rf==="rf2"?AMBER:"rgba(232,182,76,0.45)") }
+    ];
+    var bw=120, i, x;
+    for(i=0;i<3;i++){
+      x=B0+((i+0.5)/3)*(B1-B0);
+      var col=cols[i];
+      if(col.val===null){
+        // not tested: hatched outline bar
+        cx2.strokeStyle="rgba(255,255,255,0.5)"; cx2.setLineDash([4,3]); cx2.lineWidth=1.5;
+        cx2.strokeRect(x-bw/2, yFor(50), bw, BB-yFor(50));
+        cx2.setLineDash([]);
+        cx2.fillStyle="rgba(255,255,255,0.65)"; cx2.font="13px Georgia, serif";
+        cx2.fillText("not tested", x-34, yFor(50)-10);
+      } else {
+        cx2.fillStyle=col.color;
+        cx2.fillRect(x-bw/2, yFor(col.val), bw, BB-yFor(col.val));
+        if(col.whisk){
+          cx2.strokeStyle="#fff"; cx2.lineWidth=1.5;
+          cx2.beginPath(); cx2.moveTo(x, yFor(col.whisk[0])); cx2.lineTo(x, yFor(col.whisk[1])); cx2.stroke();
+          cx2.beginPath(); cx2.moveTo(x-10, yFor(col.whisk[0])); cx2.lineTo(x+10, yFor(col.whisk[0])); cx2.stroke();
+          cx2.beginPath(); cx2.moveTo(x-10, yFor(col.whisk[1])); cx2.lineTo(x+10, yFor(col.whisk[1])); cx2.stroke();
+        }
+        cx2.fillStyle="rgba(255,255,255,0.85)"; cx2.font="13px Georgia, serif";
+        cx2.fillText(col.val.toFixed(1)+"%", x-22, yFor(col.val)-10);
+      }
+      cx2.fillStyle="rgba(255,255,255,0.65)"; cx2.font="12px Georgia, serif";
+      cx2.fillText(col.label, x-52, BB+20);
+    }
+    cx2.fillStyle="rgba(255,255,255,0.55)"; cx2.font="12px Georgia, serif";
+    cx2.fillText("Background: "+BGNAME[bg]+" — control rate "+r.base.toFixed(1)+"%. The RF1 whisker over the modified backgrounds is the −0.8 to +1.6 pp range across the four conditions, averaged +0.3 pp.",
+      B0, H2-8);
+  }
+  function readoutB(){
+    var r=RF[bg], head="<b>"+BGNAME[bg]+" · ";
+    var tail=" The background difference itself is unresolved (P = 0.10) — consistent with the radio response depending on the static field's geometry, not proof of it.";
+    if(rf==="off"){
+      $("decisionRFReadout").innerHTML=head+"RF off.</b> The control: no oscillating field. Black "+r.base.toFixed(1)+"% — the reference every radio condition is measured against."+tail;
+      return;
+    }
+    if(rf==="rf1"){
+      if(bg==="con"){
+        $("decisionRFReadout").innerHTML=head+"1.260 MHz, the Larmor frequency.</b> 4.1 percentage points below the control (two-sided P = 0.051; one-sided P = 0.026 in the source analysis) — the bar is drawn at "+(r.base-4.1).toFixed(1)+"%, the whisker the bootstrap interval −8.2 to −0.1 pp. The Larmor frequency bites, at the edge of the conventional threshold, and only over this background."+tail;
+      } else {
+        $("decisionRFReadout").innerHTML=head+"1.260 MHz, the Larmor frequency.</b> Little change from the RF-off reference — the four modified-background conditions ranged −0.8 to +1.6 pp, averaged +0.3 pp, every confidence interval including zero; the bar is drawn at "+(r.base+0.3).toFixed(1)+"% with that range as its whisker. The same frequency that moved the ambient field does nothing here."+tail;
+      }
+      return;
+    }
+    // rf2
+    if(bg==="con"){
+      $("decisionRFReadout").innerHTML=head+"1.890 MHz, off resonance.</b> +1.26 pp against the control — no corresponding difference; the bar is drawn at "+(r.base+1.26).toFixed(1)+"%. Against the Larmor frequency directly it sits 5.4 pp higher (P = 0.027). Off resonance, off effect."+tail;
+    } else {
+      $("decisionRFReadout").innerHTML=head+"1.890 MHz, off resonance.</b> Not tested over this background — the off-resonant frequency was only run over the ambient field. What the Larmor frequency does here is known (nothing); what the off-resonant one would do is not."+tail;
+    }
+  }
+  document.querySelectorAll("#rfBackgrounds [data-bg]").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll("#rfBackgrounds [data-bg]").forEach(function(x){x.classList.remove("active");});
+      b.classList.add("active");
+      bg=b.dataset.bg;
+      drawB(); readoutB();
+    });
+  });
+  document.querySelectorAll("#rfFreqs [data-rf]").forEach(function(b){
+    b.addEventListener("click",function(){
+      document.querySelectorAll("#rfFreqs [data-rf]").forEach(function(x){x.classList.remove("active");});
+      b.classList.add("active");
+      rf=b.dataset.rf;
+      drawB(); readoutB();
+    });
+  });
+
+  // ---- Interactive C: play twenty trials ----
+  var trials=[];
+  var cv3=$("trialCanvas"), cx3=cv3.getContext("2d"), W3=cv3.width, H3=cv3.height;
+  function trialCfg(){ return cfg($("trialConfig").value); }
+  function drawC(){
+    cx3.clearRect(0,0,W3,H3);
+    var r=17, gap=(W3-40)/20, y=H3/2;
+    cx3.fillStyle="rgba(255,255,255,0.65)"; cx3.font="12px Georgia, serif";
+    cx3.fillText("Twenty trials, one set — black stones are black, white stones are white", 8, 16);
+    var i, x;
+    for(i=0;i<20;i++){
+      x=20+gap*i+gap/2;
+      cx3.beginPath(); cx3.arc(x, y, r, 0, 2*Math.PI);
+      if(i<trials.length){
+        if(trials[i]){ cx3.fillStyle="#1a1a1a"; cx3.fill(); cx3.strokeStyle="rgba(255,255,255,0.8)"; cx3.lineWidth=1.5; cx3.stroke(); }
+        else { cx3.fillStyle="#f2ead8"; cx3.fill(); cx3.strokeStyle="rgba(255,255,255,0.8)"; cx3.lineWidth=1.5; cx3.stroke(); }
+      } else {
+        cx3.strokeStyle="rgba(255,255,255,0.35)"; cx3.lineWidth=1.5; cx3.stroke();
+      }
+      cx3.fillStyle="rgba(255,255,255,0.5)"; cx3.font="11px Georgia, serif";
+      cx3.fillText(String(i+1), x-4, y+r+18);
+    }
+    cx3.fillStyle="rgba(255,255,255,0.55)"; cx3.font="12px Georgia, serif";
+    cx3.fillText("A simulation at the paper's rate — your set will wobble; the paper's 9,080 trials did not.", 8, H3-8);
+  }
+  function readoutC(){
+    var c=trialCfg(), n=trials.length, k=0, i;
+    for(i=0;i<n;i++) if(trials[i]) k++;
+    if(n===0){
+      $("trialReadout").innerHTML="<b>No trials yet.</b> You are in the north seat under <b>"+c.label+"</b>, where the paper's black-stone rate is "+c.rate.toFixed(1)+"% over "+c.sets+" sets. Play one trial at a time, or all twenty at once.";
+      return;
+    }
+    var pct=(100*k/n).toFixed(1);
+    var head="<b>"+n+" trial"+(n===1?"":"s")+": "+k+" black ("+pct+"%).</b> The paper's rate for "+c.label+" is "+c.rate.toFixed(1)+"% — over "+(c.sets*20).toLocaleString("en-US")+" trials, not twenty.";
+    if(n<20) return void ($("trialReadout").innerHTML=head+" Keep going: the set is twenty trials, and the paper's difference was already present in the first five.");
+    var diff=(parseFloat(pct)-c.rate).toFixed(1);
+    $("trialReadout").innerHTML=head+" Your set landed "+(Math.abs(diff)<0.1?"exactly on":Math.abs(diff).toFixed(1)+" points "+(diff>0?"above":"below"))+" the paper's rate — with twenty trials, that much wobble is expected. The paper's difference was already present in its first five trials (~−5.4 pp) and did not grow: it is a property of the field, not of learning.";
+  }
+  function playOne(){
+    if(trials.length>=20) return;
+    trials.push(Math.random()<trialCfg().rate/100);
+    drawC(); readoutC();
+  }
+  function playAll(){ while(trials.length<20) playOne(); }
+  function resetTrials(){ trials=[]; drawC(); readoutC(); }
+  $("trialOne").addEventListener("click", playOne);
+  $("trialAll").addEventListener("click", playAll);
+  $("trialReset").addEventListener("click", resetTrials);
+  $("trialConfig").addEventListener("change", resetTrials);
+
+  drawA(); readoutA(); drawB(); readoutB(); drawC(); readoutC();
 })();
 </script>
 </body>

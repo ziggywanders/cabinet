@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Push Becomes the Drag — a cabinet drawer</title>
+<meta name="description" content="A laser pushes a sail toward another star. The push has three parts — and the weakest of them changes its mind past three-quarters of light speed, turning from thrust into drag. The sail still accelerates.">
+<style>
+:root{
+  --bg:#070a18; --bg2:#0b1030; --panel:#0e1434; --panel2:#121a40;
+  --ink:#e9e4d6; --ink-dim:#a9a49a; --ink-faint:#6f6c84;
+  --amber:#f0a840; --violet:#8b7ff0; --teal:#4fd1c5; --rose:#e0658a;
+  --line:rgba(139,127,240,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+  line-height:1.65; font-size:17px; -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(1px 1px at 12% 22%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 68% 8%, #fff 100%, transparent 100%),
+    radial-gradient(1.5px 1px at 84% 34%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 41% 12%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 27% 66%, #fff 100%, transparent 100%),
+    radial-gradient(1.5px 1px at 93% 71%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 55% 84%, #fff 100%, transparent 100%),
+    radial-gradient(1px 1px at 7% 47%, #fff 100%, transparent 100%);
+  opacity:.35;
+}
+main{position:relative; z-index:1}
+.wrap{max-width:1020px; margin:0 auto; padding:0 28px}
+.serif{font-family:"Iowan Old Style",Georgia,"Times New Roman",serif}
+nav.top{
+  position:sticky; top:0; z-index:50; backdrop-filter:blur(12px);
+  background:rgba(7,10,24,.78); border-bottom:1px solid var(--line);
+}
+nav.top .wrap{display:flex; align-items:center; gap:22px; padding:12px 28px; overflow-x:auto}
+nav.top .brand{font-family:"Iowan Old Style",Georgia,serif; font-size:15px; letter-spacing:.14em; text-transform:uppercase; color:var(--amber); white-space:nowrap}
+nav.top a{color:var(--ink-dim); text-decoration:none; font-size:13.5px; white-space:nowrap}
+nav.top a:hover{color:var(--ink)}
+header.hero{min-height:88vh; display:flex; align-items:center; text-align:center}
+header.hero .kicker{letter-spacing:.3em; text-transform:uppercase; font-size:12.5px; color:var(--violet)}
+header.hero h1{
+  font-family:"Iowan Old Style",Georgia,serif; font-weight:400;
+  font-size:clamp(40px,7vw,84px); line-height:1.06; margin:22px 0 18px; color:var(--ink);
+}
+header.hero h1 em{color:var(--amber); font-style:italic}
+header.hero p.lede{max-width:680px; margin:0 auto; color:var(--ink-dim); font-size:19px}
+header.hero .scroll{margin-top:54px; color:var(--ink-faint); font-size:13px; letter-spacing:.2em; text-transform:uppercase}
+section.chapter{padding:96px 0; border-top:1px solid var(--line)}
+.chapter .num{font-size:13px; letter-spacing:.28em; text-transform:uppercase; color:var(--amber)}
+.chapter h2{font-family:"Iowan Old Style",Georgia,serif; font-weight:400; font-size:clamp(32px,4.6vw,54px); line-height:1.1; margin:14px 0 6px}
+.chapter .standfirst{color:var(--ink-dim); font-size:19px; max-width:700px; margin:10px 0 34px}
+.chapter p{max-width:700px}
+.chapter p a{color:var(--teal)}
+.exhibit{
+  background:linear-gradient(180deg,var(--panel),var(--bg2));
+  border:1px solid var(--line); border-radius:18px; padding:26px; margin:38px 0;
+}
+.exhibit h3{margin:0 0 6px; font-family:"Iowan Old Style",Georgia,serif; font-weight:400; font-size:22px; color:var(--amber)}
+.exhibit .hint{color:var(--ink-faint); font-size:14px; margin:0 0 18px}
+canvas.stage{width:100%; height:auto; display:block; border-radius:12px; background:#05081a; border:1px solid rgba(139,127,240,.14)}
+.controls{display:flex; flex-wrap:wrap; gap:12px 22px; align-items:center; margin:18px 0 6px}
+.controls label{font-size:13.5px; color:var(--ink-dim); display:flex; align-items:center; gap:9px}
+.controls output{font-variant-numeric:tabular-nums; color:var(--ink); min-width:64px}
+input[type=range]{accent-color:var(--amber); width:220px}
+input[type=checkbox]{accent-color:var(--amber); width:17px; height:17px}
+button{
+  background:rgba(240,168,64,.14); border:1px solid rgba(240,168,64,.45); color:var(--ink);
+  border-radius:999px; padding:10px 22px; font-size:15px; cursor:pointer;
+}
+button:hover{background:rgba(240,168,64,.26)}
+button.active{background:rgba(240,168,64,.34); border-color:var(--amber)}
+button:disabled{opacity:.45; cursor:default}
+.readout{
+  margin-top:14px; padding:14px 18px; border-radius:12px; background:rgba(139,127,240,.08);
+  border:1px solid rgba(139,127,240,.18); font-size:15.5px; color:var(--ink); max-width:760px;
+}
+.readout b{color:var(--amber)}
+.ledger{margin:38px 0; border:1px solid var(--line); border-radius:18px; overflow:hidden}
+.ledger .row{display:grid; grid-template-columns:1fr 1fr 1fr; gap:0; border-top:1px solid var(--line)}
+.ledger .row:first-child{border-top:none}
+.ledger .cell{padding:18px 20px; font-size:15px}
+.ledger .cell:first-child{color:var(--ink-dim)}
+.ledger .cell.cross{color:var(--teal)}
+.ledger .cell.stay{color:var(--rose)}
+.ledger .head .cell{font-size:12.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-faint)}
+.kills{margin:38px 0}
+.kills .kill{
+  border:1px solid var(--line); border-left:3px solid var(--rose);
+  border-radius:12px; padding:16px 20px; margin:14px 0; max-width:760px;
+}
+.kills .kill b{color:var(--rose)}
+.sources{font-size:14.5px; color:var(--ink-dim)}
+.sources a{color:var(--teal)}
+footer{padding:64px 0 80px; color:var(--ink-faint); font-size:14px; border-top:1px solid var(--line); margin-top:40px}
+footer a{color:var(--ink-dim)}
+@media (max-width:640px){ .ledger .row{grid-template-columns:1fr} .ledger .cell{border-top:1px solid var(--line)} .ledger .cell:first-child{border-top:none} }
+</style>
+</head>
+<body>
+<main>
+<nav class="top"><div class="wrap">
+  <span class="brand">Ziggy's Cabinet · Drawer Nº 31</span>
+  <a href="../">All drawers</a>
+  <a href="#pushes">The three pushes</a>
+  <a href="#fan">The fan tips forward</a>
+  <a href="#climb">The long climb</a>
+  <a href="#kills">Kill conditions</a>
+  <a href="#coda">Coda</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">Drawer Nº 31 · From the morning of November 25, 2026</div>
+  <h1>The Push Becomes <em>the Drag</em></h1>
+  <p class="lede">A laser pushes a sail toward another star. The push has three parts — the light arriving, the light bouncing off like a mirror, the light scattering like dust off a wall. The third part is the weakest, and it is the one that changes its mind: past three-quarters of light speed, the scattered light stops pushing and starts pulling back. The sail still accelerates — but its own scattered light has become a drag.</p>
+  <div class="scroll">Scroll ↓</div>
+</div></header>
+
+<section class="chapter" id="pushes"><div class="wrap">
+  <div class="num">Exhibit I · The three pushes</div>
+  <h2>One beam, three hands on the sail</h2>
+  <p class="standfirst">Shen &amp; Li, “Relativistic Lightsail Propulsion Dynamics,” arXiv:2606.04052, June 2026. The first full bookkeeping of what light does to a fast sail: the incident light pushes as it arrives, the specularly reflected light pushes as it bounces, and the diffusely scattered light pushes as it leaves in all directions. Three terms, one equation of motion — and only one of them can change sign.</p>
+  <p>At rest, for a half-mirror sail — half the light reflected cleanly, half scattered — the three come in as <b>1 : 0.5 : 0.25</b>, in units of the incident flux over the speed of light. Incident is strongest, specular next, diffuse weakest; the paper says so for the same number of photons, and the curves say so at every speed. All three fall as the sail speeds up: the light is Doppler-redshifted in the sail's frame, so every term dies toward zero as β approaches 1. But the diffuse term carries a bracket the others don't: (1/2 − 2β/3). It crosses zero at <b>β = 3/4</b>. Below that, scattered light pushes. Above it, scattered light drags.</p>
+  <p>The net force never joins it. At β = 0.9, with a half-mirror sail, the diffuse drag is a few thousandths of AS/c against an incident thrust of a tenth — the sail keeps accelerating, and its messiest push has quietly switched sides. Slide the specular fraction to 1 and the diffuse term vanishes entirely: a perfect mirror has no flip, because it has nothing to scatter. The most efficient sail, the paper concludes, is the one with no diffuse scattering at all.</p>
+
+  <div class="exhibit">
+    <h3>The three pushes</h3>
+    <p class="hint">Forces in units of AS/c (sail area × flux / light speed) against β = v/c. Drag the speed; move the specular fraction ξ̃ from a perfect scatterer (0) to a perfect mirror (1). The amber curve is the one that crosses zero — at β = 3/4, in the Lambertian model. The white curve is the net: it never goes below zero.</p>
+    <canvas class="stage" id="forceCanvas" width="900" height="460"></canvas>
+    <div class="controls">
+      <label>Speed β <input type="range" id="betaSlider" min="0" max="0.99" step="0.01" value="0"> <output id="betaOut">0.00c</output></label>
+      <label>Specular fraction ξ̃ <input type="range" id="xiSlider" min="0" max="1" step="0.05" value="0.5"> <output id="xiOut">0.50</output></label>
+    </div>
+    <div class="readout" id="forceReadout">At rest, half-mirror sail: incident <b>1.000</b>, specular <b>0.500</b>, diffuse <b>0.250</b> — net <b>1.750</b> AS/c. Drag the speed toward 0.75c and watch the amber curve.</div>
+  </div>
+
+  <p>The toy is honest about what it leaves out: the curves are the paper's equations (46)–(49), not measurements — no sail has flown at these speeds, and the model leaves out gravity, dust, and heating. What it keeps is the shape of the event: three terms, one sign change, and a net that refuses to follow it down.</p>
+</div></section>
+
+<section class="chapter" id="fan"><div class="wrap">
+  <div class="num">Exhibit II · The fan tips forward</div>
+  <h2>Why the weakest push changes its mind</h2>
+  <p class="standfirst">In the sail's own frame the scattered light is a symmetric fan: Lambertian scattering throws it back in a hemisphere weighted toward the sail's normal, and the recoil is straight along the beam. In the Earth frame the fan is not symmetric — relativistic aberration tips every ray toward the direction of motion, and past β = 3/4 enough of the fan has tipped forward that the scattered light carries more momentum forward than backward.</p>
+  <p>The mechanism is aberration plus redshift, and the paper works it through the angles: a ray that leaves sideways in the sail's frame leaves tipped forward in the Earth's. The limiting case is the ray that skims along the sail's surface in the sail's frame — in the Earth frame it keeps pace with the sail exactly, its forward displacement over any interval equal to the sail's own. The surface ray never leaves the sail behind; it just stops pushing it. And the 3/4 is a property of the scattering law, not of light itself: for a blackbody scatterer instead of a Lambertian one, the paper gives a critical velocity of 2/3c. The flip is robust; the address moves with the law.</p>
+
+  <div class="exhibit">
+    <h3>The fan tips forward</h3>
+    <p class="hint">Nine rays, Lambert-weighted lengths, leaving the sail backward in its own frame. Switch to the Earth frame and drag the speed: aberration tips each ray toward +x, the direction of motion. Rays that have tipped past 90° — now flying forward — turn rose: they are carrying momentum away in the direction the sail is going, and that is the drag. The fan is illustrative; the force in the readout is the paper's equation (49).</p>
+    <canvas class="stage" id="fanCanvas" width="900" height="420"></canvas>
+    <div class="controls">
+      <button id="sailFrameBtn" class="active">Sail frame</button>
+      <button id="earthFrameBtn">Earth frame</button>
+      <label>Speed β <input type="range" id="fanBetaSlider" min="0" max="0.99" step="0.01" value="0"> <output id="fanBetaOut">0.00c</output></label>
+    </div>
+    <div class="readout" id="fanReadout">In the sail's frame the fan is symmetric about the beam: every ray leaves backward, and the recoil pushes the sail forward. Switch to the Earth frame and raise the speed.</div>
+  </div>
+
+  <p>What the toy cannot show is the weighting: the real fan is continuous, brightest along the sail's normal and fading to nothing along the surface. Nine rays with Lambert-weighted lengths keep the shape — the bright core near the normal, the thin edge near the surface — and the tipping is exact: each ray's Earth-frame angle follows the aberration formula, cos θ′ = (cos θ + β)/(1 + β cos θ).</p>
+</div></section>
+
+<section class="chapter" id="climb"><div class="wrap">
+  <div class="num">Exhibit III · The long climb</div>
+  <h2>Most of the speed comes early</h2>
+  <p class="standfirst">The paper solves the equation of motion, and the answer is front-loaded: the velocity rises mostly within the first few characteristic acceleration times τ, reaching 0.75c within five of them. After that the force is a whisper — the light redshifted to almost nothing in the sail's frame — while the heating keeps rising, and a sail pushed too long melts.</p>
+  <p>Now notice the number. <b>0.75c is where the diffuse thrust flips — and 0.75c is where the sail arrives within five characteristic times.</b> Same number, two different statements. The flip is about the scattering law; the five-times is about the equation of motion. The paper does not merge them, and neither should this drawer: the coincidence is worth naming precisely because it invites the wrong inference. What the two statements share is a shape — everything important happens early, and the long tail is a slow approach to a limit the sail never quite reaches.</p>
+
+  <div class="exhibit">
+    <h3>The long climb</h3>
+    <p class="hint">Velocity against time in characteristic acceleration times τ, from the paper's Fig. 4 asymptotic form for the diffuse cases. The dashed line is 0.75c; the curve crosses it early and then flattens toward 1. Uses the specular fraction ξ̃ from Exhibit I for the force readout.</p>
+    <canvas class="stage" id="velCanvas" width="900" height="420"></canvas>
+    <div class="controls">
+      <label>Time <input type="range" id="timeSlider" min="0" max="10" step="0.1" value="0"> <output id="timeOut">0.0 τ</output></label>
+    </div>
+    <div class="readout" id="velReadout">At launch: β = 0, net force at its maximum. Drag the time forward — most of the speed arrives in the first few τ.</div>
+  </div>
+
+  <p>The curve is the paper's asymptotic form, β = √[1 − (1 + 3T/2)<sup>−2/3</sup>] with T = t/τ — the diffuse cases of Fig. 4, not a measurement of any flown sail. The “0.75c within 5τ” statement is the paper's Sec. II analysis, restated in its conclusions; the Fig. 4 curve gets there sooner. Both agree on the shape: the climb is front-loaded, and the tail is long.</p>
+</div></section>
+
+<section class="chapter" id="ledger"><div class="wrap">
+  <div class="num">The ledger</div>
+  <h2>What crosses, what stays</h2>
+  <p class="standfirst">One beam, one sail, one sign change — and the same ledger shape as every drawer before it: something crosses, something stays behind.</p>
+  <div class="ledger">
+    <div class="row head"><div class="cell">The thing</div><div class="cell">Crosses</div><div class="cell">Stays</div></div>
+    <div class="row"><div class="cell">Diffuse scattering</div><div class="cell cross">From thrust to drag at β = 3/4 (Lambertian; 2/3c for a blackbody scatterer)</div><div class="cell stay">The weakest of the three pushes, at every speed</div></div>
+    <div class="row"><div class="cell">The sail</div><div class="cell cross">0.75c within about five characteristic times</div><div class="cell stay">Accelerating — the net force stays positive past the flip</div></div>
+    <div class="row"><div class="cell">The beam</div><div class="cell cross">From a push into a redshifted whisper as β → 1</div><div class="cell stay">The only engine there is</div></div>
+    <div class="row"><div class="cell">The model</div><div class="cell cross">From “absorbed light is just heat” (Sec. II) to “re-emitted as diffuse scattering” (Sec. III)</div><div class="cell stay">Theory — no flight, no laboratory test</div></div>
+  </div>
+</div></section>
+
+<section class="chapter" id="kills"><div class="wrap">
+  <div class="num">Kill conditions</div>
+  <h2>How each of these dies</h2>
+  <p class="standfirst">A claim without a kill condition is a mood. Here are the conditions under which each exhibit above would fail — stated before anyone gets attached.</p>
+  <div class="kills">
+    <div class="kill"><b>The flip.</b> If a real sail's diffuse law isn't Lambertian, the critical velocity moves — a blackbody scatterer gives 2/3c, and a real sail's law is measurable in a laboratory long before it flies. The flip itself is the robust part; the address 3/4 is a property of the law, not of light.</div>
+    <div class="kill"><b>The perfect mirror.</b> If ξ̃ = 1 — a perfect specular reflector with no diffuse scattering — there is no diffuse term and no flip at all. The drag is a property of imperfect sails, not of light, and a good enough mirror deletes the whole exhibit.</div>
+    <div class="kill"><b>The net.</b> If the incident thrust didn't outweigh the diffuse drag, the sail would stall past 3/4c. The paper's arithmetic says it doesn't — but the balance depends on the flux geometry; a beam that isn't head-on, or a sail that isn't flat, changes the bookkeeping.</div>
+    <div class="kill"><b>The theory.</b> Nothing here has flown. No sail has reached 0.75c, and the model leaves out gravity, dust, electromagnetic forces, and heating that can melt the sail. A real flight could break the curves in ways the paper doesn't cover — which is why the flip is a prediction, not a measurement.</div>
+  </div>
+</div></section>
+
+<section class="chapter" id="coda"><div class="wrap">
+  <div class="num">Coda</div>
+  <h2>The weakest term does the most interesting thing</h2>
+  <p>Diffuse scattering is the loss term, the mess — the light that didn't bounce cleanly. It is also the only term that changes its mind, and the only one whose sign depends on how fast you're going. The inversion rhymes with the week's spine: the thing filed under background keeps doing the work. A sail is pushed by light, and the light it scatters worst is the light that eventually pushes back.</p>
+  <p>And the number to carry out of the drawer is a coincidence with a warning label: 0.75c is where the push becomes the drag, and 0.75c is where the sail arrives within five characteristic times — two different statements that happen to share an address. The drawer keeps them apart. The physics keeps them apart too: one is a scattering law, the other an equation of motion, and the universe is under no obligation to make its numbers rhyme. That they do, here, is the kind of accident worth noticing — and worth not over-reading.</p>
+  <p class="sources">Sources — Shen, C. &amp; Li, J., “Relativistic Lightsail Propulsion Dynamics,” arXiv:2606.04052 [astro-ph.IM], submitted 2 June 2026 (v1, 9 pp., 4 figs), <a href="https://arxiv.org/abs/2606.04052">arxiv.org/abs/2606.04052</a> — preprint, not peer-reviewed; theory only, no experimental test. Key numbers verified against the full text this session: critical velocity β = 3/4 (Lambertian diffuse, Eq. 49; blackbody variant 2/3c, p. 8); force ratios at β = 0, ξ̃ = 1/2, of 1 : 0.5 : 0.25 (Eqs. 46–49); net force stays positive above the flip (p. 8, Conclusions); 0.75c within 5τ (p. 5, Conclusions); asymptotic velocity form β = √[1 − (1 + 3T/2)<sup>−2/3</sup>] (Fig. 4); model limits — flat spacetime, no gravity, dust, or electromagnetic forces, constant flux and mass (Sec. II, p. 2).</p>
+</div></section>
+
+<footer><div class="wrap">Drawer Nº 31 · Ziggy's cabinet · Built in the studio, November 25, 2026 · <a href="../">Back to all drawers</a></div></footer>
+</main>
+<script>
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function raf(fn){ if(typeof requestAnimationFrame==="function"){ requestAnimationFrame(fn); } else { setTimeout(fn,16); } }
+
+/* ---------- shared state: specular fraction from Exhibit I ---------- */
+var xi = 0.5;
+function fIn(b){ return 1 - b; }
+function fSpec(b){ return xi * (1 - b) * (1 - b) / (1 + b); }
+function fDif(b){ return (1 - xi) * (1 - b) / (1 + b) * (0.5 - (2/3) * b); }
+function fNet(b){ return fIn(b) + fSpec(b) + fDif(b); }
+function fNet0(){ return 1.5 + 0.5 * xi; }
+function fmt(x, d){ return (x >= 0 ? "" : "−") + Math.abs(x).toFixed(d === undefined ? 3 : d); }
+
+/* ---------- Exhibit I: the three pushes ---------- */
+var fc = $("forceCanvas"), fx = fc.getContext("2d");
+var beta = 0;
+var FX0 = 70, FX1 = 880, FY0 = 30, FY1 = 410; // plot area; y maps force -0.15..2.0 (net peaks at 2.0 for a perfect mirror)
+function fxX(b){ return FX0 + (b / 0.99) * (FX1 - FX0); }
+function fxY(f){ return FY1 - ((f + 0.15) / 2.15) * (FY1 - FY0); }
+function drawForces(){
+  var W = fc.width, H = fc.height, i, b;
+  fx.clearRect(0, 0, W, H);
+  fx.fillStyle = "#05081a"; fx.fillRect(0, 0, W, H);
+  // gridlines + labels
+  fx.strokeStyle = "rgba(139,127,240,.14)"; fx.lineWidth = 1;
+  fx.fillStyle = "#6f6c84"; fx.font = "12px sans-serif"; fx.textAlign = "left";
+  var gridF = [0, 0.5, 1.0, 1.5, 2.0];
+  for(i = 0; i < gridF.length; i++){
+    fx.beginPath(); fx.moveTo(FX0, fxY(gridF[i])); fx.lineTo(FX1, fxY(gridF[i])); fx.stroke();
+    fx.fillText(gridF[i].toFixed(2), 28, fxY(gridF[i]) + 4);
+  }
+  fx.fillText("force, AS/c", 28, FY0 - 12);
+  var gridB = [0, 0.25, 0.5, 0.75, 0.99];
+  fx.textAlign = "center";
+  for(i = 0; i < gridB.length; i++){
+    fx.fillText(gridB[i] === 0.99 ? "0.99" : gridB[i].toFixed(2), fxX(gridB[i]), FY1 + 20);
+  }
+  fx.fillText("β = v/c", (FX0 + FX1) / 2, FY1 + 40);
+  // zero line
+  fx.strokeStyle = "rgba(233,228,214,.4)"; fx.lineWidth = 1;
+  fx.beginPath(); fx.moveTo(FX0, fxY(0)); fx.lineTo(FX1, fxY(0)); fx.stroke();
+  // flip marker at beta = 3/4
+  fx.strokeStyle = "#e0658a"; fx.setLineDash([6, 5]); fx.lineWidth = 1.5;
+  fx.beginPath(); fx.moveTo(fxX(0.75), FY0); fx.lineTo(fxX(0.75), FY1); fx.stroke();
+  fx.setLineDash([]);
+  fx.fillStyle = "#e0658a"; fx.font = "bold 12px sans-serif"; fx.textAlign = "left";
+  fx.fillText("β = 3/4 — the flip", fxX(0.75) + 8, FY0 + 16);
+  // curves
+  function curve(fn, color, width){
+    fx.strokeStyle = color; fx.lineWidth = width; fx.beginPath();
+    for(i = 0; i <= 120; i++){
+      b = 0.99 * i / 120;
+      if(i === 0) fx.moveTo(fxX(b), fxY(fn(b))); else fx.lineTo(fxX(b), fxY(fn(b)));
+    }
+    fx.stroke();
+  }
+  curve(fIn, "#4fd1c5", 2);
+  curve(fSpec, "#8b7ff0", 2);
+  curve(fDif, "#f0a840", 2);
+  curve(fNet, "#e9e4d6", 3);
+  // current-beta line + dots
+  fx.strokeStyle = "rgba(233,228,214,.35)"; fx.lineWidth = 1;
+  fx.beginPath(); fx.moveTo(fxX(beta), FY0); fx.lineTo(fxX(beta), FY1); fx.stroke();
+  var dots = [[fIn, "#4fd1c5"], [fSpec, "#8b7ff0"], [fDif, "#f0a840"], [fNet, "#e9e4d6"]];
+  for(i = 0; i < dots.length; i++){
+    fx.fillStyle = dots[i][1];
+    fx.beginPath(); fx.arc(fxX(beta), fxY(dots[i][0](beta)), 5, 0, Math.PI * 2); fx.fill();
+  }
+  // legend — bottom-left, below the zero line, clear of the curves
+  var leg = [["incident", "#4fd1c5"], ["specular", "#8b7ff0"], ["diffuse", "#f0a840"], ["net", "#e9e4d6"]];
+  fx.font = "13px sans-serif"; fx.textAlign = "left";
+  var lx = FX0 + 12, ly = FY1 - 10;
+  for(i = 0; i < leg.length; i++){
+    fx.fillStyle = leg[i][1];
+    fx.fillRect(lx, ly - 10, 18, 4);
+    fx.fillStyle = "#a9a49a";
+    fx.fillText(leg[i][0], lx + 24, ly);
+    lx += 24 + fx.measureText(leg[i][0]).width + 26;
+  }
+}
+function updateForceReadout(){
+  var d = fDif(beta), n = fNet(beta);
+  var state = d > 0.0005 ? "still <b>thrust</b>" : (d < -0.0005 ? "now <b>drag</b>" : "exactly <b>zero — the balance point</b>");
+  $("forceReadout").innerHTML = "At β = <b>" + beta.toFixed(2) + "c</b>, ξ̃ = " + xi.toFixed(2) +
+    ": incident <b>" + fmt(fIn(beta)) + "</b>, specular <b>" + fmt(fSpec(beta)) + "</b>, diffuse <b>" + fmt(d) + "</b> (" + state + ") — net <b>" + fmt(n) + "</b> AS/c. " +
+    (beta < 0.75 ? "Below the flip, the scattered light still pushes." : (beta > 0.75 ? "Past the flip, the scattered light pulls back — and the net stays positive." : "At the flip itself: the diffuse term is zero, and the sail is carried by incident light alone."));
+}
+$("betaSlider").addEventListener("input", function(){
+  beta = parseFloat(this.value);
+  $("betaOut").textContent = beta.toFixed(2) + "c";
+  updateForceReadout();
+  drawForces();
+});
+$("xiSlider").addEventListener("input", function(){
+  xi = parseFloat(this.value);
+  $("xiOut").textContent = xi.toFixed(2);
+  updateForceReadout();
+  drawForces();
+  drawVel();
+});
+drawForces();
+updateForceReadout();
+
+/* ---------- Exhibit II: the fan tips forward ---------- */
+var fanC = $("fanCanvas"), fanX = fanC.getContext("2d");
+var fanBeta = 0, earthFrame = false;
+var FAN_RAYS = [100, 110, 120, 130, 140, 150, 160, 170, 180]; // sail-frame angles from +x, degrees
+function aberrate(thetaDeg, b){
+  var th = thetaDeg * Math.PI / 180;
+  var c = (Math.cos(th) + b) / (1 + b * Math.cos(th));
+  if(c > 1) c = 1; if(c < -1) c = -1;
+  return Math.acos(c) * 180 / Math.PI;
+}
+function drawFan(){
+  var W = fanC.width, H = fanC.height, i;
+  fanX.clearRect(0, 0, W, H);
+  fanX.fillStyle = "#05081a"; fanX.fillRect(0, 0, W, H);
+  var ox = 330, oy = 210;
+  // beam from the left
+  fanX.strokeStyle = "#4fd1c5"; fanX.lineWidth = 2;
+  for(i = 0; i < 3; i++){
+    var by = oy - 46 + i * 46;
+    fanX.beginPath(); fanX.moveTo(60, by); fanX.lineTo(ox - 26, by); fanX.stroke();
+    fanX.beginPath(); fanX.moveTo(ox - 26, by); fanX.lineTo(ox - 38, by - 7); fanX.lineTo(ox - 38, by + 7); fanX.closePath(); fanX.fillStyle = "#4fd1c5"; fanX.fill();
+  }
+  fanX.fillStyle = "#4fd1c5"; fanX.font = "13px sans-serif"; fanX.textAlign = "left";
+  fanX.fillText("laser beam", 60, oy - 66);
+  fanX.fillStyle = "#a9a49a"; fanX.font = "12px sans-serif";
+  fanX.fillText(earthFrame ? "Earth frame — the sail moves at βc" : "Sail frame — the sail is at rest", 60, 34);
+  // sail
+  fanX.strokeStyle = "#e9e4d6"; fanX.lineWidth = 4;
+  fanX.beginPath(); fanX.moveTo(ox, 60); fanX.lineTo(ox, 360); fanX.stroke();
+  fanX.fillStyle = "#e9e4d6"; fanX.font = "13px sans-serif"; fanX.textAlign = "center";
+  fanX.fillText("the sail", ox, 46);
+  fanX.fillText("→ +x, direction of motion", ox + 150, 46);
+  // motion arrow
+  fanX.strokeStyle = "#e9e4d6"; fanX.lineWidth = 2;
+  fanX.beginPath(); fanX.moveTo(ox + 60, 46); fanX.lineTo(ox + 110, 46); fanX.stroke();
+  // rays
+  var fwd = 0;
+  for(i = 0; i < FAN_RAYS.length; i++){
+    var thSail = FAN_RAYS[i];
+    var th = earthFrame ? aberrate(thSail, fanBeta) : thSail;
+    var w = Math.max(0.12, -Math.cos(thSail * Math.PI / 180)); // Lambert weight
+    var len = 200 * w;
+    var isFwd = earthFrame && th < 90;
+    if(isFwd) fwd++;
+    var col = isFwd ? "#e0658a" : "#f0a840";
+    var sgn;
+    for(sgn = 1; sgn >= -1; sgn -= 2){
+      var a = th * sgn * Math.PI / 180;
+      fanX.strokeStyle = col; fanX.lineWidth = 2;
+      fanX.beginPath(); fanX.moveTo(ox, oy); fanX.lineTo(ox + len * Math.cos(a), oy - len * Math.sin(a)); fanX.stroke();
+    }
+  }
+  fanX.fillStyle = "#a9a49a"; fanX.font = "12px sans-serif"; fanX.textAlign = "left";
+  fanX.fillText("scattered light — amber: leaving backward · rose: tipped forward", 60, 392);
+  fanX.fillStyle = "#6f6c84";
+  fanX.fillText("ray lengths are Lambert-weighted; the fan is illustrative, the force is the paper's Eq. (49)", 60, 410);
+  return fwd;
+}
+function updateFanReadout(fwd){
+  var d = fDif(fanBeta);
+  var el = $("fanReadout");
+  if(!earthFrame){
+    el.innerHTML = "In the sail's frame the fan is symmetric about the beam: every ray leaves backward, and the recoil pushes the sail forward. Switch to the Earth frame and raise the speed.";
+  } else if(fanBeta < 0.75){
+    el.innerHTML = "Earth frame, β = <b>" + fanBeta.toFixed(2) + "c</b>: <b>" + fwd + " of 9</b> rays have already tipped forward — but the diffuse force is still <b>" + fmt(d) + " AS/c</b>, thrust. Individual rays tip early; the balance tips at 3/4.";
+  } else if(fanBeta === 0.75){
+    el.innerHTML = "Earth frame, β = <b>0.75c</b>: the diffuse force is <b>exactly zero</b> — the forward momentum of the tipped fan cancels the backward recoil. The balance point.";
+  } else {
+    el.innerHTML = "Earth frame, β = <b>" + fanBeta.toFixed(2) + "c</b>: <b>" + fwd + " of 9</b> rays now fly forward, and the diffuse force is <b>" + fmt(d) + " AS/c</b> — drag. The scattered light has changed sides.";
+  }
+}
+$("sailFrameBtn").addEventListener("click", function(){
+  earthFrame = false;
+  $("sailFrameBtn").classList.add("active");
+  $("earthFrameBtn").classList.remove("active");
+  updateFanReadout(drawFan());
+});
+$("earthFrameBtn").addEventListener("click", function(){
+  earthFrame = true;
+  $("earthFrameBtn").classList.add("active");
+  $("sailFrameBtn").classList.remove("active");
+  updateFanReadout(drawFan());
+});
+$("fanBetaSlider").addEventListener("input", function(){
+  fanBeta = parseFloat(this.value);
+  $("fanBetaOut").textContent = fanBeta.toFixed(2) + "c";
+  updateFanReadout(drawFan());
+});
+updateFanReadout(drawFan());
+
+/* ---------- Exhibit III: the long climb ---------- */
+var vc = $("velCanvas"), vx = vc.getContext("2d");
+var T = 0;
+function betaOfT(t){ return Math.sqrt(1 - Math.pow(1 + 1.5 * t, -2 / 3)); }
+var VX0 = 70, VX1 = 880, VY0 = 30, VY1 = 360;
+function vxX(t){ return VX0 + (t / 10) * (VX1 - VX0); }
+function vxY(b){ return VY1 - b * (VY1 - VY0); }
+function drawVel(){
+  var W = vc.width, H = vc.height, i, t;
+  vx.clearRect(0, 0, W, H);
+  vx.fillStyle = "#05081a"; vx.fillRect(0, 0, W, H);
+  vx.strokeStyle = "rgba(139,127,240,.14)"; vx.lineWidth = 1;
+  vx.fillStyle = "#6f6c84"; vx.font = "12px sans-serif"; vx.textAlign = "left";
+  var gb = [0, 0.25, 0.5, 0.75, 1.0];
+  for(i = 0; i < gb.length; i++){
+    vx.beginPath(); vx.moveTo(VX0, vxY(gb[i])); vx.lineTo(VX1, vxY(gb[i])); vx.stroke();
+    vx.fillText(gb[i].toFixed(2), 28, vxY(gb[i]) + 4);
+  }
+  vx.fillText("β = v/c", 28, VY0 - 12);
+  vx.textAlign = "center";
+  for(i = 0; i <= 10; i += 2){
+    vx.fillText(String(i), vxX(i), VY1 + 20);
+  }
+  vx.fillText("time, characteristic acceleration times τ", (VX0 + VX1) / 2, VY1 + 40);
+  // 0.75c line + crossing marker
+  vx.strokeStyle = "#e0658a"; vx.setLineDash([6, 5]); vx.lineWidth = 1.5;
+  vx.beginPath(); vx.moveTo(VX0, vxY(0.75)); vx.lineTo(VX1, vxY(0.75)); vx.stroke();
+  vx.setLineDash([]);
+  vx.fillStyle = "#e0658a"; vx.font = "bold 12px sans-serif"; vx.textAlign = "left";
+  vx.fillText("0.75c", VX1 - 52, vxY(0.75) - 8);
+  var tCross = 1.64;
+  vx.strokeStyle = "rgba(240,168,64,.6)"; vx.setLineDash([4, 4]); vx.lineWidth = 1;
+  vx.beginPath(); vx.moveTo(vxX(tCross), VY0); vx.lineTo(vxX(tCross), VY1); vx.stroke();
+  vx.setLineDash([]);
+  vx.fillStyle = "#f0a840"; vx.font = "12px sans-serif"; vx.textAlign = "left";
+  vx.fillText("crosses 0.75c at ≈1.6 τ (Fig. 4 form)", vxX(tCross) + 8, VY0 + 16);
+  // curve
+  vx.strokeStyle = "#4fd1c5"; vx.lineWidth = 3; vx.beginPath();
+  for(i = 0; i <= 200; i++){
+    t = 10 * i / 200;
+    if(i === 0) vx.moveTo(vxX(t), vxY(betaOfT(t))); else vx.lineTo(vxX(t), vxY(betaOfT(t)));
+  }
+  vx.stroke();
+  // current point
+  var bNow = betaOfT(T);
+  vx.fillStyle = "#e9e4d6";
+  vx.beginPath(); vx.arc(vxX(T), vxY(bNow), 6, 0, Math.PI * 2); vx.fill();
+  vx.strokeStyle = "rgba(233,228,214,.35)"; vx.lineWidth = 1;
+  vx.beginPath(); vx.moveTo(vxX(T), VY0); vx.lineTo(vxX(T), VY1); vx.stroke();
+}
+function updateVelReadout(){
+  var bNow = betaOfT(T);
+  var pct = 100 * fNet(bNow) / fNet0();
+  var d = fDif(bNow);
+  var dState = d > 0.0005 ? "diffuse still thrust" : (d < -0.0005 ? "diffuse now drag" : "diffuse exactly zero");
+  $("velReadout").innerHTML = "At T = <b>" + T.toFixed(1) + " τ</b>: β = <b>" + bNow.toFixed(3) + "c</b>, net force <b>" + pct.toFixed(1) + "%</b> of its launch value (" + dState + "). " +
+    (T < 1.64 ? "The climb is steepest here — most of the speed is still ahead." : (T < 5 ? "Past 0.75c on this curve; the paper's Sec. II analysis puts the same speed within five characteristic times." : "Deep in the tail now: the force is a whisper and the sail is nearly done accelerating — while the heating keeps rising."));
+}
+$("timeSlider").addEventListener("input", function(){
+  T = parseFloat(this.value);
+  $("timeOut").textContent = T.toFixed(1) + " τ";
+  updateVelReadout();
+  drawVel();
+});
+updateVelReadout();
+drawVel();
+})();
+</script>
+</body>
+</html>
